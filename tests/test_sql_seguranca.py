@@ -32,6 +32,11 @@ def test_juncao_entre_views_e_cte(banco):
     assert len(r.linhas) >= g.N_REINCIDENTES
 
 
+def test_count_sobre_view_simples_achatada(banco):
+    # O SQLite achata v_unidade e conta direto em unidade (coluna vazia, sem origem): tem de passar
+    assert executar("SELECT COUNT(*) AS n FROM v_unidade", banco).linhas == [(16,)]
+
+
 def test_ponto_e_virgula_final_e_aceito(banco):
     assert executar("SELECT sigla FROM v_unidade;", banco).linhas
 
@@ -98,6 +103,10 @@ def test_recusas_de_texto(sql, motivo, banco):
     "WITH checklist AS (SELECT 1 AS a) SELECT * FROM main.checklist",
     "SELECT * FROM (SELECT assinatura_base64 FROM checklist) AS v_checklist",
     "SELECT (SELECT assinatura_base64 FROM checklist LIMIT 1) AS v_checklist",
+    # Achado em 27/11: COUNT(*) direto na tabela chega ao authorizer igual a uma CTE (coluna vazia, schema None)
+    "SELECT COUNT(*) FROM unidade",
+    "SELECT COUNT(*) FROM checklist",
+    "SELECT COUNT(*) FROM main.tecnico",
 ])
 def test_authorizer_nega_tabela_fora_da_lista(sql, banco):
     with pytest.raises(ErroValidacao) as e:

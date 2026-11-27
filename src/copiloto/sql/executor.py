@@ -4,8 +4,8 @@ Camadas, da mais fraca para a mais forte:
 1. `validador.pre_checar`: texto (um comando, SELECT/WITH, sem palavra proibida, sem comentário)
 2. Conexão `mode=ro` e `PRAGMA query_only = ON`: o banco recusa qualquer escrita
 3. **Authorizer do SQLite**: o motor pergunta antes de cada leitura. Só passa leitura de view liberada, de tabela
-   lida por dentro de uma view liberada, ou de CTE (leitura sem schema); funções, menos `load_extension`; CTE
-   recursiva. Todo o resto é negado
+   lida por dentro de uma view liberada, ou de CTE (nome que não é tabela do banco); funções, menos
+   `load_extension`; CTE recursiva. Todo o resto é negado
 4. Tempo máximo (progress handler) e limite de linhas (fetch de no máximo `limite + 1`)
 """
 from __future__ import annotations
@@ -42,16 +42,28 @@ class Resultado:
     negacoes: list[str] = field(default_factory=list)
 
 
-def _authorizer(negacoes: list[str]):
+def _authorizer(negacoes: list[str], tabelas_reais: set[str]):
     views = set(config.VIEWS_PERMITIDAS)
+    lidas_por_view: set[str] = set()      # tabelas cruas já lidas por dentro de uma view liberada nesta consulta
 
     def autorizar(acao, arg1, arg2, schema, origem):
         if acao in (sqlite3.SQLITE_SELECT, sqlite3.SQLITE_RECURSIVE):
             return sqlite3.SQLITE_OK
         if acao == sqlite3.SQLITE_READ:
-            # Leitura sem schema é de uma CTE (não há tabela física por trás). Tabela real vem sempre com 'main'.
-            # A origem só vale como "dentro de uma view" porque o validador proíbe CTE com nome de view.
-            if schema is None or arg1 in views or origem in views:
+            if arg1 in views:
+                return sqlite3.SQLITE_OK
+            # Tabela lida por dentro de uma view liberada. A origem só vale assim porque o validador proíbe CTE
+            # com nome de view (era o jeito de forjar essa origem).
+            if origem in views:
+                lidas_por_view.add(arg1)
+                return sqlite3.SQLITE_OK
+            # Leitura de algo que não é tabela do banco: uma CTE. Atenção: o SQLite reporta CTE e COUNT(*) direto
+            # numa tabela do mesmo jeito (coluna vazia, schema None); o que distingue é o nome.
+            if arg1 not in tabelas_reais:
+                return sqlite3.SQLITE_OK
+            # COUNT(*) sobre view simples: o SQLite achata a view e conta direto na tabela, com coluna vazia e sem
+            # origem. Coluna vazia não lê valor nenhum; só passa se a tabela já foi lida por dentro de uma view.
+            if arg2 == "" and arg1 in lidas_por_view:
                 return sqlite3.SQLITE_OK
             negacoes.append(f"leitura de {arg1}")
             return sqlite3.SQLITE_DENY
@@ -73,7 +85,8 @@ def executar(sql: str, banco: Path = config.CAMINHO_BANCO, limite: int = LIMITE_
     negacoes: list[str] = []
     try:
         con.execute("PRAGMA query_only = ON")
-        con.set_authorizer(_authorizer(negacoes))
+        tabelas_reais = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        con.set_authorizer(_authorizer(negacoes, tabelas_reais))
         inicio = time.perf_counter()
         prazo = inicio + timeout_s
         con.set_progress_handler(lambda: 1 if time.perf_counter() > prazo else 0, 1000)
