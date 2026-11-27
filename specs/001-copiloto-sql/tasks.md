@@ -14,3 +14,9 @@
 | T10 | QLoRA no Colab e escolha do checkpoint por acurácia de execução | 2 | ⏳ |
 | T11 | Provedor local (4 bits, GTX 1650) e comparação dos três modelos | 2 | ⏳ |
 | T12 | README com os números do relatório | 2 | ⏳ |
+| T13 | Contexto do negócio: `contexto/resumo.md` (escrito pelo Fernando), carregado no prompt, coberto pelo teste do P2 | 1 | ⏳ antes do T07 |
+| T14 | Usuário: tabela `usuario` sintética, função `escopo_unidades()` por conexão, regra do possessivo no prompt, testes | 1 | ⏳ antes do T07 |
+| T15 | Conversa: histórico de perguntas, desfechos e SQLs (sem linhas), pergunta de seguimento e resposta a esclarecimento | 1 | ⏳ |
+
+T13 e T14 mudam o prompt, então entram antes da primeira medição (T07). O T03 pode incluir perguntas com possessivo
+("meus técnicos") e de seguimento.

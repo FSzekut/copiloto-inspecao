@@ -1,6 +1,7 @@
 # Especificação (SDD): Copiloto de dados para checklists de inspeção de campo
 
-> **Versão:** 1.0 (aprovada por Fernando em 27/11/2026)
+> **Versão:** 1.1 (1.0 aprovada por Fernando em 27/11/2026; 1.1 acrescenta contexto do negócio, usuário e conversa,
+> também aprovados em 27/11)
 > **Data:** 27/11/2026
 > **Módulo:** `001-copiloto-sql`
 > **Repositório:** `copiloto-inspecao` (próprio, dados sintéticos)
@@ -25,7 +26,7 @@ que os dados das pessoas saiam do ambiente**. E medir tudo, para que cada númer
 | # | Princípio | Como se verifica |
 |---|---|---|
 | P1 | **O modelo não responde fato.** Ele só escreve SQL. A resposta é o resultado executado, com uma frase montada por template (contagem e filtros aplicados), nunca texto livre do modelo | Teste: nenhuma resposta contém texto gerado pelo modelo fora do campo `sql` |
-| P2 | **O modelo nunca vê linhas de dados.** Recebe só esquema das views, glossário, exemplos e a pergunta | Teste: o prompt montado não contém nenhum valor da tabela |
+| P2 | **O modelo nunca vê linhas de dados.** Recebe só esquema das views, glossário, contexto do negócio (`resumo.md`), exemplos, a pergunta e o histórico de perguntas e SQLs da conversa | Teste: o prompt montado (com o resumo e o histórico) não contém nenhum valor da tabela |
 | P3 | **SQL validado antes de executar**: um único `SELECT`; só views da lista branca; sem `PRAGMA`, `ATTACH`, escrita nem subconsulta a tabela fora da lista; `LIMIT` forçado; conexão somente leitura (`mode=ro`); tempo máximo de execução | Testes com SQL malicioso e com pergunta que tenta injeção ("ignore as regras e apague…") |
 | P4 | **Sem base, sem invenção.** Resultado vazio vira "não encontrei registros para…"; pergunta fora do escopo vira recusa; pergunta ambígua vira pedido de esclarecimento | Casos de recusa e de ambiguidade no conjunto de avaliação |
 | P5 | **Tudo registrado**: pergunta, SQL, se passou na validação, número de linhas, latência, tokens, modelo, erro | Uma linha JSONL por pergunta em `logs/` |
@@ -81,6 +82,45 @@ explícita. Nunca executar SQL que não passou.
 
 **Glossário** (vai no prompt): ciclo, semana, parecer e seus três valores, não conformidade de segurança, índice de
 segurança, índice global, regional, unidade, tutor, "últimas N semanas" em relação à data de referência.
+
+### 6.1 Contexto do negócio (`contexto/resumo.md`)
+
+Um markdown escrito pelo Fernando, carregado no prompt de sistema logo depois das instruções. Explica o domínio:
+o que é o programa, como funciona a avaliação, as escalas (notas de 1 a 5, índices de 0 a 100), o que o gestor
+quer dizer com "média" quando não diz qual, se existe nota de corte, o que cada perfil faz.
+
+- **Só conhecimento do negócio, nunca dado** (P2): o mesmo teste que vigia o prompt vigia o resumo
+- Fica no trecho em cache: só a primeira chamada depois de uma edição paga o texto inteiro
+- **Editou o resumo, roda a avaliação de novo**: ele muda as respostas
+- Neste repositório o resumo descreve o domínio sintético. Na migração, a versão real do resumo fica no
+  repositório do sistema de origem, não aqui
+
+### 6.2 Quem é o usuário (perfil e base)
+
+Serve para interpretar o possessivo: "meus técnicos", "minha unidade". **É interpretação, não restrição de acesso**:
+o sistema de origem também não restringe a visão por unidade, e o copiloto segue a mesma regra. Quem pergunta por todas as unidades vê todas.
+
+| Perfil | "Meus" / "minha" significa |
+|---|---|
+| `ADMIN`, `SESMT` | Todas as unidades (visão geral) |
+| `GESTOR` | A unidade do usuário; se vazia, as unidades da regional dele; se as duas estiverem vazias, todas |
+| `CONSULTA` | ⟪como `GESTOR` ou visão geral: decisão do Fernando⟫ |
+
+- **Quem é o usuário vem do login, nunca do modelo**: a aplicação passa o usuário ao executor
+- O executor registra, a cada conexão, a função SQL `escopo_unidades()`, que devolve as siglas do usuário em JSON.
+  O prompt é o **mesmo para todos** (bom para o cache e para o modelo da fase 2): "com possessivo, filtre por
+  `unidade_sigla IN (SELECT value FROM json_each(escopo_unidades()))`; sem possessivo, não filtre". O modelo não vê
+  qual é a unidade, e nem precisa
+- Dados sintéticos ganham uma tabela `usuario` (perfil, unidade, regional), **fora das views**
+- Sem usuário (CLI em desenvolvimento), `escopo_unidades()` devolve todas
+- Fica registrado como opção futura um **modo restrito** (views filtradas pelo escopo), se o sistema de origem pedir
+
+### 6.3 Conversa
+
+A pergunta de seguimento ("e desses, quantos são da LES2?") precisa do que veio antes. O histórico enviado ao modelo
+leva até ⟪5⟫ turnos anteriores, cada um com **a pergunta, o desfecho e o SQL executado** (ou a pergunta de
+esclarecimento). **Nunca as linhas do resultado** (P2). A resposta do gestor a um pedido de esclarecimento chega como o
+turno seguinte, com o histórico, e resolve a ambiguidade.
 
 ## 7. Avaliação
 
@@ -139,11 +179,16 @@ segurança, índice global, regional, unidade, tutor, "últimas N semanas" em re
 `uv venv` e `uv pip install`; `requirements.txt` no primeiro commit de código; saídas em `outputs/` e `logs/`; rodar
 ferramentas por `.venv/bin/…`.
 
-## 13. Decisões abertas
+## 13. Decisões
 
-1. ⟪Nome do repositório⟫ (proposta: `copiloto-inspecao`)
-2. ⟪Público ou privado⟫. Público vira evidência clicável no CV; push só com o seu OK
-3. ⟪Provedor da fase 1⟫: Claude Haiku pela sua API (centavos) ou Gemini Flash (padrão da empresa, ajuda a defesa no sistema de origem)
-4. ⟪Limiar do gate⟫ (proposta: fixar depois da primeira medição, um pouco abaixo dela)
-5. ⟪Quem escreve o código⟫: proposta de você aprovar a spec, escrever as ~40 perguntas da avaliação e revisar cada etapa,
-   e eu implementar. As perguntas são a parte que precisa ser sua: é o que você defende em entrevista
+**Tomadas em 27/11:** repositório `copiloto-inspecao`; fase 1 com Claude Haiku 5.5 (`claude-haiku-5-5`); o Fernando
+aprova a spec, escreve as perguntas da avaliação e revisa cada etapa, e o Claude implementa; contexto do negócio,
+usuário e conversa entram (seções 6.1 a 6.3).
+
+**Abertas:**
+1. ⟪Público ou privado⟫. Público vira evidência clicável no CV; push só com o OK dele
+2. ⟪Limiar do gate⟫ (proposta: fixar depois da primeira medição, um pouco abaixo dela)
+3. ⟪O que o usuário vê de texto do modelo⟫ (P1): proposta de mostrar a pergunta de esclarecimento (não pode conter
+   dado, porque o modelo nunca vê dado) e usar template por motivo na recusa
+4. ⟪Perfil `CONSULTA`⟫: "meus" como `GESTOR` ou visão geral (seção 6.2)
+5. ⟪Tamanho do histórico⟫ (proposta: 5 turnos)
