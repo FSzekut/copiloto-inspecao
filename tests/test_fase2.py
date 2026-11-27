@@ -92,3 +92,25 @@ def test_formato_de_conversa_usa_o_prompt_compacto(pares):
 def test_prompt_compacto_sem_exemplos_e_menor():
     assert "Exemplos" not in prompt.sistema_compacto() and "Exemplos" in prompt.sistema()
     assert len(prompt.sistema_compacto()) < len(prompt.sistema())
+
+
+def test_prompt_minimo_sem_dados(banco):
+    texto = prompt.sistema_compacto()
+    con = sqlite3.connect(banco)
+    nomes = {r[0] for r in con.execute("SELECT nome FROM tecnico UNION SELECT matricula FROM tecnico "
+                                       "UNION SELECT codigo FROM checklist UNION SELECT nome FROM usuario")}
+    assert not [n for n in nomes if n in texto]
+    for colunas in __import__("copiloto.dados.dicionario", fromlist=["x"]).DICIONARIO.values():
+        assert all(c in texto for c in colunas)
+
+
+def test_notebook_e_json_valido_e_celulas_compilam():
+    import ast
+    from pathlib import Path
+    nb = json.loads((Path(__file__).parents[1] / "notebooks" / "treino_qlora.ipynb").read_text(encoding="utf-8"))
+    codigo = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
+    assert len(codigo) >= 5
+    for s in codigo:
+        ast.parse("\n".join(l for l in s.splitlines() if not l.lstrip().startswith(("!", "%"))))
+    tudo = "\n".join(codigo)
+    assert "warmup_ratio" not in tudo and "MAX_LENGTH = 1536" in tudo and "get_device_capability" in tudo

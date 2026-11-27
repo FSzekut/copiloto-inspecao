@@ -1,0 +1,6 @@
+# Fase 2: treino no Colab e inferência local do modelo pequeno (além de requirements.txt)
+trl==1.19.0
+peft
+bitsandbytes
+accelerate
+datasets

@@ -1,13 +1,12 @@
 """Provedor da fase 1: Claude Haiku pela API da Anthropic, com saída estruturada e cache do prompt de sistema."""
 from __future__ import annotations
 
-import json
 import time
 
 import anthropic
 
 from copiloto import config
-from copiloto.provedores.base import Decisao, Saida
+from copiloto.provedores.base import Decisao, Saida, mensagens_do_historico
 from copiloto.sql import prompt
 
 
@@ -25,20 +24,7 @@ class ProvedorClaude:
         # Bloco de sistema fixo com marca de cache: é o mesmo em todas as chamadas
         self._sistema = [{"type": "text", "text": prompt.sistema(), "cache_control": {"type": "ephemeral"}}]
 
-    @staticmethod
-    def mensagens_do_historico(historico) -> list[dict]:
-        """Cada turno vira a pergunta do gestor e a decisão que o modelo tomou (o SQL executado). Nunca linhas (P2)."""
-        msgs = []
-        for t in historico or []:
-            if t.desfecho == "respondida":
-                decisao = {"tipo": "sql", "sql": t.sql}
-            elif t.desfecho == "esclarecer":
-                decisao = {"tipo": "esclarecer", "mensagem": t.esclarecimento}
-            else:
-                decisao = {"tipo": "recusar" if t.desfecho == "recusada" else "falhou"}
-            msgs += [{"role": "user", "content": t.pergunta},
-                     {"role": "assistant", "content": json.dumps(decisao, ensure_ascii=False)}]
-        return msgs
+    mensagens_do_historico = staticmethod(mensagens_do_historico)
 
     def gerar(self, pergunta: str, anterior: tuple[Saida, str] | None = None, historico: list | None = None) -> Saida:
         mensagens = self.mensagens_do_historico(historico) + [{"role": "user", "content": pergunta}]

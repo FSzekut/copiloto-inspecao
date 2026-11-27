@@ -1,6 +1,7 @@
 """Interface comum aos provedores de modelo (API na fase 1, modelo local na fase 2)."""
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
 from typing import Any, Literal, Protocol
 
@@ -27,6 +28,21 @@ class Saida:
     stop_reason: str | None = None
     request_id: str | None = None
     bruto: Any = None                                    # conteúdo devolvido, para a nova tentativa
+
+
+def mensagens_do_historico(historico) -> list[dict]:
+    """Cada turno vira a pergunta do gestor e a decisão que o modelo tomou (o SQL executado). Nunca linhas (P2)."""
+    msgs = []
+    for t in historico or []:
+        if t.desfecho == "respondida":
+            decisao = {"tipo": "sql", "sql": t.sql}
+        elif t.desfecho == "esclarecer":
+            decisao = {"tipo": "esclarecer", "mensagem": t.esclarecimento}
+        else:
+            decisao = {"tipo": "recusar" if t.desfecho == "recusada" else "falhou"}
+        msgs += [{"role": "user", "content": t.pergunta},
+                 {"role": "assistant", "content": json.dumps(decisao, ensure_ascii=False)}]
+    return msgs
 
 
 class Provedor(Protocol):

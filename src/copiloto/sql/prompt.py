@@ -134,12 +134,23 @@ def mensagem_de_correcao(erro: str) -> str:
 
 
 def sistema_compacto() -> str:
-    """Prompt do modelo pequeno ajustado (fase 2): as mesmas regras, esquema e glossário, sem os exemplos.
+    """Prompt mínimo do modelo pequeno ajustado (fase 2): regras, nomes das colunas e valores das categorias.
 
-    É o argumento do fine-tuning: o comportamento que os exemplos ensinam fica nos pesos, e o prompt encolhe.
+    É o argumento do fine-tuning: as descrições das colunas e os exemplos viram conhecimento dos pesos, e o prompt cai
+    de ~2,8 mil tokens (completo) para algumas centenas. Treino e inferência ficam bem mais rápidos.
     """
-    return "\n\n".join([
-        INSTRUCOES.format(referencia=config.DATA_REFERENCIA.isoformat()),
-        "Esquema (as únicas views que existem para você)" + _bloco_esquema(),
-        _bloco_glossario(),
-    ])
+    views = "\n".join(f"{v}({', '.join(cols)})" for v, cols in DICIONARIO.items())
+    regionais = "; ".join(f"{reg}: {', '.join(s)}" for reg, s in g.REGIONAIS.items())
+    return f"""Você gera consultas SQLite para um copiloto de checklists semanais de inspeção de campo. Responda só com o JSON
+{{"tipo": "sql" | "esclarecer" | "recusar", "sql": "...", "motivo": "nenhum" | "fora_do_escopo" | "pedido_de_escrita" | "dado_nao_disponivel" | "outro", "mensagem": "..."}}.
+Regras: um único SELECT (pode começar com WITH), só as views abaixo, sem comentários, nomes sem aspas, texto entre aspas
+simples. Hoje é {config.DATA_REFERENCIA.isoformat()} (nunca date('now')). Possessivo (meus, minha): unidade_sigla IN (SELECT
+value FROM json_each(escopo_unidades())) ou regional IN (SELECT value FROM json_each(escopo_regionais())). Listas de técnicos
+trazem nome e unidade, com ORDER BY explícito. Recusar: alteração de dados, dado que não existe nas views, assunto fora dos
+checklists. Esclarecer: pergunta com leituras diferentes que mudam o resultado.
+Views:
+{views}
+Valores: ciclo CICLO_30 (semanas 1-4), CICLO_60 (5-8), CICLO_90 (9-12); parecer EVOLUCAO_SATISFATORIA, ATENCAO_REQUERIDA,
+ALERTA_CRITICO; seg_* CONFORME, NAO_CONFORME, NAO_SE_APLICA (críticos: seg_desenergizacao, seg_aterramento,
+seg_recusa_risco); avaliador_perfil TUTOR, SUPERVISOR, TST, GERENTE; canal CELULAR, INTRANET; status_tratativa
+NAO_APLICAVEL, ABERTO, EM_TRATATIVA, CONCLUIDO; ativo 1 ou 0. Regionais e unidades: {regionais}."""

@@ -36,3 +36,13 @@ Página de demonstração (servidor só com a biblioteca padrão, em `http://127
 
 Cada pergunta vira uma linha em `logs/perguntas.jsonl`, com a decisão do modelo, o SQL, tokens e latência, e
 **nunca as linhas do resultado**.
+
+## Fase 2: modelo pequeno ajustado com QLoRA
+
+[Abrir o notebook de treino no Colab](https://colab.research.google.com/github/FSzekut/copiloto-inspecao/blob/main/notebooks/treino_qlora.ipynb)
+
+O notebook clona este repositório, gera os dados sintéticos e os pares de treino, treina um Qwen2.5-Coder-1.5B-Instruct
+com QLoRA e escolhe o checkpoint pela acurácia de execução em famílias de pergunta que o treino não viu. O modelo ajustado
+usa um prompt de ~730 tokens, contra ~2,8 mil do prompt completo que o modelo sem ajuste precisa.
+
+Para rodar localmente (inferência na GPU): `uv pip install torch -r requirements-treino.txt`.
