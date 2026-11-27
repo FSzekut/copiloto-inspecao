@@ -28,5 +28,11 @@ O `--usuario` define o que é "meu": para um gestor de unidade (`g.les2`) ou de 
 filtra a base dele; para `admin1`, `sesmt1` e `consulta1`, é a visão geral. O modelo não sabe quem é o usuário: ele
 escreve `escopo_unidades()` no SQL, e o executor preenche a função com o que vem do login.
 
+Página de demonstração (servidor só com a biblioteca padrão, em `http://127.0.0.1:8765`):
+
+```bash
+.venv/bin/python -m copiloto.web
+```
+
 Cada pergunta vira uma linha em `logs/perguntas.jsonl`, com a decisão do modelo, o SQL, tokens e latência, e
 **nunca as linhas do resultado**.

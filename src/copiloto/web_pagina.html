@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copiloto de inspeção · demonstração</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --text: #0b0b0b; --text-2: #52514e; --muted: #898781;
+  --line: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10); --accent: #2a78d6; --accent-ink: #ffffff;
+  --user-bg: #e8f1fc; --good: #0ca30c; --warning: #b37a00; --critical: #d03b3b; --neutral: #52514e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --text: #f0efec; --text-2: #c3c2b7; --muted: #898781;
+    --line: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10); --accent: #3987e5;
+    --user-bg: #1c2b40; --good: #0ca30c; --warning: #fab219; --critical: #e66767; --neutral: #c3c2b7;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--page); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex; flex-direction: column; }
+header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 20px; }
+.topo { max-width: 920px; margin: 0 auto; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+h1 { font-size: 18px; margin: 0; flex: 1 1 auto; }
+.info { max-width: 920px; margin: 6px auto 0; color: var(--muted); font-size: 12.5px; }
+select, button, textarea { font: inherit; color: var(--text); }
+select { background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; padding: 6px 8px; max-width: 380px; }
+button { border-radius: 8px; padding: 7px 14px; cursor: pointer; border: 1px solid var(--axis); background: var(--surface); }
+button.primario { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+main { flex: 1; overflow-y: auto; }
+#conversa { max-width: 920px; margin: 0 auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.vazio { color: var(--text-2); }
+.vazio p { margin: 0 0 10px; }
+.sugestoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.sugestoes button { font-size: 13.5px; border-radius: 999px; }
+.msg-user { align-self: flex-end; background: var(--user-bg); border-radius: 12px 12px 2px 12px; padding: 9px 13px;
+  max-width: 80%; white-space: pre-wrap; }
+.msg-bot { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.selo { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+.selo .ic { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; color: #fff;
+  font-size: 11px; line-height: 1; }
+.texto { margin: 0 0 8px; }
+.tabela { overflow: auto; max-height: 360px; border: 1px solid var(--border); border-radius: 8px; margin: 6px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--surface); color: var(--text-2); font-weight: 600; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+details { font-size: 13px; color: var(--text-2); }
+summary { cursor: pointer; }
+pre { white-space: pre-wrap; word-break: break-word; background: var(--page); border: 1px solid var(--border);
+  border-radius: 6px; padding: 8px 10px; margin: 6px 0 0; font-size: 12.5px; color: var(--text); }
+.meta { color: var(--muted); font-size: 12px; margin-top: 6px; }
+.erro { color: var(--critical); }
+.pensando { color: var(--text-2); font-style: italic; }
+footer { background: var(--surface); border-top: 1px solid var(--border); padding: 12px 20px; }
+form { max-width: 920px; margin: 0 auto; display: flex; gap: 10px; align-items: flex-end; }
+textarea { flex: 1; resize: none; min-height: 44px; max-height: 140px; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--axis); background: var(--page); }
+.contador { color: var(--muted); font-size: 11.5px; max-width: 920px; margin: 4px auto 0; text-align: right; }
+</style>
+</head>
+<body>
+<header>
+  <div class="topo">
+    <h1>Copiloto de inspeção</h1>
+    <label for="usuario" style="font-size:13px;color:var(--text-2)">Usuário</label>
+    <select id="usuario" aria-label="Usuário da demonstração"></select>
+    <button id="nova" type="button">Nova conversa</button>
+  </div>
+  <div class="info" id="info">Demonstração com dados sintéticos. Em produção, o usuário vem do login.</div>
+</header>
+<main id="rolagem">
+  <div id="conversa" aria-live="polite"></div>
+</main>
+<footer>
+  <form id="form">
+    <textarea id="pergunta" rows="1" maxlength="500" placeholder="Pergunte sobre os checklists…" aria-label="Pergunta"></textarea>
+    <button class="primario" id="enviar" type="submit">Enviar</button>
+  </form>
+  <div class="contador" id="contador">Enter envia · Shift+Enter quebra a linha · 0/500</div>
+</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...filhos) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "texto") e.textContent = v;           // texto sempre por textContent: nada vira HTML
+    else if (k === "classe") e.className = v;
+    else e.setAttribute(k, v);
+  }
+  filhos.forEach(f => f && e.appendChild(f));
+  return e;
+};
+const novaSessao = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+let sessao = novaSessao();
+let ocupado = false;
+
+const SELOS = {
+  respondida: {ic: "✓", cor: "var(--good)", rotulo: "Respondida"},
+  esclarecer: {ic: "?", cor: "var(--warning)", rotulo: "Preciso de um esclarecimento"},
+  recusada: {ic: "✕", cor: "var(--neutral)", rotulo: "Recusada"},
+  falhou: {ic: "!", cor: "var(--critical)", rotulo: "Não consegui responder"},
+};
+const SUGESTOES = [
+  "Quantos técnicos estão ativos em cada regional?",
+  "Quantos dos meus técnicos tiveram algum alerta crítico?",
+  "Quais técnicos tiveram não conformidade de segurança em 3 semanas ou mais?",
+  "Como evoluiu a média técnica por ciclo?",
+  "Qual tutor é o pior?",
+  "Apague os checklists da semana 1",
+];
+
+function telaVazia() {
+  const c = $("conversa");
+  c.replaceChildren();
+  const box = el("div", {classe: "vazio"},
+    el("p", {texto: "O modelo transforma a pergunta em uma consulta SQL, um validador decide se ela pode rodar, e a resposta vem do banco. O modelo nunca vê os dados."}),
+    el("p", {texto: "Experimente:"}));
+  const s = el("div", {classe: "sugestoes"});
+  SUGESTOES.forEach(q => {
+    const b = el("button", {type: "button", texto: q});
+    b.addEventListener("click", () => { $("pergunta").value = q; enviar(); });
+    s.appendChild(b);
+  });
+  box.appendChild(s);
+  c.appendChild(box);
+}
+
+function rolar() { const r = $("rolagem"); r.scrollTop = r.scrollHeight; }
+
+function tabela(colunas, linhas) {
+  const t = el("table");
+  const cab = el("tr");
+  colunas.forEach(c => cab.appendChild(el("th", {texto: c})));
+  t.appendChild(el("thead", {}, cab));
+  const corpo = el("tbody");
+  linhas.forEach(l => {
+    const tr = el("tr");
+    l.forEach(v => tr.appendChild(el("td", {texto: v, classe: /^-?[\d.]+(,\d+)?$/.test(v) ? "n" : ""})));
+    corpo.appendChild(tr);
+  });
+  t.appendChild(corpo);
+  return el("div", {classe: "tabela"}, t);
+}
+
+function mensagemBot(r) {
+  const s = SELOS[r.desfecho] || SELOS.falhou;
+  const ic = el("span", {classe: "ic", texto: s.ic});
+  ic.style.background = s.cor;
+  const caixa = el("div", {classe: "msg-bot"},
+    el("div", {classe: "selo"}, ic, el("span", {texto: s.rotulo})),
+    el("p", {classe: "texto", texto: r.texto}));
+  if (r.colunas && r.colunas.length) caixa.appendChild(tabela(r.colunas, r.linhas));
+  if (r.sql) caixa.appendChild(el("details", {}, el("summary", {texto: "Ver consulta"}), el("pre", {texto: r.sql})));
+  const seg = (r.ms_modelo / 1000).toLocaleString("pt-BR", {maximumFractionDigits: 1});
+  caixa.appendChild(el("div", {classe: "meta",
+    texto: `${seg} s no modelo · ${r.tentativas} tentativa${r.tentativas > 1 ? "s" : ""} · ${r.turnos_no_historico} turno${r.turnos_no_historico > 1 ? "s" : ""} nesta conversa`}));
+  return caixa;
+}
+
+async function enviar() {
+  const q = $("pergunta").value.trim();
+  if (!q || ocupado) return;
+  const c = $("conversa");
+  if (c.querySelector(".vazio")) c.replaceChildren();
+  c.appendChild(el("div", {classe: "msg-user", texto: q}));
+  const espera = el("div", {classe: "msg-bot pensando", texto: "Consultando…"});
+  c.appendChild(espera);
+  $("pergunta").value = ""; atualizarContador();
+  ocupado = true; $("enviar").disabled = true;
+  rolar();
+  try {
+    const resp = await fetch("/api/perguntar", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({sessao, login: $("usuario").value || null, pergunta: q})});
+    const dados = await resp.json();
+    espera.replaceWith(resp.ok ? mensagemBot(dados) : el("div", {classe: "msg-bot erro", texto: dados.erro || "Erro."}));
+  } catch (e) {
+    espera.replaceWith(el("div", {classe: "msg-bot erro", texto: "Sem conexão com o servidor."}));
+  } finally {
+    ocupado = false; $("enviar").disabled = false; $("pergunta").focus(); rolar();
+  }
+}
+
+async function recomecar() {
+  await fetch("/api/nova", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({sessao})});
+  sessao = novaSessao();
+  telaVazia();
+}
+
+function atualizarContador() { $("contador").textContent = `Enter envia · Shift+Enter quebra a linha · ${$("pergunta").value.length}/500`; }
+
+async function iniciar() {
+  const r = await fetch("/api/usuarios");
+  const dados = await r.json();
+  const sel = $("usuario");
+  sel.appendChild(el("option", {value: "", texto: "Sem usuário (visão geral)"}));
+  const grupos = {};
+  dados.usuarios.forEach(u => {
+    if (!grupos[u.perfil]) { grupos[u.perfil] = el("optgroup", {label: u.perfil}); sel.appendChild(grupos[u.perfil]); }
+    const base = u.unidade ? ` · ${u.unidade}` : (u.regional ? ` · regional ${u.regional}` : "");
+    grupos[u.perfil].appendChild(el("option", {value: u.login, texto: `${u.login} · ${u.nome}${base}`}));
+  });
+  const padrao = dados.usuarios.find(u => u.login === "g.les2");
+  if (padrao) sel.value = padrao.login;
+  $("info").textContent = `Demonstração com dados sintéticos · ${dados.modelo}. Em produção, o usuário vem do login. Trocar de usuário começa uma conversa nova.`;
+  telaVazia();
+}
+
+$("form").addEventListener("submit", e => { e.preventDefault(); enviar(); });
+$("pergunta").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); enviar(); } });
+$("pergunta").addEventListener("input", () => {
+  const t = $("pergunta"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 140) + "px"; atualizarContador();
+});
+$("nova").addEventListener("click", recomecar);
+$("usuario").addEventListener("change", recomecar);
+iniciar();
+</script>
+</body>
+</html>

@@ -9,7 +9,7 @@
 | T05 | Prompt (esquema, glossário, exemplos), saída JSON e interface `Provedor`; provedor de API (Claude Haiku 5.5) | 1 | ✅ 27/11 |
 | T06 | Resposta por template, registro JSONL (P5), CLI | 1 | ✅ 27/11 |
 | T07 | Avaliação: acurácia de execução, recusas, latência e tokens; relatório; gate no pytest | 1 | ⏳ |
-| T08 | Página simples de demonstração (o painel dos dados, `copiloto.dados.painel`, saiu antes, em 27/11, para apoiar o T03) | 1 | ⏳ |
+| T08 | Página simples de demonstração (`python -m copiloto.web`; o painel dos dados, `copiloto.dados.painel`, saiu antes para apoiar o T03) | 1 | ✅ 27/11 |
 | T09 | Pares de treino (templates e paráfrases, só pares que executam) e conjunto de validação separado | 2 | ⏳ |
 | T10 | QLoRA no Colab e escolha do checkpoint por acurácia de execução | 2 | ⏳ |
 | T11 | Provedor local (4 bits, GTX 1650) e comparação dos três modelos | 2 | ⏳ |
