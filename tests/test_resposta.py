@@ -25,7 +25,7 @@ class Falso:
     def __init__(self, *decisoes):
         self.decisoes = list(decisoes)
 
-    def gerar(self, pergunta, anterior=None):
+    def gerar(self, pergunta, anterior=None, historico=None):
         return SaidaModelo(decisao=Decisao(**self.decisoes.pop(0)), modelo="falso", ms=1.0,
                            uso={"input": 1, "output": 1})
 

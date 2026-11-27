@@ -6,6 +6,7 @@ Guarda a pergunta, cada tentativa (decisão, SQL, erro, tokens, latência, model
 from __future__ import annotations
 
 import json
+import threading
 from datetime import datetime
 from pathlib import Path
 
@@ -13,6 +14,7 @@ from copiloto import config
 from copiloto.sql.gerador import Resposta
 
 ARQUIVO = config.DIR_LOGS / "perguntas.jsonl"
+_TRAVA = threading.Lock()     # várias sessões gravando ao mesmo tempo: uma linha inteira por vez
 
 
 def montar(resposta: Resposta, usuario: str | None = None, sessao: str | None = None) -> dict:
@@ -46,6 +48,7 @@ def montar(resposta: Resposta, usuario: str | None = None, sessao: str | None = 
 def registrar(resposta: Resposta, arquivo: Path = ARQUIVO, **kw) -> dict:
     linha = montar(resposta, **kw)
     Path(arquivo).parent.mkdir(parents=True, exist_ok=True)
-    with open(arquivo, "a", encoding="utf-8") as f:
-        f.write(json.dumps(linha, ensure_ascii=False) + "\n")
+    texto = json.dumps(linha, ensure_ascii=False) + "\n"
+    with _TRAVA, open(arquivo, "a", encoding="utf-8") as f:
+        f.write(texto)
     return linha

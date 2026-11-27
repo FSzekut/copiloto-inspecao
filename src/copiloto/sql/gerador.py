@@ -43,12 +43,12 @@ class Resposta:
 
 
 def responder(pergunta: str, provedor: Provedor, banco: Path = config.CAMINHO_BANCO,
-              max_tentativas: int = 2, usuario: Usuario | None = None) -> Resposta:
+              max_tentativas: int = 2, usuario: Usuario | None = None, historico: list | None = None) -> Resposta:
     escopo = resolver(usuario, banco)
     resposta = Resposta(pergunta=pergunta, desfecho="falhou", usuario=usuario, escopo=escopo)
     anterior = None
     for _ in range(max_tentativas):
-        saida = provedor.gerar(pergunta, anterior)
+        saida = provedor.gerar(pergunta, anterior, historico=historico)
         tentativa = Tentativa(saida)
         resposta.tentativas.append(tentativa)
         d = saida.decisao

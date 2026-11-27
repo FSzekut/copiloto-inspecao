@@ -16,7 +16,7 @@
 | T12 | README com os números do relatório | 2 | ⏳ |
 | T13 | Contexto do negócio: `contexto/resumo.md` (escrito pelo Fernando), carregado no prompt, coberto pelo teste do P2 | 1 | ⏳ antes do T07 |
 | T14 | Usuário: tabela `usuario` sintética, funções `escopo_unidades()` e `escopo_regionais()` por conexão, regra do possessivo no prompt, testes | 1 | ✅ 27/11 |
-| T15 | Conversa: histórico de perguntas, desfechos e SQLs (sem linhas), pergunta de seguimento e resposta a esclarecimento | 1 | ⏳ |
+| T15 | Conversa: histórico de perguntas, desfechos e SQLs (sem linhas), pergunta de seguimento e resposta a esclarecimento | 1 | ✅ 27/11 |
 | T16 | Teste de carga: 40 sessões simultâneas com provedor falso e rajada real de 10 perguntas (seção 6.4) | 1 | ⏳ |
 
 T13 e T14 mudam o prompt, então entram antes da primeira medição (T07). O T03 pode incluir perguntas com possessivo

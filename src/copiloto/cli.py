@@ -11,6 +11,7 @@ import argparse
 import sys
 
 from copiloto import config
+from copiloto.conversa import Sessoes
 from copiloto.escopo import carregar_usuario
 from copiloto.registro import registrar
 from copiloto.resposta import formatar, tabela_texto
@@ -18,10 +19,13 @@ from copiloto.sql.gerador import responder
 
 
 def perguntar(pergunta: str, provedor, mostrar_sql: bool = False, banco=config.CAMINHO_BANCO,
-              arquivo_log=None, saida=sys.stdout, usuario=None) -> None:
-    resp = responder(pergunta, provedor, banco, usuario=usuario)
+              arquivo_log=None, saida=sys.stdout, usuario=None, sessao=None) -> None:
+    historico = sessao.historico() if sessao else None
+    resp = responder(pergunta, provedor, banco, usuario=usuario, historico=historico)
+    if sessao:
+        sessao.registrar(resp)
     kw = {"arquivo": arquivo_log} if arquivo_log else {}
-    registrar(resp, **kw)
+    registrar(resp, sessao=sessao.id if sessao else None, **kw)
     s = formatar(resp)
     print(s.texto, file=saida)
     valor_unico = len(s.linhas) == 1 and len(s.colunas) == 1     # a frase já traz o valor
@@ -46,7 +50,8 @@ def main(argv=None) -> None:
         perguntar(" ".join(args.pergunta), provedor, args.sql, usuario=usuario)
         return
     quem = f" · {usuario.login} ({usuario.perfil})" if usuario else ""
-    print(f"Copiloto de inspeção ({provedor.nome}){quem}. Linha vazia ou 'sair' encerra.")
+    print(f"Copiloto de inspeção ({provedor.nome}){quem}. 'nova' começa outra conversa; linha vazia ou 'sair' encerra.")
+    sessao = Sessoes().obter("cli", usuario)
     while True:
         try:
             q = input("\n> ").strip()
@@ -54,7 +59,11 @@ def main(argv=None) -> None:
             break
         if not q or q.lower() in {"sair", "exit", "quit"}:
             break
-        perguntar(q, provedor, args.sql, usuario=usuario)
+        if q.lower() == "nova":
+            sessao.zerar()
+            print("Nova conversa.")
+            continue
+        perguntar(q, provedor, args.sql, usuario=usuario, sessao=sessao)
 
 
 if __name__ == "__main__":

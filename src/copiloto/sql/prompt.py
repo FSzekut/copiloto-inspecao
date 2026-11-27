@@ -43,7 +43,10 @@ Regras do SQL:
 9. Possessivo do usuário ("meus técnicos", "minha unidade", "minhas unidades"): filtre por
    unidade_sigla IN (SELECT value FROM json_each(escopo_unidades())). "Minha regional": filtre por
    regional IN (SELECT value FROM json_each(escopo_regionais())). Sem possessivo, não filtre. Você não sabe quem é o
-   usuário nem o que as funções devolvem, e não precisa saber."""
+   usuário nem o que as funções devolvem, e não precisa saber.
+10. Conversa: as mensagens anteriores trazem as perguntas do gestor e as consultas que você escreveu. Numa pergunta
+   de seguimento ("e desses, quantos são da LES2?", "e no ciclo anterior?"), parta da consulta anterior. Se o gestor
+   respondeu a um pedido de esclarecimento, responda a pergunta original com a leitura que ele escolheu."""
 
 
 def _bloco_esquema() -> str:

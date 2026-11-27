@@ -32,6 +32,7 @@ class Saida:
 class Provedor(Protocol):
     nome: str
 
-    def gerar(self, pergunta: str, anterior: tuple[Saida, str] | None = None) -> Saida:
-        """Gera a decisão para a pergunta. `anterior` = (saída da tentativa anterior, erro que ela causou)."""
+    def gerar(self, pergunta: str, anterior: tuple[Saida, str] | None = None, historico: list | None = None) -> Saida:
+        """Gera a decisão para a pergunta. `anterior` = (saída da tentativa anterior, erro que ela causou).
+        `historico` = turnos anteriores da conversa (pergunta, desfecho, SQL ou esclarecimento; nunca linhas)."""
         ...

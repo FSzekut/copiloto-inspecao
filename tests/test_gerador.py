@@ -78,7 +78,7 @@ class ProvedorFalso:
         self.decisoes = list(decisoes)
         self.chamadas = []
 
-    def gerar(self, pergunta, anterior=None):
+    def gerar(self, pergunta, anterior=None, historico=None):
         self.chamadas.append((pergunta, anterior))
         d = self.decisoes.pop(0)
         return Saida(decisao=Decisao(**d), modelo="falso", ms=1.0, uso={"input": 10, "output": 5})

@@ -100,7 +100,7 @@ class Falso:
     def __init__(self, sql):
         self.sql = sql
 
-    def gerar(self, pergunta, anterior=None):
+    def gerar(self, pergunta, anterior=None, historico=None):
         return SaidaModelo(decisao=Decisao(tipo="sql", sql=self.sql, motivo="nenhum", mensagem=""), modelo="falso",
                            ms=1.0, uso={})
 
