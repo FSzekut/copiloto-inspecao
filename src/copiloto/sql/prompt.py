@@ -39,7 +39,11 @@ Regras do SQL:
 5. Ao listar técnicos, traga o nome e a unidade (junte v_checklist com v_tecnico por tecnico_id).
 6. Ordene de forma determinística (ORDER BY explícito; em empate, pelo nome ou pelo código).
 7. Percentuais: ROUND(100.0 * AVG(<condição>), 1). Médias de notas: ROUND(AVG(...), 2).
-8. Use os valores de categoria exatamente como estão no glossário (maiúsculas, com sublinhado)."""
+8. Use os valores de categoria exatamente como estão no glossário (maiúsculas, com sublinhado).
+9. Possessivo do usuário ("meus técnicos", "minha unidade", "minhas unidades"): filtre por
+   unidade_sigla IN (SELECT value FROM json_each(escopo_unidades())). "Minha regional": filtre por
+   regional IN (SELECT value FROM json_each(escopo_regionais())). Sem possessivo, não filtre. Você não sabe quem é o
+   usuário nem o que as funções devolvem, e não precisa saber."""
 
 
 def _bloco_esquema() -> str:
@@ -86,6 +90,10 @@ EXEMPLOS = [
                             "JOIN v_tecnico t ON t.tecnico_id = c.tecnico_id WHERE c.seg_epi_epc = 'NAO_CONFORME' "
                             "GROUP BY t.tecnico_id HAVING COUNT(*) > 1 ORDER BY vezes DESC, t.nome",
       "motivo": "nenhum", "mensagem": ""}),
+    ("Quais checklists da minha unidade estão com tratativa aberta?",
+     {"tipo": "sql", "sql": "SELECT codigo, semana, parecer FROM v_checklist "
+                            "WHERE unidade_sigla IN (SELECT value FROM json_each(escopo_unidades())) "
+                            "AND status_tratativa = 'ABERTO' ORDER BY semana, codigo", "motivo": "nenhum", "mensagem": ""}),
     ("Qual o telefone do tutor da LES1?",
      {"tipo": "recusar", "sql": "", "motivo": "dado_nao_disponivel",
       "mensagem": "Os checklists não têm telefone de ninguém."}),

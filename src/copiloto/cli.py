@@ -11,19 +11,21 @@ import argparse
 import sys
 
 from copiloto import config
+from copiloto.escopo import carregar_usuario
 from copiloto.registro import registrar
 from copiloto.resposta import formatar, tabela_texto
 from copiloto.sql.gerador import responder
 
 
 def perguntar(pergunta: str, provedor, mostrar_sql: bool = False, banco=config.CAMINHO_BANCO,
-              arquivo_log=None, saida=sys.stdout) -> None:
-    resp = responder(pergunta, provedor, banco)
+              arquivo_log=None, saida=sys.stdout, usuario=None) -> None:
+    resp = responder(pergunta, provedor, banco, usuario=usuario)
     kw = {"arquivo": arquivo_log} if arquivo_log else {}
     registrar(resp, **kw)
     s = formatar(resp)
     print(s.texto, file=saida)
-    tab = tabela_texto(s)
+    valor_unico = len(s.linhas) == 1 and len(s.colunas) == 1     # a frase já traz o valor
+    tab = "" if valor_unico else tabela_texto(s)
     if tab:
         print(tab, file=saida)
     if mostrar_sql and s.sql:
@@ -34,14 +36,17 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description="Copiloto de dados para checklists de inspeção")
     ap.add_argument("pergunta", nargs="*", help="pergunta em português; sem ela, abre o modo interativo")
     ap.add_argument("--sql", action="store_true", help="mostra a consulta executada")
+    ap.add_argument("--usuario", help="login do usuário (ex.: g.les2, gr.leste, admin1); define o que é 'meu'")
     args = ap.parse_args(argv)
+    usuario = carregar_usuario(args.usuario) if args.usuario else None
 
     from copiloto.provedores.claude import ProvedorClaude  # importa só quando for usar a API
     provedor = ProvedorClaude()
     if args.pergunta:
-        perguntar(" ".join(args.pergunta), provedor, args.sql)
+        perguntar(" ".join(args.pergunta), provedor, args.sql, usuario=usuario)
         return
-    print(f"Copiloto de inspeção ({provedor.nome}). Linha vazia ou 'sair' encerra.")
+    quem = f" · {usuario.login} ({usuario.perfil})" if usuario else ""
+    print(f"Copiloto de inspeção ({provedor.nome}){quem}. Linha vazia ou 'sair' encerra.")
     while True:
         try:
             q = input("\n> ").strip()
@@ -49,7 +54,7 @@ def main(argv=None) -> None:
             break
         if not q or q.lower() in {"sair", "exit", "quit"}:
             break
-        perguntar(q, provedor, args.sql)
+        perguntar(q, provedor, args.sql, usuario=usuario)
 
 
 if __name__ == "__main__":

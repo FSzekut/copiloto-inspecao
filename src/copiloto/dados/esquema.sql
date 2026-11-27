@@ -71,6 +71,15 @@ CREATE TABLE checklist (
     UNIQUE (tecnico_id, semana)
 );
 
+-- Usuários do copiloto (sintéticos). Fora das views: o modelo nunca lê esta tabela. Quem é o usuário vem do login.
+CREATE TABLE usuario (
+    login          TEXT PRIMARY KEY,
+    nome           TEXT NOT NULL,
+    perfil         TEXT NOT NULL CHECK (perfil IN ('ADMIN', 'SESMT', 'GESTOR', 'CONSULTA')),
+    unidade_sigla  TEXT REFERENCES unidade(sigla),   -- só para GESTOR de unidade
+    regional       TEXT                               -- GESTOR de regional (sem unidade)
+);
+
 CREATE INDEX ix_checklist_tecnico ON checklist(tecnico_id);
 CREATE INDEX ix_checklist_unidade_semana ON checklist(unidade_sigla, semana);
 

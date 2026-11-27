@@ -15,7 +15,7 @@
 | T11 | Provedor local (4 bits, GTX 1650) e comparação dos três modelos | 2 | ⏳ |
 | T12 | README com os números do relatório | 2 | ⏳ |
 | T13 | Contexto do negócio: `contexto/resumo.md` (escrito pelo Fernando), carregado no prompt, coberto pelo teste do P2 | 1 | ⏳ antes do T07 |
-| T14 | Usuário: tabela `usuario` sintética, função `escopo_unidades()` por conexão, regra do possessivo no prompt, testes | 1 | ⏳ antes do T07 |
+| T14 | Usuário: tabela `usuario` sintética, funções `escopo_unidades()` e `escopo_regionais()` por conexão, regra do possessivo no prompt, testes | 1 | ✅ 27/11 |
 | T15 | Conversa: histórico de perguntas, desfechos e SQLs (sem linhas), pergunta de seguimento e resposta a esclarecimento | 1 | ⏳ |
 | T16 | Teste de carga: 40 sessões simultâneas com provedor falso e rajada real de 10 perguntas (seção 6.4) | 1 | ⏳ |
 

@@ -10,12 +10,14 @@ Camadas, da mais fraca para a mais forte:
 """
 from __future__ import annotations
 
+import json
 import sqlite3
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from copiloto import config
+from copiloto.escopo import Escopo
 from copiloto.sql.validador import ErroValidacao, pre_checar
 
 LIMITE_PADRAO = 200
@@ -79,13 +81,23 @@ def _authorizer(negacoes: list[str], tabelas_reais: set[str]):
 
 
 def executar(sql: str, banco: Path = config.CAMINHO_BANCO, limite: int = LIMITE_PADRAO,
-             timeout_s: float = TIMEOUT_PADRAO_S) -> Resultado:
+             timeout_s: float = TIMEOUT_PADRAO_S, escopo: Escopo | None = None) -> Resultado:
+    """`escopo` define o que escopo_unidades() e escopo_regionais() devolvem; None = todas as unidades."""
     sql = pre_checar(sql)
     con = sqlite3.connect(f"file:{banco}?mode=ro", uri=True)
     negacoes: list[str] = []
     try:
         con.execute("PRAGMA query_only = ON")
         tabelas_reais = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        if escopo is None:
+            todas = con.execute("SELECT sigla, regional FROM unidade ORDER BY sigla").fetchall()
+            unidades, regionais = [s for s, _ in todas], sorted({r for _, r in todas})
+        else:
+            unidades, regionais = list(escopo.unidades), list(escopo.regionais)
+        j_uni, j_reg = json.dumps(unidades), json.dumps(regionais)
+        # O "meu/minha" do usuário: o modelo escreve a função, o executor decide o valor (vem do login)
+        con.create_function("escopo_unidades", 0, lambda: j_uni, deterministic=True)
+        con.create_function("escopo_regionais", 0, lambda: j_reg, deterministic=True)
         con.set_authorizer(_authorizer(negacoes, tabelas_reais))
         inicio = time.perf_counter()
         prazo = inicio + timeout_s

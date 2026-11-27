@@ -46,7 +46,13 @@ def fmt_valor(v) -> str:
 
 
 def formatar(resposta: Resposta, escopo: str | None = None) -> Saida:
-    """`escopo` é a frase do possessivo (T14), como "na sua unidade (LES2)"; None quando não se aplica."""
+    """`escopo` é a frase do possessivo, como "na sua unidade (LES2)". Sem ela, vem do usuário da resposta, e só
+    quando o SQL usou escopo_unidades() ou escopo_regionais() (a pergunta tinha possessivo)."""
+    if escopo is None and resposta.escopo and resposta.sql:
+        if "escopo_unidades" in resposta.sql:
+            escopo = resposta.escopo.frase
+        elif "escopo_regionais" in resposta.sql:
+            escopo = resposta.escopo.frase_regional
     d = resposta.decisao
     sufixo = f" {escopo}" if escopo else ""
     if resposta.desfecho == "esclarecer":

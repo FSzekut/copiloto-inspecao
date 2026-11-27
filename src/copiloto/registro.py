@@ -17,9 +17,11 @@ ARQUIVO = config.DIR_LOGS / "perguntas.jsonl"
 
 def montar(resposta: Resposta, usuario: str | None = None, sessao: str | None = None) -> dict:
     r = resposta.resultado
+    u = resposta.usuario
     return {
         "quando": datetime.now().isoformat(timespec="seconds"),
-        "usuario": usuario,
+        "usuario": usuario or (u.login if u else None),
+        "perfil": u.perfil if u else None,
         "sessao": sessao,
         "pergunta": resposta.pergunta,
         "desfecho": resposta.desfecho,

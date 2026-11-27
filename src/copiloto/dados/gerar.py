@@ -184,6 +184,7 @@ def gerar(caminho: Path = config.CAMINHO_BANCO, semente: int = config.SEMENTE) -
                 n += 1
                 con.execute(_INSERT_CHECKLIST, _linha_checklist(rng, n, t, semana, avaliadores[regional_de[t.unidade]],
                                                                 reincidentes.get(t.id)))
+        _inserir_usuarios(con, semente, unidades)
         con.commit()
     finally:
         con.close()
@@ -240,6 +241,26 @@ def _linha_checklist(rng: random.Random, n: int, t: Tecnico, semana: int, avalia
             *[itens[i] for i in ITENS_SEG], tem_nc, indice_seg, *tec, media_tec, *comp, media_comp, indice_global,
             parecer, canal, status, rng.choice(PONTOS), rng.choice(ACOES) if tem_nc or media_tec < 3 else "",
             "data:image/png;base64,SINTETICO", lat, lon)
+
+
+def _inserir_usuarios(con: sqlite3.Connection, semente: int, unidades: list[tuple]) -> None:
+    """Usuários do copiloto, com gerador próprio: incluir ou mudar usuários não altera técnicos nem checklists.
+
+    Um gestor por unidade (login g.<sigla>), dois gestores de regional (gr.leste, gr.oeste), um gestor sem base
+    (g.sembase, cai na visão geral), 2 ADMIN, 3 SESMT e 3 CONSULTA.
+    """
+    rng = random.Random(semente + 1)
+    usados = {r[0] for r in con.execute("SELECT nome FROM tecnico UNION SELECT tutor_nome FROM tecnico "
+                                        "UNION SELECT avaliador_nome FROM checklist")}
+    linhas = [(f"g.{sigla.lower()}", "GESTOR", sigla, None) for sigla, _, _ in unidades]
+    linhas += [("gr.leste", "GESTOR", None, "Leste"), ("gr.oeste", "GESTOR", None, "Oeste"),
+               ("g.sembase", "GESTOR", None, None)]
+    linhas += [(f"admin{i}", "ADMIN", None, None) for i in (1, 2)]
+    linhas += [(f"sesmt{i}", "SESMT", None, None) for i in (1, 2, 3)]
+    linhas += [(f"consulta{i}", "CONSULTA", None, None) for i in (1, 2, 3)]
+    nomes = _nomes_unicos(rng, len(linhas), usados)
+    con.executemany("INSERT INTO usuario VALUES (?, ?, ?, ?, ?)",
+                    [(login, nome, perfil, uni, reg) for (login, perfil, uni, reg), nome in zip(linhas, nomes)])
 
 
 _COLUNAS = ["id", "codigo", "tecnico_id", "unidade_sigla", "semana", "ciclo", "data_avaliacao", "avaliador_perfil",
