@@ -143,6 +143,12 @@ turno seguinte, com o histórico, e resolve a ambiguidade.
 - **Teste de carga (T16)**: 40 usuários simultâneos com provedor falso (isolamento do histórico, nenhum cruzamento entre
   sessões, tempo do pipeline sem o modelo) e uma rajada real pequena, de 10 perguntas simultâneas, para medir latência
   sob concorrência e o limite de taxa (custo de centavos)
+- **Medido em 27/11** (`python -m copiloto.carga`, relatórios em `outputs/`):
+  - 40 sessões × 5 turnos, modelo simulado com 2,5 s: 200 perguntas em 15,3 s de parede, **pipeline sem o modelo
+    com 1,3 ms na mediana e 18 ms no p95**, nenhum cruzamento de histórico, cada gestor com a contagem da sua unidade,
+    200 linhas íntegras no registro
+  - Rajada real de 10 gestores simultâneos no Claude Haiku 5.5: 0 erros, 0 limites de taxa, 2,8 s de parede, latência
+    de 1,5 s na mediana e 2,8 s no máximo, escopo correto nas 10 respostas
 
 ### 6.5 Respostas ao usuário (templates)
 
