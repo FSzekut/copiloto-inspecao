@@ -131,3 +131,15 @@ def mensagem_de_correcao(erro: str) -> str:
     return (f"O SQL anterior foi recusado ou falhou: {erro}\n"
             "Corrija e responda de novo no mesmo formato. Se a pergunta não puder ser respondida com as views, "
             "use o tipo \"recusar\".")
+
+
+def sistema_compacto() -> str:
+    """Prompt do modelo pequeno ajustado (fase 2): as mesmas regras, esquema e glossário, sem os exemplos.
+
+    É o argumento do fine-tuning: o comportamento que os exemplos ensinam fica nos pesos, e o prompt encolhe.
+    """
+    return "\n\n".join([
+        INSTRUCOES.format(referencia=config.DATA_REFERENCIA.isoformat()),
+        "Esquema (as únicas views que existem para você)" + _bloco_esquema(),
+        _bloco_glossario(),
+    ])

@@ -18,3 +18,8 @@ As perguntas da avaliação **nunca** entram nos pares de treino da fase 2.
 Fase 1 usa `claude-haiku-5-5` (`config.MODELO_API`). A chave fica em `.env` (`ANTHROPIC_API_KEY`, fora do git).
 O teste que chama a API de verdade só roda com `COPILOTO_API=1 .venv/bin/pytest -k ao_vivo`.
 O prompt (`sql/prompt.py`) nunca recebe linhas do banco; `test_prompt_nao_contem_dados_do_banco` vigia isso.
+
+Fase 2: `python -m copiloto.fase2.pares` gera os pares em `outputs/fase2/` a partir das famílias de pergunta e de
+`fase2/parafrases.json` (versionado; regerar com `copiloto.fase2.parafrasear` custa centavos). Paráfrase só vira par se
+mantiver siglas, regionais, números (inclusive por extenso), direção das comparações e possessivo. Com o T03 pronto,
+rodar sempre com `--avaliacao` para cortar perguntas parecidas com a avaliação.

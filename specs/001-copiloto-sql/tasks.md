@@ -10,7 +10,7 @@
 | T06 | Resposta por template, registro JSONL (P5), CLI | 1 | ✅ 27/11 |
 | T07 | Avaliação: acurácia de execução, recusas, latência e tokens; relatório; gate no pytest | 1 | ⏳ |
 | T08 | Página simples de demonstração (`python -m copiloto.web`; o painel dos dados, `copiloto.dados.painel`, saiu antes para apoiar o T03) | 1 | ✅ 27/11 |
-| T09 | Pares de treino (templates e paráfrases, só pares que executam) e conjunto de validação separado | 2 | ⏳ |
+| T09 | Pares de treino (templates e paráfrases, só pares que executam) e conjunto de validação separado. 1.707 pares (1.570 treino, 137 validação por família); a trava de vazamento roda quando o T03 existir (`--avaliacao`) | 2 | ✅ 27/11 |
 | T10 | QLoRA no Colab e escolha do checkpoint por acurácia de execução | 2 | ⏳ |
 | T11 | Provedor local (4 bits, GTX 1650) e comparação dos três modelos | 2 | ⏳ |
 | T12 | README com os números do relatório | 2 | ⏳ |

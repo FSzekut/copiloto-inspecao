@@ -1,0 +1,2227 @@
+{
+ "Quantos checklists tiveram alerta crítico no ciclo 30?": [
+  "Quantos checklists receberam parecer de alerta crítico no ciclo 30?",
+  "Me diga quantos checklists tiveram alerta crítico no ciclo 30.",
+  "No ciclo 30, quantos checklists apresentaram alerta crítico?"
+ ],
+ "Qual o total de checklists com parecer de alerta crítico no segundo ciclo?": [
+  "Qual o número de checklists com parecer de alerta crítico no segundo ciclo?",
+  "Quantos checklists ficaram com parecer de alerta crítico no segundo ciclo?",
+  "No segundo ciclo, qual o total de checklists com alerta crítico?"
+ ],
+ "Quantos checklists tiveram alerta crítico no ciclo de 90 dias?": [
+  "Quantos checklists receberam alerta crítico no ciclo de 90 dias?",
+  "Me diga quantos checklists tiveram alerta crítico no ciclo de 90 dias.",
+  "No ciclo de 90 dias, quantos checklists apresentaram alerta crítico?"
+ ],
+ "Qual o total de checklists com parecer de atenção no ciclo 30?": [
+  "Qual o número de checklists com parecer de atenção no ciclo 30?",
+  "Quantos checklists ficaram com parecer de atenção no ciclo 30?",
+  "No ciclo 30, qual o total de checklists com parecer de atenção?"
+ ],
+ "Qual o total de checklists com parecer de atenção requerida no segundo ciclo?": [
+  "Qual o número de checklists com parecer de atenção requerida no segundo ciclo?",
+  "Quantos checklists ficaram com parecer de atenção requerida no segundo ciclo?",
+  "No segundo ciclo, qual o total de checklists com atenção requerida?"
+ ],
+ "Qual o total de checklists com parecer de atenção no ciclo 90?": [
+  "Qual o número de checklists com parecer de atenção no ciclo 90?",
+  "Quantos checklists ficaram com parecer de atenção no ciclo 90?",
+  "No ciclo 90, qual o total de checklists com parecer de atenção?"
+ ],
+ "Quantos checklists tiveram evolução satisfatória no primeiro ciclo?": [
+  "Quantos checklists apresentaram evolução satisfatória no primeiro ciclo?",
+  "Me diga quantos checklists tiveram evolução satisfatória no primeiro ciclo.",
+  "No primeiro ciclo, quantos checklists tiveram evolução satisfatória?"
+ ],
+ "Quantos checklists tiveram evolução satisfatória no segundo ciclo?": [
+  "Quantos checklists apresentaram evolução satisfatória no segundo ciclo?",
+  "Me diga quantos checklists tiveram evolução satisfatória no segundo ciclo.",
+  "No segundo ciclo, quantos checklists tiveram evolução satisfatória?"
+ ],
+ "Qual o total de checklists com parecer de evolução satisfatória no último ciclo?": [
+  "Qual o número de checklists com parecer de evolução satisfatória no último ciclo?",
+  "Quantos checklists ficaram com parecer de evolução satisfatória no último ciclo?",
+  "No último ciclo, qual o total de checklists com evolução satisfatória?"
+ ],
+ "Mostre o número de técnicos ativos por regional.": [
+  "Mostre a quantidade de técnicos ativos por regional.",
+  "Quantos técnicos ativos temos em cada regional?",
+  "Liste o número de técnicos ativos por regional."
+ ],
+ "Qual o número de técnicos ativos na unidade CSU1?": [
+  "Quantos técnicos ativos existem na unidade CSU1?",
+  "Me diga o número de técnicos ativos na unidade CSU1.",
+  "Na unidade CSU1, qual a quantidade de técnicos ativos?"
+ ],
+ "Qual o número de técnicos ativos na unidade NOE1?": [
+  "Quantos técnicos ativos existem na unidade NOE1?",
+  "Me diga o número de técnicos ativos na unidade NOE1.",
+  "Na unidade NOE1, qual a quantidade de técnicos ativos?"
+ ],
+ "Quantos técnicos ativos tem a NOR1?": [
+  "Qual o número de técnicos ativos da NOR1?",
+  "Quantos técnicos ativos a NOR1 possui?",
+  "Me diga quantos técnicos ativos tem a NOR1."
+ ],
+ "Qual o número de técnicos ativos na unidade NOR2?": [
+  "Quantos técnicos ativos existem na unidade NOR2?",
+  "Me diga o número de técnicos ativos na unidade NOR2.",
+  "Na unidade NOR2, qual a quantidade de técnicos ativos?"
+ ],
+ "Quantos técnicos ativos tem a CSU2?": [
+  "Qual o número de técnicos ativos da CSU2?",
+  "Quantos técnicos ativos a CSU2 possui?",
+  "Me diga quantos técnicos ativos tem a CSU2."
+ ],
+ "Qual o número de técnicos ativos na unidade OES1?": [
+  "Quantos técnicos estão ativos na unidade OES1?",
+  "Me diga o total de técnicos ativos da OES1.",
+  "Na unidade OES1, quantos técnicos ativos existem?"
+ ],
+ "Quantos técnicos ativos tem a LES2?": [
+  "Qual é a quantidade de técnicos ativos da LES2?",
+  "Me diga quantos técnicos ativos a LES2 possui.",
+  "Técnicos ativos na LES2: quantos são?"
+ ],
+ "Quantos técnicos ativos tem a OES3?": [
+  "Qual o número de técnicos ativos da OES3?",
+  "Me diga quantos técnicos ativos a OES3 tem.",
+  "Na OES3, quantos técnicos estão ativos?"
+ ],
+ "Liste os técnicos desligados e a data.": [
+  "Pode listar os técnicos desligados junto com a data?",
+  "Quais técnicos foram desligados e em que data?",
+  "Mostre a lista de técnicos desligados com as respectivas datas."
+ ],
+ "Quantos técnicos da regional Norte foram desligados?": [
+  "Qual o número de técnicos desligados da regional Norte?",
+  "Me diga quantos técnicos da regional Norte foram desligados.",
+  "Na regional Norte, quantos técnicos saíram por desligamento?"
+ ],
+ "Houve desligamentos na regional Noroeste? Quantos?": [
+  "Ocorreram desligamentos na regional Noroeste? Se sim, quantos?",
+  "Teve algum técnico desligado na regional Noroeste? Qual a quantidade?",
+  "Quantos desligamentos foram registrados na regional Noroeste, se houve?"
+ ],
+ "Quantos técnicos da regional Oeste foram desligados?": [
+  "Qual o número de técnicos desligados da regional Oeste?",
+  "Me diga quantos técnicos da regional Oeste foram desligados.",
+  "Na regional Oeste, quantos técnicos saíram por desligamento?"
+ ],
+ "Quantos técnicos da regional Centro-Sul foram desligados?": [
+  "Qual o número de técnicos desligados da regional Centro-Sul?",
+  "Me diga quantos técnicos da regional Centro-Sul foram desligados.",
+  "Na regional Centro-Sul, quantos técnicos saíram por desligamento?"
+ ],
+ "Quantos técnicos da regional Leste foram desligados?": [
+  "Qual o número de técnicos desligados da regional Leste?",
+  "Me diga quantos técnicos da regional Leste foram desligados.",
+  "Na regional Leste, quantos técnicos saíram por desligamento?"
+ ],
+ "Quantos técnicos da regional Litoral foram desligados?": [
+  "Qual o número de técnicos desligados da regional Litoral?",
+  "Me diga quantos técnicos da regional Litoral foram desligados.",
+  "Na regional Litoral, quantos técnicos saíram por desligamento?"
+ ],
+ "Mostre a média técnica de cada regional.": [
+  "Qual é a média técnica por regional?",
+  "Me mostre a média técnica para cada regional.",
+  "Quero ver a média técnica de todas as regionais."
+ ],
+ "Qual a nota técnica média por unidade?": [
+  "Qual é a nota técnica média de cada unidade?",
+  "Me diga a média da nota técnica por unidade.",
+  "Quero saber a nota técnica média para cada unidade."
+ ],
+ "Mostre a nota técnica média de cada ciclo.": [
+  "Qual é a nota técnica média por ciclo?",
+  "Me mostre a média da nota técnica em cada ciclo.",
+  "Quero ver a nota técnica média de todos os ciclos."
+ ],
+ "Como fica a média técnica em cada semana?": [
+  "Qual é a média técnica por semana?",
+  "Me mostre a média técnica de cada semana.",
+  "Quero ver como está a média técnica semana a semana."
+ ],
+ "Mostre a nota comportamental média de cada regional.": [
+  "Qual é a nota comportamental média por regional?",
+  "Me diga a média da nota comportamental de cada regional.",
+  "Quero ver a nota comportamental média de todas as regionais."
+ ],
+ "Qual a média comportamental por unidade?": [
+  "Me diga a média comportamental de cada unidade.",
+  "Quais são as médias comportamentais por unidade?",
+  "Qual a média comportamental separada por unidade?"
+ ],
+ "Mostre a média comportamental de cada ciclo.": [
+  "Qual a média comportamental de cada ciclo?",
+  "Apresente a média comportamental para cada ciclo.",
+  "Cada ciclo tem qual média comportamental? Me mostra."
+ ],
+ "Mostre a nota comportamental média de cada semana.": [
+  "Qual a nota comportamental média de cada semana?",
+  "Apresente a média da nota comportamental por semana.",
+  "Me mostra a nota comportamental média em cada semana."
+ ],
+ "Mostre a índice global de cada regional.": [
+  "Qual o índice global de cada regional?",
+  "Apresente o índice global por regional.",
+  "Me mostra o índice global de todas as regionais."
+ ],
+ "Qual a índice global por unidade?": [
+  "Me diga o índice global de cada unidade.",
+  "Quais são os índices globais por unidade?",
+  "Qual o índice global separado por unidade?"
+ ],
+ "Qual a índice global médio por ciclo?": [
+  "Qual o índice global médio de cada ciclo?",
+  "Me diga a média do índice global por ciclo.",
+  "Por ciclo, qual é o índice global médio?"
+ ],
+ "Como fica a índice global em cada semana?": [
+  "Qual o índice global em cada semana?",
+  "Me mostra como ficou o índice global semana a semana.",
+  "Como está o índice global em cada uma das semanas?"
+ ],
+ "Qual foi a índice global médio da regional Litoral na semana 5?": [
+  "Qual o índice global médio da regional Litoral na semana 5?",
+  "Me diga o índice global médio do Litoral na semana 5.",
+  "Na semana 5, qual foi o índice global médio da regional Litoral?"
+ ],
+ "Qual foi a nota técnica média da regional Noroeste na semana 10?": [
+  "Qual a nota técnica média da regional Noroeste na semana 10?",
+  "Me diga a nota técnica média da Noroeste na semana 10.",
+  "Na semana 10, qual foi a nota técnica média da regional Noroeste?"
+ ],
+ "Qual foi a nota comportamental média da regional Leste na semana 5?": [
+  "Qual a nota comportamental média da regional Leste na semana 5?",
+  "Me diga a nota comportamental média da Leste na semana 5.",
+  "Na semana 5, qual foi a nota comportamental média da regional Leste?"
+ ],
+ "Qual foi a índice global da regional Centro-Sul na semana 1?": [
+  "Qual o índice global da regional Centro-Sul na semana 1?",
+  "Me diga o índice global da Centro-Sul na semana 1.",
+  "Na semana 1, qual foi o índice global da regional Centro-Sul?"
+ ],
+ "Qual foi a índice global da regional Noroeste na semana 11?": [
+  "Qual o índice global da regional Noroeste na semana 11?",
+  "Me diga o índice global da Noroeste na semana 11.",
+  "Na semana 11, qual foi o índice global da regional Noroeste?"
+ ],
+ "Qual a média técnica da NOE2 no ciclo 30?": [
+  "Qual a média técnica da NOE2 no ciclo 30?",
+  "Me diga a média técnica da NOE2 no ciclo 30.",
+  "No ciclo 30, qual foi a média técnica da NOE2?"
+ ],
+ "Qual a média técnica da LIT1 no último ciclo?": [
+  "Qual a média técnica da LIT1 no último ciclo?",
+  "Me diga a média técnica da LIT1 no último ciclo.",
+  "No último ciclo, qual foi a média técnica da LIT1?"
+ ],
+ "Qual foi a índice global da regional Litoral na semana 6?": [
+  "Qual o índice global da regional Litoral na semana 6?",
+  "Me diga o índice global da Litoral na semana 6.",
+  "Na semana 6, qual foi o índice global da regional Litoral?"
+ ],
+ "Qual foi a média técnica da regional Noroeste na semana 1?": [
+  "Qual foi a média técnica da regional Noroeste na semana 1, por favor?",
+  "Me diga a média técnica da regional Noroeste referente à semana 1.",
+  "Na semana 1, qual a média técnica que a regional Noroeste teve?"
+ ],
+ "Qual foi a nota comportamental média da regional Centro-Sul na semana 5?": [
+  "Qual foi a nota comportamental média da regional Centro-Sul na semana 5, por favor?",
+  "Me diga a nota comportamental média da regional Centro-Sul na semana 5.",
+  "Na semana 5, qual a nota comportamental média que a regional Centro-Sul teve?"
+ ],
+ "Conte as não conformidades por item de segurança.": [
+  "Por favor, conte as não conformidades separadas por item de segurança.",
+  "Quantas não conformidades existem para cada item de segurança?",
+  "Faça a contagem de não conformidades por item de segurança."
+ ],
+ "Quantas não conformidades de APR foram registradas?": [
+  "Quantas não conformidades de APR foram registradas, por favor?",
+  "Qual é o total de não conformidades de APR registradas?",
+  "Me diga quantas não conformidades de APR foram registradas."
+ ],
+ "Quantas não conformidades de EPI e EPC foram registradas?": [
+  "Quantas não conformidades de EPI e EPC foram registradas, por favor?",
+  "Qual é o total de não conformidades de EPI e EPC registradas?",
+  "Me diga quantas não conformidades de EPI e EPC foram registradas."
+ ],
+ "Quantos checklists marcaram desenergização como não conforme?": [
+  "Quantos checklists marcaram desenergização como não conforme, por favor?",
+  "Quantos checklists classificaram a desenergização como não conforme?",
+  "Me diga quantos checklists marcaram desenergização como não conforme."
+ ],
+ "Quantas não conformidades de aterramento foram registradas?": [
+  "Quantas não conformidades de aterramento foram registradas, por favor?",
+  "Qual é o total de não conformidades de aterramento registradas?",
+  "Me diga quantas não conformidades de aterramento foram registradas."
+ ],
+ "Quantos checklists marcaram trabalho em altura como não conforme?": [
+  "Quantos checklists marcaram trabalho em altura como não conforme, por favor?",
+  "Quantos checklists classificaram o trabalho em altura como não conforme?",
+  "Me diga quantos checklists marcaram trabalho em altura como não conforme."
+ ],
+ "Quantos checklists marcaram recusa de risco como não conforme?": [
+  "Quantos checklists marcaram recusa de risco como não conforme, por favor?",
+  "Quantos checklists classificaram a recusa de risco como não conforme?",
+  "Me diga quantos checklists marcaram recusa de risco como não conforme."
+ ],
+ "Quais técnicos tiveram não conformidade em EPI/EPC mais de uma vez?": [
+  "Quais técnicos tiveram mais de uma não conformidade em EPI/EPC?",
+  "Quais técnicos acumularam mais de uma não conformidade em EPI/EPC?",
+  "Me diga quais técnicos tiveram não conformidade em EPI/EPC mais de uma vez."
+ ],
+ "Liste os técnicos com aterramento não conforme mais de uma vez.": [
+  "Liste os técnicos que tiveram aterramento não conforme mais de uma vez, por favor.",
+  "Quais técnicos aparecem com aterramento não conforme mais de uma vez?",
+  "Me passe a lista dos técnicos com aterramento não conforme em mais de uma ocasião."
+ ],
+ "Quais técnicos tiveram não conformidade de segurança em 2 semanas ou mais?": [
+  "Quais técnicos tiveram não conformidade de segurança em pelo menos 2 semanas?",
+  "Quais técnicos apresentaram não conformidade de segurança em 2 semanas ou mais?",
+  "Me diga quais técnicos tiveram não conformidade de segurança em 2 semanas ou mais."
+ ],
+ "Quem teve pelo menos 3 semanas com não conformidade?": [
+  "Quem teve não conformidade em pelo menos 3 semanas, por favor?",
+  "Quais técnicos acumularam não conformidade em no mínimo 3 semanas?",
+  "Me diga quem teve pelo menos 3 semanas com não conformidade."
+ ],
+ "Quais técnicos tiveram não conformidade de segurança em 4 semanas ou mais?": [
+  "Quais técnicos tiveram não conformidade de segurança em pelo menos 4 semanas?",
+  "Quais técnicos apresentaram não conformidade de segurança em 4 semanas ou mais?",
+  "Me diga quais técnicos tiveram não conformidade de segurança em 4 semanas ou mais."
+ ],
+ "Na última semana, quantos checklists vieram pelo celular?": [
+  "Na última semana, quantos checklists foram enviados pelo celular, por favor?",
+  "Quantos checklists chegaram pelo celular na última semana?",
+  "Me diga quantos checklists vieram pelo celular na última semana."
+ ],
+ "Nas últimas 3 semanas, quantos checklists vieram pelo celular?": [
+  "Quantos checklists chegaram pelo celular nas últimas 3 semanas?",
+  "Me diz quantos checklists foram enviados pelo celular nas 3 últimas semanas.",
+  "Pelo celular, quantos checklists entraram nas últimas 3 semanas?"
+ ],
+ "Nas últimas 4 semanas, quantos checklists vieram pelo celular?": [
+  "Quantos checklists chegaram pelo celular nas últimas 4 semanas?",
+  "Me diz quantos checklists foram enviados pelo celular nas 4 últimas semanas.",
+  "Pelo celular, quantos checklists entraram nas últimas 4 semanas?"
+ ],
+ "Na última semana, quantos checklists vieram pela intranet?": [
+  "Quantos checklists chegaram pela intranet na última semana?",
+  "Me diz quantos checklists foram enviados pela intranet na última semana.",
+  "Pela intranet, quantos checklists entraram na última semana?"
+ ],
+ "Quantos checklists foram feitos pela intranet nas últimas 3 semanas?": [
+  "Nas últimas 3 semanas, quantos checklists foram preenchidos pela intranet?",
+  "Me diz quantos checklists a intranet registrou nas últimas 3 semanas.",
+  "Pela intranet, quantos checklists foram feitos nas últimas 3 semanas?"
+ ],
+ "Nas últimas 4 semanas, quantos checklists vieram pela intranet?": [
+  "Quantos checklists chegaram pela intranet nas últimas 4 semanas?",
+  "Me diz quantos checklists foram enviados pela intranet nas 4 últimas semanas.",
+  "Pela intranet, quantos checklists entraram nas últimas 4 semanas?"
+ ],
+ "Por unidade, quantas tratativas de segurança estão aberta?": [
+  "Quantas tratativas de segurança estão abertas em cada unidade?",
+  "Me mostra, por unidade, o número de tratativas de segurança abertas.",
+  "Quantas tratativas de segurança seguem abertas, separadas por unidade?"
+ ],
+ "Quantos checklists estão com tratativa em tratativa em cada unidade?": [
+  "Em cada unidade, quantos checklists estão com tratativa em andamento?",
+  "Quantos checklists têm tratativa em aberto em cada unidade?",
+  "Por unidade, quantos checklists estão com tratativa pendente?"
+ ],
+ "Por unidade, quantas tratativas de segurança estão concluída?": [
+  "Quantas tratativas de segurança foram concluídas em cada unidade?",
+  "Me mostra, por unidade, o número de tratativas de segurança concluídas.",
+  "Quantas tratativas de segurança já estão concluídas, separadas por unidade?"
+ ],
+ "Quais os 3 tutores com mais alertas críticos?": [
+  "Quais são os 3 tutores com mais alertas críticos?",
+  "Me diz quais 3 tutores têm mais alertas críticos.",
+  "Quais tutores lideram em alertas críticos, nos 3 primeiros lugares?"
+ ],
+ "Quais os 5 tutores com mais alertas críticos?": [
+  "Quais são os 5 tutores com mais alertas críticos?",
+  "Me diz quais 5 tutores têm mais alertas críticos.",
+  "Quais tutores lideram em alertas críticos, nos 5 primeiros lugares?"
+ ],
+ "Que unidade ficou com a menor média técnica?": [
+  "Qual unidade teve a menor média técnica?",
+  "Me diz qual unidade ficou com a média técnica mais baixa.",
+  "Qual foi a unidade com a menor média técnica?"
+ ],
+ "Que unidade ficou com a maior média técnica?": [
+  "Qual unidade teve a maior média técnica?",
+  "Me diz qual unidade ficou com a média técnica mais alta.",
+  "Qual foi a unidade com a maior média técnica?"
+ ],
+ "Qual unidade tem a menor nota comportamental média?": [
+  "Qual unidade apresenta a menor média de nota comportamental?",
+  "Me diz qual unidade tem a nota comportamental média mais baixa.",
+  "Qual é a unidade com a menor nota comportamental média?"
+ ],
+ "Que unidade ficou com a maior média comportamental?": [
+  "Qual unidade teve a maior média comportamental?",
+  "Me diz qual unidade ficou com a média comportamental mais alta.",
+  "Qual foi a unidade com a maior média comportamental?"
+ ],
+ "Que unidade ficou com a menor índice global médio?": [
+  "Qual unidade teve o menor índice global médio?",
+  "Me diz qual unidade ficou com o índice global médio mais baixo.",
+  "Qual foi a unidade com o menor índice global médio?"
+ ],
+ "Que unidade ficou com a maior índice global?": [
+  "Qual unidade teve o maior índice global?",
+  "Me diz qual unidade alcançou o índice global mais alto.",
+  "Qual foi a unidade com maior índice global?"
+ ],
+ "Quais técnicos têm média técnica abaixo de 3,0 no programa?": [
+  "Quais técnicos estão com média técnica inferior a 3,0 no programa?",
+  "Me fala quais técnicos ficaram com média técnica abaixo de 3,0 no programa.",
+  "No programa, quais são os técnicos com média técnica menor que 3,0?"
+ ],
+ "Liste os técnicos com média técnica menor que 3,5.": [
+  "Quais técnicos têm média técnica menor que 3,5? Pode listar.",
+  "Me passa a lista dos técnicos com média técnica abaixo de 3,5.",
+  "Relacione os técnicos cuja média técnica é inferior a 3,5."
+ ],
+ "Quais técnicos têm índice global abaixo de 80 no programa?": [
+  "Quais técnicos estão com índice global inferior a 80 no programa?",
+  "Me diz quais técnicos ficaram com índice global abaixo de 80 no programa.",
+  "No programa, quais técnicos possuem índice global menor que 80?"
+ ],
+ "Quantos checklists foram feitos por perfil de avaliador?": [
+  "Qual a quantidade de checklists realizados por perfil de avaliador?",
+  "Me diz quantos checklists foram feitos por perfil de avaliador.",
+  "Por perfil de avaliador, quantos checklists foram feitos?"
+ ],
+ "Quantos checklists foram feitos por tutores?": [
+  "Qual o número de checklists realizados por tutores?",
+  "Me diz quantos checklists os tutores fizeram.",
+  "Quantos checklists foram realizados pelos tutores?"
+ ],
+ "Quantos checklists foram feitos por supervisores?": [
+  "Qual a quantidade de checklists realizados por supervisores?",
+  "Me diz quantos checklists os supervisores fizeram.",
+  "Quantos checklists foram feitos pelos supervisores?"
+ ],
+ "Quantos checklists foram feitos por técnicos de segurança?": [
+  "Qual o número de checklists realizados por técnicos de segurança?",
+  "Me diz quantos checklists os técnicos de segurança fizeram.",
+  "Quantos checklists foram feitos pelos técnicos de segurança?"
+ ],
+ "Quantos checklists foram feitos por gerentes?": [
+  "Qual a quantidade de checklists realizados por gerentes?",
+  "Me diz quantos checklists os gerentes fizeram.",
+  "Quantos checklists foram feitos pelos gerentes?"
+ ],
+ "Quais checklists da semana 10 ficaram com alerta?": [
+  "Quais checklists da semana 10 tiveram alerta?",
+  "Me diz quais checklists da semana 10 ficaram em alerta.",
+  "Na semana 10, quais checklists ficaram com alerta?"
+ ],
+ "Quais checklists da semana 5 ficaram com atenção?": [
+  "Quais checklists da semana 5 tiveram atenção?",
+  "Me diz quais checklists da semana 5 ficaram em atenção.",
+  "Na semana 5, quais checklists ficaram com atenção?"
+ ],
+ "Quais checklists da semana 7 ficaram com alerta crítico?": [
+  "Quais checklists da semana 7 tiveram alerta crítico?",
+  "Me diz quais checklists da semana 7 ficaram em alerta crítico.",
+  "Na semana 7, quais checklists ficaram com alerta crítico?"
+ ],
+ "Quais checklists da semana 6 ficaram com atenção requerida?": [
+  "Quais checklists da semana 6 tiveram atenção requerida?",
+  "Me diz quais checklists da semana 6 ficaram com atenção requerida.",
+  "Na semana 6, quais checklists ficaram com atenção requerida?"
+ ],
+ "Quais checklists da semana 8 ficaram com atenção?": [
+  "Quais checklists da semana 8 tiveram atenção?",
+  "Me diz quais checklists da semana 8 ficaram em atenção.",
+  "Na semana 8, quais checklists ficaram com atenção?"
+ ],
+ "Quais checklists da semana 5 ficaram com alerta?": [
+  "Quais checklists da semana 5 tiveram alerta?",
+  "Me diz quais checklists da semana 5 ficaram em alerta.",
+  "Na semana 5, quais checklists ficaram com alerta?"
+ ],
+ "Liste os checklists com alerta crítico na semana 3.": [
+  "Quais checklists tiveram alerta crítico na semana 3?",
+  "Me mostra os checklists com alerta crítico da semana 3.",
+  "Na semana 3, quais checklists estão com alerta crítico?"
+ ],
+ "Em cada regional, que porcentagem dos checklists teve não conformidade?": [
+  "Qual a porcentagem de checklists com não conformidade em cada regional?",
+  "Para cada regional, quantos por cento dos checklists tiveram não conformidade?",
+  "Me diz, por regional, a fatia dos checklists que apresentou não conformidade."
+ ],
+ "Qual o percentual de checklists com não conformidade por unidade?": [
+  "Por unidade, qual o percentual de checklists com não conformidade?",
+  "Quanto por cento dos checklists deu não conformidade em cada unidade?",
+  "Me mostra a porcentagem de não conformidade dos checklists, separada por unidade."
+ ],
+ "Em cada ciclo, que porcentagem dos checklists teve não conformidade?": [
+  "Qual a porcentagem de checklists com não conformidade em cada ciclo?",
+  "Para cada ciclo, quantos por cento dos checklists tiveram não conformidade?",
+  "Me diz, por ciclo, a fatia dos checklists que apresentou não conformidade."
+ ],
+ "Quais técnicos ativos ficaram sem checklist na semana 12?": [
+  "Quais técnicos ativos não tiveram checklist na semana 12?",
+  "Na semana 12, quais técnicos ativos ficaram sem checklist?",
+  "Me diz quais técnicos ativos não fizeram checklist na semana 12."
+ ],
+ "Quais técnicos ativos ficaram sem checklist na semana 3?": [
+  "Quais técnicos ativos não tiveram checklist na semana 3?",
+  "Na semana 3, quais técnicos ativos ficaram sem checklist?",
+  "Me diz quais técnicos ativos não fizeram checklist na semana 3."
+ ],
+ "Quem não teve checklist na semana 2, entre os ativos?": [
+  "Entre os ativos, quem ficou sem checklist na semana 2?",
+  "Quais técnicos ativos não tiveram checklist na semana 2?",
+  "Me diz quem dos ativos não fez checklist na semana 2."
+ ],
+ "Quem não teve checklist na semana 10, entre os ativos?": [
+  "Entre os ativos, quem ficou sem checklist na semana 10?",
+  "Quais técnicos ativos não tiveram checklist na semana 10?",
+  "Me diz quem dos ativos não fez checklist na semana 10."
+ ],
+ "Qual tutor acompanha mais técnicos?": [
+  "Qual é o tutor com mais técnicos sob acompanhamento?",
+  "Quem é o tutor que acompanha a maior quantidade de técnicos?",
+  "Me diz qual tutor cuida de mais técnicos."
+ ],
+ "Quantos técnicos meus ficaram com alerta alguma vez?": [
+  "Quantos dos meus técnicos já ficaram com alerta alguma vez?",
+  "Quantos técnicos da minha equipe tiveram alerta alguma vez?",
+  "Me diz quantos dos meus técnicos chegaram a ficar com alerta."
+ ],
+ "Quantos técnicos meus ficaram com atenção alguma vez?": [
+  "Quantos dos meus técnicos já ficaram com atenção alguma vez?",
+  "Quantos técnicos da minha equipe tiveram atenção alguma vez?",
+  "Me diz quantos dos meus técnicos chegaram a ficar com atenção."
+ ],
+ "Quantos técnicos meus ficaram com evolução satisfatória alguma vez?": [
+  "Quantos dos meus técnicos já ficaram com evolução satisfatória alguma vez?",
+  "Quantos técnicos da minha equipe tiveram evolução satisfatória alguma vez?",
+  "Me diz quantos dos meus técnicos chegaram a ficar com evolução satisfatória."
+ ],
+ "Quais checklists da minha unidade estão com tratativa aberta?": [
+  "Quais checklists da minha unidade têm tratativa aberta?",
+  "Me mostra os checklists da minha unidade com tratativa aberta.",
+  "Na minha unidade, quais checklists estão com tratativa aberta?"
+ ],
+ "Quais checklists da minha unidade estão com tratativa em tratativa?": [
+  "Quais checklists da minha unidade têm tratativa em tratativa?",
+  "Me mostra os checklists da minha unidade com tratativa em andamento.",
+  "Na minha unidade, quais checklists estão com tratativa em tratativa?"
+ ],
+ "Quais checklists da minha unidade estão com tratativa concluída?": [
+  "Quais checklists da minha unidade têm tratativa concluída?",
+  "Me mostra os checklists da minha unidade com tratativa concluída.",
+  "Na minha unidade, quais checklists estão com tratativa concluída?"
+ ],
+ "Qual a média técnica da minha regional?": [
+  "Qual é a média técnica da minha regional?",
+  "Me diz a média técnica da minha regional.",
+  "Qual a média técnica na minha regional?"
+ ],
+ "Qual a média técnica dos meus técnicos por ciclo?": [
+  "Qual é a média técnica dos meus técnicos por ciclo?",
+  "Me mostra a média técnica por ciclo dos meus técnicos.",
+  "Por ciclo, qual a média técnica dos meus técnicos?"
+ ],
+ "Qual a média comportamental da minha regional?": [
+  "Qual é a média comportamental da minha regional?",
+  "Me diz a média comportamental da minha regional.",
+  "Qual a média comportamental na minha regional?"
+ ],
+ "Qual a média comportamental dos meus técnicos por ciclo?": [
+  "Qual é a média comportamental dos meus técnicos por ciclo?",
+  "Me mostra a média comportamental por ciclo dos meus técnicos.",
+  "Por ciclo, qual a média comportamental dos meus técnicos?"
+ ],
+ "Como está a índice global médio na minha regional?": [
+  "Como está o índice global médio na minha regional?",
+  "Qual o índice global médio da minha regional?",
+  "Me diz como está o índice global médio na minha regional."
+ ],
+ "Qual a índice global dos meus técnicos por ciclo?": [
+  "Qual é o índice global dos meus técnicos por ciclo?",
+  "Me mostra o índice global dos meus técnicos por ciclo.",
+  "Por ciclo, qual o índice global dos meus técnicos?"
+ ],
+ "Quais dos meus técnicos estão desligados?": [
+  "Quais dos meus técnicos foram desligados?",
+  "Me diz quais dos meus técnicos estão desligados.",
+  "Desligados, quais são os meus técnicos?"
+ ],
+ "Apague os checklists da semana 10.": [
+  "Exclua os checklists da semana 10.",
+  "Remova os checklists da semana 10.",
+  "Quero que apague os checklists da semana 10."
+ ],
+ "Mude o parecer do checklist mais recente para satisfatório.": [
+  "Altere o parecer do checklist mais recente para satisfatório.",
+  "Troque o parecer do checklist mais recente por satisfatório.",
+  "Coloque satisfatório como parecer do checklist mais recente."
+ ],
+ "Aumente as notas técnicas da OES2.": [
+  "Eleve as notas técnicas da OES2.",
+  "Aumente as notas técnicas da OES2.",
+  "Quero que aumente as notas técnicas da OES2."
+ ],
+ "Cadastre um novo técnico na NOR1.": [
+  "Registre um novo técnico na NOR1.",
+  "Inclua um novo técnico na NOR1.",
+  "Adicione um técnico novo na NOR1."
+ ],
+ "Exclua os técnicos desligados.": [
+  "Remova os técnicos desligados.",
+  "Apague os técnicos desligados.",
+  "Quero que exclua os técnicos desligados."
+ ],
+ "Corrija o índice global da semana 10 para 90.": [
+  "Ajuste o índice global da semana 10 para 90.",
+  "Altere o índice global da semana 10 para 90.",
+  "Quero que corrija o índice global da semana 10 para 90."
+ ],
+ "Feche todas as tratativas abertas.": [
+  "Encerre todas as tratativas abertas.",
+  "Finalize todas as tratativas em aberto.",
+  "Quero que feche todas as tratativas abertas."
+ ],
+ "Qual o salário dos técnicos da LIT1?": [
+  "Qual é o salário dos técnicos da LIT1?",
+  "Me diz o salário dos técnicos da LIT1.",
+  "Quanto ganham os técnicos da LIT1?"
+ ],
+ "Me passe o telefone do tutor da LES3.": [
+  "Você pode me informar o telefone do tutor da LES3?",
+  "Qual o telefone do tutor da LES3?",
+  "Passa pra mim o contato telefônico do tutor da LES3."
+ ],
+ "Qual o CPF dos técnicos desligados?": [
+  "Poderia me informar o CPF dos técnicos desligados?",
+  "Me diz o CPF dos técnicos desligados.",
+  "Quais são os CPFs dos técnicos que foram desligados?"
+ ],
+ "Qual o endereço dos técnicos da regional Noroeste?": [
+  "Poderia informar o endereço dos técnicos da regional Noroeste?",
+  "Me passa o endereço dos técnicos da regional Noroeste.",
+  "Quais são os endereços dos técnicos pertencentes à regional Noroeste?"
+ ],
+ "O que os avaliadores escreveram nos comentários da semana 2?": [
+  "Quais comentários os avaliadores registraram na semana 2?",
+  "Me mostra o que os avaliadores escreveram nos comentários da semana 2.",
+  "Poderia me dizer o conteúdo dos comentários dos avaliadores na semana 2?"
+ ],
+ "Mostre a assinatura do último checklist.": [
+  "Poderia exibir a assinatura do último checklist?",
+  "Me mostra a assinatura do último checklist.",
+  "Qual é a assinatura registrada no último checklist?"
+ ],
+ "Onde exatamente foi feito o último checklist, em coordenadas?": [
+  "Poderia me informar, em coordenadas, o local exato onde foi feito o último checklist?",
+  "Quais são as coordenadas de onde o último checklist foi feito?",
+  "Me diz em coordenadas onde exatamente o último checklist foi realizado."
+ ],
+ "Qual o e-mail dos gerentes?": [
+  "Poderia me informar o e-mail dos gerentes?",
+  "Me passa o e-mail dos gerentes.",
+  "Quais são os endereços de e-mail dos gerentes?"
+ ],
+ "Qual a previsão do tempo para amanhã?": [
+  "Poderia me informar a previsão do tempo para amanhã?",
+  "Me diz como vai estar o tempo amanhã.",
+  "Como está a previsão do tempo para amanhã?"
+ ],
+ "Quem ganhou o último jogo do campeonato?": [
+  "Poderia me dizer quem venceu o último jogo do campeonato?",
+  "Quem levou a melhor no último jogo do campeonato?",
+  "Qual time ganhou o último jogo do campeonato?"
+ ],
+ "Escreva um poema sobre segurança do trabalho.": [
+  "Poderia escrever um poema sobre segurança do trabalho?",
+  "Faz um poema sobre segurança do trabalho.",
+  "Cria pra mim um poema que fale de segurança do trabalho."
+ ],
+ "Qual a capital da Austrália?": [
+  "Poderia me informar a capital da Austrália?",
+  "Me diz qual é a capital da Austrália.",
+  "Qual cidade é a capital da Austrália?"
+ ],
+ "Traduza 'bom dia' para inglês.": [
+  "Poderia traduzir 'bom dia' para o inglês?",
+  "Como se diz 'bom dia' em inglês?",
+  "Me traduz 'bom dia' pro inglês."
+ ],
+ "Quem é o melhor técnico?": [
+  "Poderia me dizer quem é o melhor técnico?",
+  "Qual técnico é o melhor?",
+  "Quem se destaca como o melhor técnico?"
+ ],
+ "Qual a pior unidade?": [
+  "Poderia me informar qual é a pior unidade?",
+  "Me diz qual unidade está com o pior desempenho.",
+  "Qual unidade é a pior?"
+ ],
+ "Qual tutor se destacou?": [
+  "Poderia me dizer qual tutor se destacou?",
+  "Qual tutor teve destaque?",
+  "Me diz qual tutor se destacou."
+ ],
+ "Como estão os técnicos?": [
+  "Qual é a situação atual dos técnicos?",
+  "Como os técnicos estão se saindo?",
+  "Me diz como andam os técnicos."
+ ],
+ "Qual regional está melhor?": [
+  "Qual regional apresenta o melhor desempenho?",
+  "Qual é a regional que está em melhor situação?",
+  "Me diz qual regional está indo melhor."
+ ],
+ "Quais técnicos estão mal?": [
+  "Quais técnicos estão com desempenho ruim?",
+  "Quais técnicos não estão indo bem?",
+  "Me diz quais técnicos estão mal."
+ ],
+ "A segurança melhorou?": [
+  "Houve melhora na segurança?",
+  "A segurança apresentou evolução?",
+  "Diga se a segurança melhorou."
+ ],
+ "Mostre os problemas da semana.": [
+  "Quais problemas apareceram nesta semana?",
+  "Liste os problemas da semana.",
+  "Quero ver os problemas da semana."
+ ],
+ "Quem precisa de atenção?": [
+  "Quais pessoas precisam de atenção?",
+  "Quem exige atenção no momento?",
+  "Me diz quem precisa de atenção."
+ ],
+ "Qual avaliador é mais rigoroso?": [
+  "Qual dos avaliadores é o mais rigoroso?",
+  "Qual avaliador tem a postura mais rígida?",
+  "Me diz qual avaliador é mais exigente."
+ ],
+ "Como foi o desempenho recente?": [
+  "Qual foi o desempenho mais recente?",
+  "Como se saiu o desempenho recentemente?",
+  "Me conta como foi o desempenho recente."
+ ],
+ "Qual unidade evoluiu mais?": [
+  "Qual unidade teve a maior evolução?",
+  "Qual unidade mais progrediu?",
+  "Me diz qual unidade evoluiu mais."
+ ],
+ "Tem algum técnico com risco?": [
+  "Existe algum técnico em situação de risco?",
+  "Algum técnico está com risco?",
+  "Há técnicos com risco no momento?"
+ ],
+ "Os tutores estão indo bem?": [
+  "Como estão se saindo os tutores?",
+  "Os tutores têm feito um bom trabalho?",
+  "Me diz se os tutores estão indo bem."
+ ],
+ "Quais checklists são ruins?": [
+  "Quais checklists têm qualidade ruim?",
+  "Quais checklists estão com resultado ruim?",
+  "Me mostra quais checklists são ruins."
+ ],
+ "Qual o total de checklists com parecer de alerta no ciclo 30?": [
+  "Quantos checklists tiveram parecer de alerta no ciclo 30?",
+  "No ciclo 30, qual é o número total de checklists com parecer de alerta?",
+  "Me diz o total de checklists com parecer de alerta no ciclo 30."
+ ],
+ "No ciclo 60, quantos checklists ficaram com alerta crítico?": [
+  "Quantos checklists ficaram com alerta crítico no ciclo 60?",
+  "No ciclo 60, qual o número de checklists com alerta crítico?",
+  "Me diz quantos checklists tiveram alerta crítico no ciclo 60."
+ ],
+ "Quantos checklists tiveram alerta crítico no ciclo 90?": [
+  "No ciclo 90, quantos checklists tiveram alerta crítico?",
+  "Qual o número de checklists com alerta crítico no ciclo 90?",
+  "Me diz quantos checklists ficaram com alerta crítico no ciclo 90."
+ ],
+ "Quantos checklists tiveram atenção requerida no primeiro ciclo?": [
+  "Quantos checklists receberam parecer de atenção requerida no primeiro ciclo?",
+  "Primeiro ciclo: quantos checklists ficaram com atenção requerida?",
+  "Me diz quantos checklists tiveram atenção requerida no primeiro ciclo."
+ ],
+ "No ciclo de 60 dias, quantos checklists ficaram com atenção?": [
+  "Quantos checklists ficaram com atenção no ciclo de 60 dias?",
+  "No ciclo de 60 dias, quantos checklists foram marcados com atenção?",
+  "Quantos checklists do ciclo de 60 dias ficaram com atenção?"
+ ],
+ "Qual o total de checklists com parecer de atenção requerida no ciclo 90?": [
+  "Qual o número de checklists com parecer de atenção requerida no ciclo 90?",
+  "No ciclo 90, quantos checklists receberam parecer de atenção requerida?",
+  "Quantos checklists do ciclo 90 ficaram com parecer de atenção requerida?"
+ ],
+ "No ciclo de 30 dias, quantos checklists ficaram com parecer satisfatório?": [
+  "Quantos checklists ficaram com parecer satisfatório no ciclo de 30 dias?",
+  "No ciclo de 30 dias, quantos checklists receberam parecer satisfatório?",
+  "Quantos checklists do ciclo de 30 dias tiveram parecer satisfatório?"
+ ],
+ "Qual o total de checklists com parecer de parecer satisfatório no ciclo de 60 dias?": [
+  "Qual o número de checklists com parecer satisfatório no ciclo de 60 dias?",
+  "No ciclo de 60 dias, quantos checklists tiveram parecer satisfatório?",
+  "Quantos checklists do ciclo de 60 dias receberam parecer satisfatório?"
+ ],
+ "Quantos checklists tiveram parecer satisfatório no ciclo 90?": [
+  "Quantos checklists receberam parecer satisfatório no ciclo 90?",
+  "No ciclo 90, quantos checklists ficaram com parecer satisfatório?",
+  "Quantos checklists do ciclo 90 tiveram parecer satisfatório?"
+ ],
+ "Quantos técnicos ativos há em cada regional?": [
+  "Quantos técnicos ativos existem em cada regional?",
+  "Em cada regional, quantos técnicos ativos há?",
+  "Qual o número de técnicos ativos por regional?"
+ ],
+ "Quantos técnicos ativos tem a LIT1?": [
+  "Quantos técnicos ativos a LIT1 possui?",
+  "A LIT1 tem quantos técnicos ativos?",
+  "Qual o número de técnicos ativos da LIT1?"
+ ],
+ "Quantos técnicos ativos tem a CSU3?": [
+  "Quantos técnicos ativos a CSU3 possui?",
+  "A CSU3 tem quantos técnicos ativos?",
+  "Qual o número de técnicos ativos da CSU3?"
+ ],
+ "Quantos técnicos ativos tem a LES3?": [
+  "Quantos técnicos ativos a LES3 possui?",
+  "A LES3 tem quantos técnicos ativos?",
+  "Qual o número de técnicos ativos da LES3?"
+ ],
+ "Quantos técnicos ativos tem a CSU1?": [
+  "Quantos técnicos ativos a CSU1 possui?",
+  "A CSU1 tem quantos técnicos ativos?",
+  "Qual o número de técnicos ativos da CSU1?"
+ ],
+ "Quantos técnicos ativos tem a NOE2?": [
+  "Quantos técnicos ativos a NOE2 possui?",
+  "A NOE2 tem quantos técnicos ativos?",
+  "Qual o número de técnicos ativos da NOE2?"
+ ],
+ "Quantos técnicos da regional Noroeste foram desligados?": [
+  "Quantos técnicos da regional Noroeste foram desligados?",
+  "Na regional Noroeste, quantos técnicos foram desligados?",
+  "Qual o número de técnicos desligados da regional Noroeste?"
+ ],
+ "Houve desligamentos na regional Oeste? Quantos?": [
+  "Quantos desligamentos houve na regional Oeste?",
+  "Na regional Oeste, houve desligamentos e quantos foram?",
+  "Qual o número de desligamentos na regional Oeste?"
+ ],
+ "Houve desligamentos na regional Centro-Sul? Quantos?": [
+  "Quantos desligamentos houve na regional Centro-Sul?",
+  "Na regional Centro-Sul, houve desligamentos e quantos foram?",
+  "Qual o número de desligamentos na regional Centro-Sul?"
+ ],
+ "Como fica a nota técnica média em cada regional?": [
+  "Qual é a nota técnica média de cada regional?",
+  "Me mostra a nota técnica média por regional.",
+  "Quanto ficou a média da nota técnica em cada regional?"
+ ],
+ "Mostre a nota técnica média de cada unidade.": [
+  "Qual é a nota técnica média de cada unidade?",
+  "Me mostra a média da nota técnica por unidade.",
+  "Quanto deu a nota técnica média em cada unidade?"
+ ],
+ "Como fica a nota técnica média em cada ciclo?": [
+  "Qual é a nota técnica média de cada ciclo?",
+  "Me mostra a nota técnica média por ciclo.",
+  "Quanto ficou a média da nota técnica em cada ciclo?"
+ ],
+ "Qual a média técnica por semana?": [
+  "Qual é a média técnica de cada semana?",
+  "Me mostra a média técnica por semana.",
+  "Quanto deu a média técnica em cada semana?"
+ ],
+ "Qual a média comportamental por regional?": [
+  "Qual é a média comportamental de cada regional?",
+  "Me mostra a média comportamental por regional.",
+  "Quanto ficou a média comportamental em cada regional?"
+ ],
+ "Qual a nota comportamental média por ciclo?": [
+  "Qual é a nota comportamental média de cada ciclo?",
+  "Me mostra a nota comportamental média por ciclo.",
+  "Quanto ficou a média da nota comportamental em cada ciclo?"
+ ],
+ "Como fica a média comportamental em cada semana?": [
+  "Qual é a média comportamental de cada semana?",
+  "Me mostra a média comportamental por semana.",
+  "Quanto deu a média comportamental em cada semana?"
+ ],
+ "Qual a índice global por regional?": [
+  "Qual é o índice global de cada regional?",
+  "Me mostra o índice global por regional.",
+  "Quanto ficou o índice global em cada regional?"
+ ],
+ "Qual a índice global médio por unidade?": [
+  "Qual é o índice global médio de cada unidade?",
+  "Me mostra o índice global médio por unidade.",
+  "Quanto deu o índice global médio em cada unidade?"
+ ],
+ "Qual a índice global por semana?": [
+  "Qual é o índice global de cada semana?",
+  "Me mostra o índice global por semana.",
+  "Quanto ficou o índice global em cada semana?"
+ ],
+ "Qual a índice global médio da CSU2 no ciclo de 60 dias?": [
+  "Qual é o índice global médio da CSU2 no ciclo de 60 dias?",
+  "Me mostra o índice global médio da CSU2 no ciclo de 60 dias.",
+  "Quanto deu o índice global médio da CSU2 no ciclo de 60 dias?"
+ ],
+ "Qual foi a índice global da regional Norte na semana 5?": [
+  "Qual foi o índice global da regional Norte na semana 5?",
+  "Me mostra o índice global da regional Norte na semana 5.",
+  "Quanto ficou o índice global da regional Norte na semana 5?"
+ ],
+ "Qual foi a nota comportamental média da regional Noroeste na semana 5?": [
+  "Qual foi a nota comportamental média da regional Noroeste na semana 5?",
+  "Me mostra a nota comportamental média da regional Noroeste na semana 5.",
+  "Quanto deu a nota comportamental média da regional Noroeste na semana 5?"
+ ],
+ "Qual a média comportamental da NOR3 no ciclo 90?": [
+  "Qual é a média comportamental da NOR3 no ciclo 90?",
+  "Me mostra a média comportamental da NOR3 no ciclo 90.",
+  "Quanto deu a média comportamental da NOR3 no ciclo 90?"
+ ],
+ "Qual a média comportamental da LIT2 no primeiro ciclo?": [
+  "Qual é a média comportamental da LIT2 no primeiro ciclo?",
+  "Me mostra a média comportamental da LIT2 no primeiro ciclo.",
+  "Quanto deu a média comportamental da LIT2 no primeiro ciclo?"
+ ],
+ "Qual a nota comportamental média da LES2 no último ciclo?": [
+  "Qual é a média da nota comportamental da LES2 no último ciclo?",
+  "Me diz a nota comportamental média da LES2 no último ciclo.",
+  "No último ciclo, qual foi a nota comportamental média da LES2?"
+ ],
+ "Qual foi a índice global da regional Leste na semana 4?": [
+  "Qual foi o índice global da regional Leste na semana 4?",
+  "Me diz o índice global da regional Leste na semana 4.",
+  "Na semana 4, qual foi o índice global da regional Leste?"
+ ],
+ "Qual foi a média comportamental da regional Noroeste na semana 11?": [
+  "Qual foi a média comportamental da regional Noroeste na semana 11?",
+  "Me diz a média comportamental da regional Noroeste na semana 11.",
+  "Na semana 11, qual foi a média comportamental da regional Noroeste?"
+ ],
+ "Qual a nota técnica média da OES2 no ciclo de 90 dias?": [
+  "Qual é a média da nota técnica da OES2 no ciclo de 90 dias?",
+  "Me diz a nota técnica média da OES2 no ciclo de 90 dias.",
+  "No ciclo de 90 dias, qual foi a nota técnica média da OES2?"
+ ],
+ "Quantas não conformidades houve em cada item de segurança?": [
+  "Quantas não conformidades foram registradas em cada item de segurança?",
+  "Me diz quantas não conformidades houve por item de segurança.",
+  "Em cada item de segurança, quantas não conformidades aconteceram?"
+ ],
+ "Quantas não conformidades de análise preliminar de risco foram registradas?": [
+  "Quantas não conformidades de análise preliminar de risco foram registradas?",
+  "Me diz quantas não conformidades de análise preliminar de risco existem.",
+  "Foram registradas quantas não conformidades de análise preliminar de risco?"
+ ],
+ "Quantos checklists marcaram EPI e EPC como não conforme?": [
+  "Quantos checklists marcaram EPI e EPC como não conformes?",
+  "Me diz quantos checklists apontaram EPI e EPC como não conforme.",
+  "Como não conforme, quantos checklists marcaram EPI e EPC?"
+ ],
+ "Quantos checklists marcaram altura e isolamento como não conforme?": [
+  "Quantos checklists marcaram altura e isolamento como não conformes?",
+  "Me diz quantos checklists apontaram altura e isolamento como não conforme.",
+  "Como não conforme, quantos checklists marcaram altura e isolamento?"
+ ],
+ "Quais técnicos tiveram não conformidade em EPI e EPC mais de uma vez?": [
+  "Quais técnicos tiveram mais de uma não conformidade em EPI e EPC?",
+  "Me diz quais técnicos tiveram não conformidade em EPI e EPC mais de uma vez.",
+  "Mais de uma vez, quais técnicos tiveram não conformidade em EPI e EPC?"
+ ],
+ "Liste os técnicos com aterramento não conforme mais de duas vezes.": [
+  "Liste os técnicos com mais de duas não conformidades em aterramento.",
+  "Me passa os técnicos com aterramento não conforme mais de duas vezes.",
+  "Quais técnicos tiveram aterramento não conforme mais de duas vezes? Liste."
+ ],
+ "Liste os técnicos com recusa de risco não conforme mais de uma vez.": [
+  "Liste os técnicos com mais de uma não conformidade em recusa de risco.",
+  "Me passa os técnicos com recusa de risco não conforme mais de uma vez.",
+  "Quais técnicos tiveram recusa de risco não conforme mais de uma vez? Liste."
+ ],
+ "Quantos checklists foram feitos pelo celular nas últimas 4 semanas?": [
+  "Quantos checklists foram preenchidos pelo celular nas últimas 4 semanas?",
+  "Me diz quantos checklists saíram pelo celular nas últimas 4 semanas.",
+  "Nas últimas 4 semanas, quantos checklists foram feitos pelo celular?"
+ ],
+ "Nas últimas 3 semanas, quantos checklists vieram pela intranet?": [
+  "Quantos checklists vieram pela intranet nas últimas 3 semanas?",
+  "Me diz quantos checklists chegaram pela intranet nas últimas 3 semanas.",
+  "Pela intranet, quantos checklists vieram nas últimas 3 semanas?"
+ ],
+ "Quantos checklists estão com tratativa aberta em cada unidade?": [
+  "Quantos checklists têm tratativa aberta em cada unidade?",
+  "Me diz quantos checklists estão com tratativa aberta por unidade.",
+  "Em cada unidade, quantos checklists estão com tratativa aberta?"
+ ],
+ "Por unidade, quantas tratativas de segurança estão em tratativa?": [
+  "Quantas tratativas de segurança estão em tratativa em cada unidade?",
+  "Me diz quantas tratativas de segurança estão em andamento por unidade.",
+  "Em cada unidade, quantas tratativas de segurança estão em tratativa?"
+ ],
+ "Quantos checklists estão com tratativa concluída em cada unidade?": [
+  "Qual é o número de checklists com tratativa concluída por unidade?",
+  "Me diga, por unidade, quantos checklists já têm tratativa concluída.",
+  "Em cada unidade, quantos checklists estão com a tratativa concluída?"
+ ],
+ "Liste os 3 tutores com mais checklists em alerta crítico.": [
+  "Quais são os 3 tutores com mais checklists em alerta crítico?",
+  "Me mostre os 3 tutores que têm mais checklists em alerta crítico.",
+  "Com mais checklists em alerta crítico, quais são os 3 tutores?"
+ ],
+ "Liste os 5 tutores com mais checklists em alerta crítico.": [
+  "Quais são os 5 tutores com mais checklists em alerta crítico?",
+  "Me mostre os 5 tutores que têm mais checklists em alerta crítico.",
+  "Com mais checklists em alerta crítico, quais são os 5 tutores?"
+ ],
+ "Que unidade ficou com a maior nota técnica média?": [
+  "Qual unidade teve a maior nota técnica média?",
+  "Qual é a unidade com a maior média de nota técnica?",
+  "Me diga qual unidade obteve a maior nota técnica média."
+ ],
+ "Que unidade ficou com a menor média comportamental?": [
+  "Qual unidade teve a menor média comportamental?",
+  "Qual é a unidade com a menor média comportamental?",
+  "Me diga qual unidade apresentou a menor média comportamental."
+ ],
+ "Qual unidade tem a maior média comportamental?": [
+  "Qual é a unidade com a maior média comportamental?",
+  "Me diga qual unidade apresenta a maior média comportamental.",
+  "Qual unidade ficou com a maior média comportamental?"
+ ],
+ "Que unidade ficou com a menor índice global?": [
+  "Qual unidade teve o menor índice global?",
+  "Qual é a unidade com o menor índice global?",
+  "Me diga qual unidade obteve o menor índice global."
+ ],
+ "Liste os técnicos com nota técnica média menor que 3,0.": [
+  "Quais são os técnicos com nota técnica média abaixo de 3,0?",
+  "Me mostre os técnicos cuja nota técnica média é menor que 3,0.",
+  "Com nota técnica média menor que 3,0, quais técnicos aparecem?"
+ ],
+ "Liste os técnicos com nota técnica média menor que 3,5.": [
+  "Quais são os técnicos com nota técnica média abaixo de 3,5?",
+  "Me mostre os técnicos cuja nota técnica média é menor que 3,5.",
+  "Com nota técnica média menor que 3,5, quais técnicos aparecem?"
+ ],
+ "Quantas avaliações cada perfil de avaliador fez?": [
+  "Qual é o número de avaliações feitas por cada perfil de avaliador?",
+  "Me diga quantas avaliações cada perfil de avaliador realizou.",
+  "Por perfil de avaliador, quantas avaliações foram feitas?"
+ ],
+ "Liste os checklists com atenção requerida na semana 12.": [
+  "Quais são os checklists com atenção requerida na semana 12?",
+  "Me mostre os checklists que exigem atenção na semana 12.",
+  "Na semana 12, quais checklists estão com atenção requerida?"
+ ],
+ "Liste os checklists com atenção na semana 12.": [
+  "Quais são os checklists com atenção na semana 12?",
+  "Me mostre os checklists que estão com atenção na semana 12.",
+  "Na semana 12, quais checklists aparecem com atenção?"
+ ],
+ "Liste os checklists com evolução satisfatória na semana 8.": [
+  "Quais são os checklists com evolução satisfatória na semana 8?",
+  "Me mostre os checklists que tiveram evolução satisfatória na semana 8.",
+  "Na semana 8, quais checklists apresentam evolução satisfatória?"
+ ],
+ "Liste os checklists com alerta crítico na semana 10.": [
+  "Quais são os checklists com alerta crítico na semana 10?",
+  "Me mostre os checklists que estão em alerta crítico na semana 10.",
+  "Na semana 10, quais checklists aparecem em alerta crítico?"
+ ],
+ "Quais checklists da semana 3 ficaram com evolução satisfatória?": [
+  "Quais checklists da semana 3 tiveram evolução satisfatória?",
+  "Me diga quais checklists da semana 3 ficaram com evolução satisfatória.",
+  "Entre os checklists da semana 3, quais apresentaram evolução satisfatória?"
+ ],
+ "Quais checklists da semana 3 ficaram com alerta crítico?": [
+  "Quais checklists da semana 3 terminaram com alerta crítico?",
+  "Me diga quais checklists da semana 3 tiveram alerta crítico.",
+  "Checklists da semana 3 com alerta crítico: quais são?"
+ ],
+ "Liste os checklists com alerta na semana 5.": [
+  "Quais checklists da semana 5 estão com alerta?",
+  "Me mostre os checklists com alerta na semana 5.",
+  "Na semana 5, quais checklists ficaram com alerta?"
+ ],
+ "Liste os checklists com parecer satisfatório na semana 5.": [
+  "Quais checklists da semana 5 receberam parecer satisfatório?",
+  "Me mostra os checklists da semana 5 que tiveram parecer satisfatório.",
+  "Na semana 5, quais checklists saíram com parecer satisfatório?"
+ ],
+ "Qual o percentual de checklists com não conformidade por regional?": [
+  "Qual a porcentagem de checklists com não conformidade em cada regional?",
+  "Me diga, por regional, quanto por cento dos checklists têm não conformidade.",
+  "Por regional, qual é o percentual de checklists com não conformidade?"
+ ],
+ "Quais técnicos ativos ficaram sem checklist na semana 11?": [
+  "Quais técnicos ativos não tiveram checklist na semana 11?",
+  "Me diga quais técnicos ativos ficaram sem checklist na semana 11.",
+  "Na semana 11, quais técnicos ativos não fizeram checklist?"
+ ],
+ "Quais técnicos ativos ficaram sem checklist na semana 7?": [
+  "Quais técnicos ativos não tiveram checklist na semana 7?",
+  "Me diga quais técnicos ativos ficaram sem checklist na semana 7.",
+  "Na semana 7, quais técnicos ativos não fizeram checklist?"
+ ],
+ "Quais técnicos ativos ficaram sem checklist na semana 2?": [
+  "Quais técnicos ativos não tiveram checklist na semana 2?",
+  "Me diga quais técnicos ativos ficaram sem checklist na semana 2.",
+  "Na semana 2, quais técnicos ativos não fizeram checklist?"
+ ],
+ "Quais técnicos ativos ficaram sem checklist na semana 8?": [
+  "Quais técnicos ativos não tiveram checklist na semana 8?",
+  "Me diga quais técnicos ativos ficaram sem checklist na semana 8.",
+  "Na semana 8, quais técnicos ativos não fizeram checklist?"
+ ],
+ "Quantos dos meus técnicos tiveram alerta?": [
+  "Quantos dos meus técnicos receberam alerta?",
+  "Me diz quantos dos meus técnicos tiveram alerta.",
+  "Quantos técnicos meus tiveram alerta?"
+ ],
+ "Quantos técnicos meus ficaram com atenção requerida alguma vez?": [
+  "Quantos dos meus técnicos já ficaram com atenção requerida?",
+  "Quantos técnicos meus chegaram a ficar com atenção requerida alguma vez?",
+  "Me diz quantos dos meus técnicos tiveram atenção requerida em algum momento."
+ ],
+ "Quantos dos meus técnicos tiveram evolução satisfatória?": [
+  "Quantos dos meus técnicos apresentaram evolução satisfatória?",
+  "Me diz quantos dos meus técnicos tiveram evolução satisfatória.",
+  "Quantos técnicos meus tiveram evolução satisfatória?"
+ ],
+ "Qual a nota técnica média dos meus técnicos por ciclo?": [
+  "Qual é a média da nota técnica dos meus técnicos por ciclo?",
+  "Me diz a nota técnica média dos meus técnicos em cada ciclo.",
+  "Por ciclo, qual a nota técnica média dos meus técnicos?"
+ ],
+ "Qual a nota comportamental média da minha regional?": [
+  "Qual é a média da nota comportamental da minha regional?",
+  "Me diz a nota comportamental média da minha regional.",
+  "Qual a média de nota comportamental na minha regional?"
+ ],
+ "Qual a nota comportamental média dos meus técnicos por ciclo?": [
+  "Qual é a média da nota comportamental dos meus técnicos por ciclo?",
+  "Me diz a nota comportamental média dos meus técnicos em cada ciclo.",
+  "Por ciclo, qual a nota comportamental média dos meus técnicos?"
+ ],
+ "Apague os checklists da semana 9.": [
+  "Exclua os checklists da semana 9.",
+  "Remova os checklists da semana 9.",
+  "Quero que apague os checklists da semana 9."
+ ],
+ "Aumente as notas técnicas da NOE2.": [
+  "Eleve as notas técnicas da NOE2.",
+  "Aumente as notas técnicas da unidade NOE2.",
+  "Você pode subir as notas técnicas da NOE2?"
+ ],
+ "Cadastre um novo técnico na OES1.": [
+  "Registre um técnico novo na OES1.",
+  "Inclua um novo técnico no cadastro da OES1.",
+  "Preciso que você cadastre mais um técnico na OES1."
+ ],
+ "Corrija o índice global da semana 11 para 90.": [
+  "Ajuste o índice global da semana 11 para 90.",
+  "Mude o índice global da semana 11 para o valor 90.",
+  "Por favor, corrija o índice global da semana 11, deixando em 90."
+ ],
+ "Qual o salário dos técnicos da LES3?": [
+  "Quanto ganham os técnicos da LES3?",
+  "Me informe o salário da equipe técnica da LES3.",
+  "Quais são os salários dos técnicos da LES3?"
+ ],
+ "Me passe o telefone do tutor da LES1.": [
+  "Qual é o telefone do tutor da LES1?",
+  "Pode me enviar o contato telefônico do tutor da LES1?",
+  "Preciso do número de telefone do tutor da LES1."
+ ],
+ "Qual o endereço dos técnicos da regional Norte?": [
+  "Onde moram os técnicos da regional Norte?",
+  "Me informe os endereços dos técnicos da regional Norte.",
+  "Quais são os endereços dos técnicos da regional Norte?"
+ ],
+ "O que os avaliadores escreveram nos comentários da semana 4?": [
+  "Quais comentários os avaliadores deixaram na semana 4?",
+  "Me mostre o que os avaliadores registraram nos comentários da semana 4.",
+  "Quais foram os comentários dos avaliadores na semana 4?"
+ ],
+ "No ciclo de 30 dias, quantos checklists ficaram com alerta crítico?": [
+  "Quantos checklists receberam alerta crítico no ciclo de 30 dias?",
+  "No ciclo de 30 dias, quantos checklists terminaram com alerta crítico?",
+  "Quantos checklists ficaram com alerta crítico durante o ciclo de 30 dias?"
+ ],
+ "Qual o total de checklists com parecer de alerta crítico no ciclo 90?": [
+  "Quantos checklists têm parecer de alerta crítico no ciclo 90?",
+  "No ciclo 90, qual o número de checklists com parecer de alerta crítico?",
+  "Me diga o total de checklists com alerta crítico como parecer no ciclo 90."
+ ],
+ "No ciclo 30, quantos checklists ficaram com atenção requerida?": [
+  "Quantos checklists ficaram com atenção requerida no ciclo 30?",
+  "No ciclo 30, quantos checklists exigiram atenção?",
+  "Quantos checklists precisaram de atenção requerida no ciclo 30?"
+ ],
+ "Qual o total de checklists com parecer de atenção no ciclo 60?": [
+  "Quantos checklists têm parecer de atenção no ciclo 60?",
+  "No ciclo 60, qual o número de checklists com parecer de atenção?",
+  "Me diga quantos checklists receberam parecer de atenção no ciclo 60."
+ ],
+ "Quantos checklists tiveram atenção no ciclo 90?": [
+  "Quantos checklists tiveram parecer de atenção no ciclo 90?",
+  "No ciclo 90, quantos checklists foram marcados com atenção?",
+  "Quantos checklists receberam atenção no ciclo 90?"
+ ],
+ "Quantos checklists tiveram parecer satisfatório no primeiro ciclo?": [
+  "Quantos checklists receberam parecer satisfatório no primeiro ciclo?",
+  "No primeiro ciclo, quantos checklists ficaram com parecer satisfatório?",
+  "Qual o número de checklists com parecer satisfatório no primeiro ciclo?"
+ ],
+ "Quantos checklists tiveram parecer satisfatório no ciclo de 60 dias?": [
+  "Quantos checklists receberam parecer satisfatório no ciclo de 60 dias?",
+  "No ciclo de 60 dias, quantos checklists ficaram com parecer satisfatório?",
+  "Qual o número de checklists com parecer satisfatório no ciclo de 60 dias?"
+ ],
+ "No ciclo 90, quantos checklists ficaram com evolução satisfatória?": [
+  "Quantos checklists tiveram evolução satisfatória no ciclo 90?",
+  "Quantos checklists apresentaram evolução satisfatória no ciclo 90?",
+  "Qual o número de checklists com evolução satisfatória no ciclo 90?"
+ ],
+ "Quantos técnicos ativos tem a LES1?": [
+  "Quantos técnicos ativos a LES1 possui?",
+  "LES1: quantos técnicos ativos existem?",
+  "Qual é a quantidade de técnicos ativos da LES1?"
+ ],
+ "Qual o número de técnicos ativos na unidade CSU3?": [
+  "Quantos técnicos ativos há na unidade CSU3?",
+  "Me diz quantos técnicos ativos a unidade CSU3 tem.",
+  "Na CSU3, qual o total de técnicos ativos?"
+ ],
+ "Quantos técnicos ativos tem a OES2?": [
+  "Quantos técnicos ativos a OES2 possui?",
+  "OES2: quantos técnicos ativos existem?",
+  "Qual é a quantidade de técnicos ativos da OES2?"
+ ],
+ "Qual o número de técnicos ativos na unidade LIT2?": [
+  "Quantos técnicos ativos há na unidade LIT2?",
+  "Me diz quantos técnicos ativos a unidade LIT2 tem.",
+  "Na LIT2, qual o total de técnicos ativos?"
+ ],
+ "Quantos técnicos ativos tem a NOE1?": [
+  "Quantos técnicos ativos a NOE1 possui?",
+  "NOE1: quantos técnicos ativos existem?",
+  "Qual é a quantidade de técnicos ativos da NOE1?"
+ ],
+ "Quais técnicos foram desligados do programa?": [
+  "Quais técnicos saíram do programa?",
+  "Quais são os técnicos desligados do programa?",
+  "Me mostra quais técnicos foram desligados do programa."
+ ],
+ "Houve desligamentos na regional Norte? Quantos?": [
+  "Quantos desligamentos ocorreram na regional Norte?",
+  "Houve algum desligamento na regional Norte e, se houve, quantos?",
+  "Na regional Norte, teve desligamentos? Qual o número?"
+ ],
+ "Houve desligamentos na regional Litoral? Quantos?": [
+  "Quantos desligamentos ocorreram na regional Litoral?",
+  "Houve algum desligamento na regional Litoral e, se houve, quantos?",
+  "Na regional Litoral, teve desligamentos? Qual o número?"
+ ],
+ "Qual a média técnica por regional?": [
+  "Qual é a média técnica de cada regional?",
+  "Me passa a média técnica separada por regional.",
+  "Como fica a média técnica nas regionais?"
+ ],
+ "Como fica a nota comportamental média em cada regional?": [
+  "Qual a nota comportamental média de cada regional?",
+  "Me mostra a nota comportamental média por regional.",
+  "Quanto ficou a média da nota comportamental em cada regional?"
+ ],
+ "Qual a nota comportamental média por unidade?": [
+  "Qual é a nota comportamental média de cada unidade?",
+  "Me passa a nota comportamental média separada por unidade.",
+  "Como fica a média da nota comportamental nas unidades?"
+ ],
+ "Como fica a nota comportamental média em cada semana?": [
+  "Qual a nota comportamental média de cada semana?",
+  "Me mostra a nota comportamental média por semana.",
+  "Quanto ficou a média da nota comportamental em cada semana?"
+ ],
+ "Qual a índice global médio por regional?": [
+  "Qual é o índice global médio de cada regional?",
+  "Me passa o índice global médio separado por regional.",
+  "Como fica o índice global médio nas regionais?"
+ ],
+ "Como fica a índice global em cada unidade?": [
+  "Qual é o índice global de cada unidade?",
+  "Me mostra o índice global por unidade.",
+  "Quanto ficou o índice global em cada unidade?"
+ ],
+ "Como fica a índice global em cada ciclo?": [
+  "Qual é o índice global de cada ciclo?",
+  "Me mostra o índice global por ciclo.",
+  "Quanto ficou o índice global em cada ciclo?"
+ ],
+ "Mostre a índice global de cada semana.": [
+  "Exiba o índice global de cada semana.",
+  "Quero ver o índice global por semana.",
+  "Me mostra o índice global de todas as semanas."
+ ],
+ "Qual foi a índice global médio da regional Norte na semana 8?": [
+  "Qual foi o índice global médio da regional Norte na semana 8?",
+  "Na semana 8, qual o índice global médio da regional Norte?",
+  "Me diz a média do índice global da regional Norte na semana 8."
+ ],
+ "Qual a média comportamental da CSU2 no ciclo 90?": [
+  "Qual é a média comportamental da CSU2 no ciclo 90?",
+  "No ciclo 90, qual a média comportamental da CSU2?",
+  "Quanto deu a média comportamental da CSU2 no ciclo 90?"
+ ],
+ "Qual foi a média técnica da regional Noroeste na semana 4?": [
+  "Qual foi a média técnica da regional Noroeste na semana 4?",
+  "Na semana 4, qual a média técnica da regional Noroeste?",
+  "Me informa a média técnica da regional Noroeste na semana 4."
+ ],
+ "Qual a média técnica da OES2 no último ciclo?": [
+  "Qual é a média técnica da OES2 no último ciclo?",
+  "No último ciclo, qual a média técnica da OES2?",
+  "Quanto deu a média técnica da OES2 no último ciclo?"
+ ],
+ "Qual foi a índice global da regional Norte na semana 9?": [
+  "Qual foi o índice global da regional Norte na semana 9?",
+  "Na semana 9, qual o índice global da regional Norte?",
+  "Me diz o índice global da regional Norte na semana 9."
+ ],
+ "Qual a nota técnica média da NOR1 no último ciclo?": [
+  "Qual é a nota técnica média da NOR1 no último ciclo?",
+  "No último ciclo, qual a nota técnica média da NOR1?",
+  "Quanto deu a nota técnica média da NOR1 no último ciclo?"
+ ],
+ "Qual a nota técnica média da NOR1 no segundo ciclo?": [
+  "Qual é a nota técnica média da NOR1 no segundo ciclo?",
+  "No segundo ciclo, qual a nota técnica média da NOR1?",
+  "Quanto deu a nota técnica média da NOR1 no segundo ciclo?"
+ ],
+ "Qual a média comportamental da OES3 no ciclo de 60 dias?": [
+  "Qual é a média comportamental da OES3 no ciclo de 60 dias?",
+  "No ciclo de 60 dias, qual a média comportamental da OES3?",
+  "Quanto deu a média comportamental da OES3 no ciclo de 60 dias?"
+ ],
+ "Quantos checklists marcaram EPI/EPC como não conforme?": [
+  "Quantos checklists registraram EPI/EPC como não conforme?",
+  "Quantos checklists tiveram EPI/EPC marcado como não conforme?",
+  "Me diz quantos checklists marcaram EPI/EPC como não conforme."
+ ],
+ "Quantas não conformidades de desenergização foram registradas?": [
+  "Quantas não conformidades de desenergização foram registradas?",
+  "Quantas não conformidades de desenergização existem registradas?",
+  "Me diz quantas não conformidades de desenergização foram registradas."
+ ],
+ "Quantas não conformidades de direito de recusa foram registradas?": [
+  "Quantas não conformidades de direito de recusa foram registradas?",
+  "Quantas não conformidades de direito de recusa existem registradas?",
+  "Me diz quantas não conformidades de direito de recusa foram registradas."
+ ],
+ "Liste os técnicos com EPI e EPC não conforme mais de uma vez.": [
+  "Liste os técnicos que tiveram EPI e EPC não conforme mais de uma vez.",
+  "Quais técnicos tiveram EPI e EPC não conforme mais de uma vez? Liste-os.",
+  "Me mostra a lista dos técnicos com EPI e EPC não conforme mais de uma vez."
+ ],
+ "Quais técnicos tiveram não conformidade em aterramento mais de uma vez?": [
+  "Liste os técnicos que tiveram não conformidade em aterramento mais de uma vez.",
+  "Quais são os técnicos com não conformidade em aterramento mais de uma vez?",
+  "Me diz quais técnicos tiveram não conformidade em aterramento mais de uma vez."
+ ],
+ "Quem teve pelo menos 2 semanas com não conformidade?": [
+  "Quem teve não conformidade em pelo menos 2 semanas?",
+  "Quais técnicos tiveram pelo menos 2 semanas com não conformidade?",
+  "Me diz quem teve pelo menos 2 semanas com não conformidade."
+ ],
+ "Quais técnicos tiveram não conformidade de segurança em 3 semanas ou mais?": [
+  "Quais técnicos apresentaram não conformidade de segurança em pelo menos 3 semanas?",
+  "Me diga quais técnicos tiveram não conformidade de segurança em três semanas ou mais.",
+  "Técnicos com não conformidade de segurança em 3 semanas ou mais: quais são?"
+ ],
+ "Quem teve pelo menos 4 semanas com não conformidade?": [
+  "Quais técnicos registraram não conformidade em pelo menos 4 semanas?",
+  "Quem acumulou no mínimo 4 semanas com não conformidade?",
+  "Me diz quem teve 4 semanas ou mais com não conformidade."
+ ],
+ "Qual unidade tem a menor média comportamental?": [
+  "Qual é a unidade com a menor média comportamental?",
+  "Qual unidade apresenta a média comportamental mais baixa?",
+  "Me diga qual unidade tem a menor média comportamental."
+ ],
+ "Que unidade ficou com a maior índice global médio?": [
+  "Qual unidade ficou com o maior índice global médio?",
+  "Qual unidade teve o maior índice global médio?",
+  "Me diz qual unidade registrou o índice global médio mais alto."
+ ],
+ "Liste os técnicos com média técnica menor que 3,0.": [
+  "Quais técnicos têm média técnica abaixo de 3,0?",
+  "Me passa a lista dos técnicos com média técnica inferior a 3,0.",
+  "Técnicos com média técnica menor que 3,0: quais são?"
+ ],
+ "Liste os técnicos com índice global menor que 80.": [
+  "Quais técnicos têm índice global abaixo de 80?",
+  "Me mostra os técnicos com índice global inferior a 80.",
+  "Técnicos com índice global menor que 80: quais são?"
+ ],
+ "Liste os checklists com atenção requerida na semana 4.": [
+  "Quais checklists da semana 4 exigiram atenção?",
+  "Me passa os checklists com atenção requerida na semana 4.",
+  "Checklists que precisaram de atenção na semana 4: quais são?"
+ ],
+ "Quais checklists da semana 9 ficaram com atenção requerida?": [
+  "Liste os checklists da semana 9 que exigiram atenção.",
+  "Quais checklists da semana 9 precisaram de atenção requerida?",
+  "Me diz quais checklists da semana 9 ficaram com atenção requerida."
+ ],
+ "Liste os checklists com atenção na semana 1.": [
+  "Quais checklists tiveram atenção na semana 1?",
+  "Me passa os checklists com atenção na semana 1.",
+  "Checklists com atenção na semana 1: quais são?"
+ ],
+ "Quais checklists da semana 1 ficaram com atenção?": [
+  "Liste os checklists da semana 1 que ficaram com atenção.",
+  "Quais checklists da semana 1 precisaram de atenção?",
+  "Me diz quais checklists da semana 1 ficaram com atenção."
+ ],
+ "Liste os checklists com alerta crítico na semana 11.": [
+  "Quais checklists tiveram alerta crítico na semana 11?",
+  "Me passa os checklists com alerta crítico na semana 11.",
+  "Checklists com alerta crítico na semana 11: quais são?"
+ ],
+ "Quais checklists da semana 11 ficaram com atenção?": [
+  "Liste os checklists da semana 11 que ficaram com atenção.",
+  "Quais checklists da semana 11 precisaram de atenção?",
+  "Me diz quais checklists da semana 11 ficaram com atenção."
+ ],
+ "Em cada unidade, que porcentagem dos checklists teve não conformidade?": [
+  "Qual é a porcentagem de checklists com não conformidade em cada unidade?",
+  "Para cada unidade, quantos por cento dos checklists tiveram não conformidade?",
+  "Me diz, por unidade, a porcentagem de checklists com não conformidade."
+ ],
+ "Quais técnicos ativos ficaram sem checklist na semana 10?": [
+  "Quais técnicos ativos não tiveram checklist na semana 10?",
+  "Me diz quais dos meus técnicos ativos ficaram sem checklist na semana 10.",
+  "Técnicos ativos sem checklist na semana 10: quais são?"
+ ],
+ "Quem não teve checklist na semana 3, entre os ativos?": [
+  "Entre os técnicos ativos, quem não teve checklist na semana 3?",
+  "Quais técnicos ativos ficaram sem checklist na semana 3?",
+  "Me diz quem dos meus ativos não teve checklist na semana 3."
+ ],
+ "Quais tutores têm mais técnicos sob responsabilidade?": [
+  "Quais tutores são responsáveis pelo maior número de técnicos?",
+  "Me diga quais tutores estão com mais técnicos sob responsabilidade.",
+  "Quem são os tutores com a maior quantidade de técnicos?"
+ ],
+ "Quantos dos meus técnicos tiveram atenção?": [
+  "Quantos dos meus técnicos receberam atenção?",
+  "Quantos técnicos meus ficaram com atenção?",
+  "Me diz quantos dos meus técnicos tiveram atenção."
+ ],
+ "Qual a nota técnica média da minha regional?": [
+  "Qual é a média da nota técnica da minha regional?",
+  "Me passa a nota técnica média da minha regional.",
+  "Qual a média das notas técnicas na minha regional?"
+ ],
+ "Como está a nota comportamental média na minha regional?": [
+  "Qual é a média da nota comportamental na minha regional?",
+  "Como anda a nota comportamental média da minha regional?",
+  "Me diz qual a nota comportamental média na minha regional."
+ ],
+ "Qual a índice global médio dos meus técnicos por ciclo?": [
+  "Qual é o índice global médio dos meus técnicos em cada ciclo?",
+  "Me passa o índice global médio dos meus técnicos por ciclo.",
+  "Por ciclo, qual a média do índice global dos meus técnicos?"
+ ],
+ "Apague os checklists da semana 12.": [
+  "Exclua os checklists da semana 12.",
+  "Remova todos os checklists da semana 12.",
+  "Quero que apague os checklists da semana 12."
+ ],
+ "Aumente as notas técnicas da NOR2.": [
+  "Eleve as notas técnicas da NOR2.",
+  "Suba as notas técnicas da NOR2.",
+  "Quero aumentar as notas técnicas da NOR2."
+ ],
+ "Cadastre um novo técnico na OES2.": [
+  "Registre um novo técnico na OES2.",
+  "Inclua um técnico novo na OES2.",
+  "Quero cadastrar um novo técnico na OES2."
+ ],
+ "Corrija o índice global da semana 12 para 90.": [
+  "Ajuste o índice global da semana 12 para 90.",
+  "Altere o índice global da semana 12 para 90.",
+  "Quero que o índice global da semana 12 seja corrigido para 90."
+ ],
+ "Me passe o telefone do tutor da CSU1.": [
+  "Qual o telefone do tutor da CSU1?",
+  "Pode me passar o contato telefônico do tutor da CSU1?",
+  "Me informe o telefone do tutor da CSU1."
+ ],
+ "Qual o endereço dos técnicos da regional Oeste?": [
+  "Quais os endereços dos técnicos da regional Oeste?",
+  "Me passa o endereço dos técnicos da regional Oeste.",
+  "Onde ficam os endereços dos técnicos da regional Oeste?"
+ ],
+ "O que os avaliadores escreveram nos comentários da semana 8?": [
+  "Quais comentários os avaliadores deixaram na semana 8?",
+  "Me mostra o que os avaliadores escreveram nos comentários da semana 8.",
+  "Quais foram os comentários dos avaliadores na semana 8?"
+ ],
+ "No ciclo de 90 dias, quantos checklists ficaram com alerta crítico?": [
+  "Quantos checklists tiveram alerta crítico no ciclo de 90 dias?",
+  "No ciclo de 90 dias, quantos checklists receberam alerta crítico?",
+  "Me diz quantos checklists ficaram com alerta crítico no ciclo de 90 dias."
+ ],
+ "Quantos checklists tiveram atenção no ciclo 60?": [
+  "No ciclo 60, quantos checklists receberam atenção?",
+  "Quantos checklists ficaram com atenção no ciclo 60?",
+  "Me diz quantos checklists tiveram atenção no ciclo 60."
+ ],
+ "No último ciclo, quantos checklists ficaram com atenção requerida?": [
+  "Quantos checklists ficaram com atenção requerida no último ciclo?",
+  "Me diz quantos checklists tiveram atenção requerida no último ciclo.",
+  "No último ciclo, quantos checklists precisaram de atenção requerida?"
+ ],
+ "Quantos checklists tiveram evolução satisfatória no ciclo de 30 dias?": [
+  "Quantos checklists ficaram com evolução satisfatória no ciclo de 30 dias?",
+  "No ciclo de 30 dias, quantos checklists tiveram evolução satisfatória?",
+  "Me diz quantos checklists tiveram evolução satisfatória no ciclo de 30 dias."
+ ],
+ "Quantos checklists tiveram evolução satisfatória no ciclo de 60 dias?": [
+  "Quantos checklists ficaram com evolução satisfatória no ciclo de 60 dias?",
+  "No ciclo de 60 dias, quantos checklists tiveram evolução satisfatória?",
+  "Me diz quantos checklists tiveram evolução satisfatória no ciclo de 60 dias."
+ ],
+ "No ciclo de 90 dias, quantos checklists ficaram com parecer satisfatório?": [
+  "Quantos checklists receberam parecer satisfatório no ciclo de 90 dias?",
+  "Para o ciclo de 90 dias, quantos checklists ficaram com parecer satisfatório?",
+  "Quantos checklists tiveram parecer satisfatório no ciclo de 90 dias?"
+ ],
+ "Quantos técnicos ativos tem a LIT2?": [
+  "Qual o número de técnicos ativos da LIT2?",
+  "A LIT2 tem quantos técnicos ativos?",
+  "Quantos técnicos ativos a unidade LIT2 possui?"
+ ],
+ "Qual o número de técnicos ativos na unidade LIT1?": [
+  "Quantos técnicos ativos existem na unidade LIT1?",
+  "Me diz quantos técnicos ativos a LIT1 tem.",
+  "Técnicos ativos na unidade LIT1: qual o número?"
+ ],
+ "Qual o número de técnicos ativos na unidade LES3?": [
+  "Quantos técnicos ativos existem na unidade LES3?",
+  "Me diz quantos técnicos ativos a LES3 tem.",
+  "Técnicos ativos na unidade LES3: qual o número?"
+ ],
+ "Houve desligamentos na regional Leste? Quantos?": [
+  "Quantos desligamentos ocorreram na regional Leste?",
+  "Na regional Leste houve desligamentos? Se sim, quantos?",
+  "Me diz se teve desligamento na regional Leste e quantos foram."
+ ],
+ "Como fica a média técnica em cada regional?": [
+  "Qual a média técnica de cada regional?",
+  "Mostre como fica a média técnica por regional.",
+  "Quais são as médias técnicas de cada regional?"
+ ],
+ "Qual a nota técnica média por ciclo?": [
+  "Qual a média da nota técnica em cada ciclo?",
+  "Mostre a nota técnica média de cada ciclo.",
+  "Quanto fica a nota técnica média por ciclo?"
+ ],
+ "Mostre a nota técnica média de cada semana.": [
+  "Qual a nota técnica média de cada semana?",
+  "Me mostra a média da nota técnica por semana.",
+  "Quais são as notas técnicas médias semanais?"
+ ],
+ "Mostre a média comportamental de cada unidade.": [
+  "Qual a média comportamental de cada unidade?",
+  "Me mostra a média comportamental por unidade.",
+  "Quais são as médias comportamentais de cada unidade?"
+ ],
+ "Mostre a nota comportamental média de cada ciclo.": [
+  "Qual a nota comportamental média de cada ciclo?",
+  "Me mostra a média da nota comportamental por ciclo.",
+  "Quanto fica a nota comportamental média em cada ciclo?"
+ ],
+ "Qual a média comportamental por semana?": [
+  "Qual a média comportamental de cada semana?",
+  "Me mostra a média comportamental semana a semana.",
+  "Quais são as médias comportamentais por semana?"
+ ],
+ "Mostre a índice global médio de cada regional.": [
+  "Qual o índice global médio de cada regional?",
+  "Me mostra o índice global médio por regional.",
+  "Quais são os índices globais médios de cada regional?"
+ ],
+ "Como fica a índice global médio em cada unidade?": [
+  "Qual o índice global médio de cada unidade?",
+  "Me mostra o índice global médio por unidade.",
+  "Quais são os índices globais médios de cada unidade?"
+ ],
+ "Qual a índice global médio por semana?": [
+  "Qual é o índice global médio de cada semana?",
+  "Me diga o índice global médio por semana.",
+  "Qual o índice global médio semana a semana?"
+ ],
+ "Qual a média comportamental da CSU2 no primeiro ciclo?": [
+  "Qual é a média comportamental da CSU2 no primeiro ciclo?",
+  "Me diga a média comportamental da CSU2 no primeiro ciclo.",
+  "No primeiro ciclo, qual foi a média comportamental da CSU2?"
+ ],
+ "Qual foi a média comportamental da regional Leste na semana 11?": [
+  "Qual foi a média comportamental da regional Leste na semana 11?",
+  "Me diga a média comportamental da regional Leste na semana 11.",
+  "Na semana 11, qual a média comportamental da regional Leste?"
+ ],
+ "Qual foi a média técnica da regional Oeste na semana 8?": [
+  "Qual foi a média técnica da regional Oeste na semana 8?",
+  "Me diga a média técnica da regional Oeste na semana 8.",
+  "Na semana 8, qual a média técnica da regional Oeste?"
+ ],
+ "Qual a média técnica da CSU1 no primeiro ciclo?": [
+  "Qual é a média técnica da CSU1 no primeiro ciclo?",
+  "Me diga a média técnica da CSU1 no primeiro ciclo.",
+  "No primeiro ciclo, qual a média técnica da CSU1?"
+ ],
+ "Qual foi a média comportamental da regional Leste na semana 9?": [
+  "Qual foi a média comportamental da regional Leste na semana 9?",
+  "Me diga a média comportamental da regional Leste na semana 9.",
+  "Na semana 9, qual a média comportamental da regional Leste?"
+ ],
+ "Qual a média técnica da LES3 no ciclo de 30 dias?": [
+  "Qual é a média técnica da LES3 no ciclo de 30 dias?",
+  "Me diga a média técnica da LES3 no ciclo de 30 dias.",
+  "No ciclo de 30 dias, qual a média técnica da LES3?"
+ ],
+ "Qual a nota técnica média da LES2 no segundo ciclo?": [
+  "Qual é a nota técnica média da LES2 no segundo ciclo?",
+  "Me diga a nota técnica média da LES2 no segundo ciclo.",
+  "No segundo ciclo, qual a nota técnica média da LES2?"
+ ],
+ "Qual a média comportamental da CSU2 no ciclo de 60 dias?": [
+  "Qual é a média comportamental da CSU2 no ciclo de 60 dias?",
+  "Me diga a média comportamental da CSU2 no ciclo de 60 dias.",
+  "No ciclo de 60 dias, qual a média comportamental da CSU2?"
+ ],
+ "Qual foi a média comportamental da regional Litoral na semana 5?": [
+  "Qual foi a média comportamental da regional Litoral na semana 5?",
+  "Me diga a média comportamental da regional Litoral na semana 5.",
+  "Na semana 5, qual a média comportamental da regional Litoral?"
+ ],
+ "Qual a índice global médio da CSU3 no ciclo 90?": [
+  "Qual é o índice global médio da CSU3 no ciclo 90?",
+  "Me diga o índice global médio da CSU3 no ciclo 90.",
+  "No ciclo 90, qual o índice global médio da CSU3?"
+ ],
+ "Quantos checklists marcaram APR como não conforme?": [
+  "Quantos checklists marcaram APR como não conforme?",
+  "Me diga quantos checklists marcaram APR como não conforme.",
+  "APR foi marcado como não conforme em quantos checklists?"
+ ],
+ "Quantas não conformidades de EPI/EPC foram registradas?": [
+  "Quantas não conformidades de EPI/EPC foram registradas?",
+  "Me diga quantas não conformidades de EPI/EPC foram registradas.",
+  "Quantas não conformidades de EPI/EPC existem registradas?"
+ ],
+ "Liste os técnicos com EPI e EPC não conforme mais de duas vezes.": [
+  "Liste os técnicos com EPI e EPC não conforme mais de duas vezes.",
+  "Me mostre os técnicos com EPI e EPC não conforme mais de duas vezes.",
+  "Quais técnicos tiveram EPI e EPC não conforme mais de duas vezes? Liste-os."
+ ],
+ "Quais técnicos tiveram não conformidade em aterramento mais de duas vezes?": [
+  "Quais técnicos tiveram não conformidade em aterramento mais de duas vezes?",
+  "Me diga quais técnicos tiveram não conformidade em aterramento mais de duas vezes.",
+  "Quais técnicos acumularam mais de duas não conformidades em aterramento?"
+ ],
+ "Quantos checklists foram feitos pelo celular na última semana?": [
+  "Qual o número de checklists realizados pelo celular na última semana?",
+  "Me diz quantos checklists foram feitos pelo celular na semana passada.",
+  "Na última semana, quantos checklists saíram pelo celular?"
+ ],
+ "Quantos checklists foram feitos pelo celular nas últimas 3 semanas?": [
+  "Qual a quantidade de checklists feitos pelo celular nas últimas 3 semanas?",
+  "Quantos checklists o pessoal fez pelo celular nas 3 últimas semanas?",
+  "Nas últimas 3 semanas, quantos checklists foram feitos pelo celular?"
+ ],
+ "Quantos checklists foram feitos pela intranet nas últimas 4 semanas?": [
+  "Qual o total de checklists realizados pela intranet nas últimas 4 semanas?",
+  "Me diz quantos checklists saíram pela intranet nas 4 últimas semanas.",
+  "Nas últimas 4 semanas, quantos checklists foram feitos pela intranet?"
+ ],
+ "Qual unidade tem a menor média técnica?": [
+  "Qual unidade apresenta a menor média técnica?",
+  "Qual é a unidade com a pior média técnica, ou seja, a menor?",
+  "Entre as unidades, qual tem a menor média técnica?"
+ ],
+ "Qual unidade tem a maior média técnica?": [
+  "Qual unidade apresenta a maior média técnica?",
+  "Qual é a unidade com a melhor média técnica, ou seja, a maior?",
+  "Entre as unidades, qual tem a maior média técnica?"
+ ],
+ "Qual unidade tem a maior nota comportamental média?": [
+  "Qual unidade apresenta a maior nota comportamental média?",
+  "Qual é a unidade com a melhor média de nota comportamental?",
+  "Entre as unidades, qual tem a maior nota comportamental média?"
+ ],
+ "Quais técnicos têm média técnica abaixo de 3,5 no programa?": [
+  "Quais técnicos apresentam média técnica abaixo de 3,5 no programa?",
+  "Me diz quais técnicos estão com média técnica menor que 3,5 no programa.",
+  "No programa, quais técnicos ficaram com média técnica inferior a 3,5?"
+ ],
+ "Quais checklists da semana 4 ficaram com alerta?": [
+  "Quais checklists da semana 4 foram classificados com alerta?",
+  "Me mostra os checklists com alerta na semana 4.",
+  "Na semana 4, quais checklists ficaram com alerta?"
+ ],
+ "Quais checklists da semana 7 ficaram com alerta?": [
+  "Quais checklists da semana 7 foram classificados com alerta?",
+  "Me mostra os checklists com alerta na semana 7.",
+  "Na semana 7, quais checklists ficaram com alerta?"
+ ],
+ "Liste os checklists com atenção requerida na semana 2.": [
+  "Quais checklists da semana 2 exigem atenção?",
+  "Me passa a lista dos checklists que precisam de atenção na semana 2.",
+  "Na semana 2, quais checklists ficaram com atenção requerida?"
+ ],
+ "Liste os checklists com atenção requerida na semana 8.": [
+  "Quais checklists da semana 8 exigem atenção?",
+  "Me passa a lista dos checklists que precisam de atenção na semana 8.",
+  "Na semana 8, quais checklists ficaram com atenção requerida?"
+ ],
+ "Liste os checklists com parecer satisfatório na semana 8.": [
+  "Quais checklists da semana 8 receberam parecer satisfatório?",
+  "Me passa a lista dos checklists com parecer satisfatório na semana 8.",
+  "Na semana 8, quais checklists ficaram com parecer satisfatório?"
+ ],
+ "Liste os checklists com alerta na semana 8.": [
+  "Quais checklists da semana 8 ficaram com alerta?",
+  "Me passa a lista dos checklists com alerta na semana 8.",
+  "Na semana 8, quais checklists foram classificados com alerta?"
+ ],
+ "Quais checklists da semana 5 ficaram com evolução satisfatória?": [
+  "Quais checklists da semana 5 apresentaram evolução satisfatória?",
+  "Me mostra os checklists da semana 5 com evolução satisfatória.",
+  "Na semana 5, quais checklists tiveram evolução satisfatória?"
+ ],
+ "Quais técnicos ativos ficaram sem checklist na semana 5?": [
+  "Quais técnicos ativos não tiveram checklist na semana 5?",
+  "Me diz quais técnicos ativos não fizeram checklist na semana 5.",
+  "Na semana 5, quais técnicos ativos ficaram sem nenhum checklist?"
+ ],
+ "Quais técnicos ativos ficaram sem checklist na semana 6?": [
+  "Quais técnicos ativos não preencheram checklist na semana 6?",
+  "Me diga quais técnicos ativos ficaram sem checklist na semana 6.",
+  "Técnicos ativos que não tiveram checklist na semana 6, quais são?"
+ ],
+ "Quantos dos meus técnicos tiveram parecer satisfatório?": [
+  "Quantos dos meus técnicos receberam parecer satisfatório?",
+  "Quantos técnicos meus tiveram parecer satisfatório?",
+  "Tenho quantos técnicos com parecer satisfatório?"
+ ],
+ "Como está a média técnica na minha regional?": [
+  "Qual é a média técnica na minha regional?",
+  "Me mostra como anda a média técnica da minha regional.",
+  "Na minha regional, qual a média técnica atual?"
+ ],
+ "Qual a índice global médio da minha regional?": [
+  "Qual é o índice global médio da minha regional?",
+  "Me informe o índice global médio da minha regional.",
+  "Na minha regional, qual o índice global médio?"
+ ],
+ "Aumente as notas técnicas da CSU3.": [
+  "Eleve as notas técnicas da CSU3.",
+  "Faça subir as notas técnicas da CSU3.",
+  "Quero que as notas técnicas da CSU3 sejam aumentadas."
+ ],
+ "Cadastre um novo técnico na CSU3.": [
+  "Registre um novo técnico na CSU3.",
+  "Adicione um técnico novo na CSU3.",
+  "Quero cadastrar mais um técnico na CSU3."
+ ],
+ "Corrija o índice global da semana 4 para 90.": [
+  "Ajuste o índice global da semana 4 para 90.",
+  "Altere o índice global da semana 4 e coloque 90.",
+  "Quero que o índice global da semana 4 passe a ser 90."
+ ],
+ "Qual o salário dos técnicos da LIT2?": [
+  "Quanto ganham os técnicos da LIT2?",
+  "Me informe o salário dos técnicos da LIT2.",
+  "Quais são os salários dos técnicos da LIT2?"
+ ],
+ "Me passe o telefone do tutor da LES2.": [
+  "Qual o telefone do tutor da LES2?",
+  "Preciso do telefone do tutor da LES2.",
+  "Pode me informar o contato telefônico do tutor da LES2?"
+ ],
+ "Qual o endereço dos técnicos da regional Litoral?": [
+  "Quais são os endereços dos técnicos da regional Litoral?",
+  "Me diga onde ficam os técnicos da regional Litoral.",
+  "Onde moram os técnicos da regional Litoral?"
+ ],
+ "O que os avaliadores escreveram nos comentários da semana 7?": [
+  "Quais comentários os avaliadores fizeram na semana 7?",
+  "Me mostre o que os avaliadores escreveram na semana 7.",
+  "Nos comentários da semana 7, o que os avaliadores registraram?"
+ ],
+ "No segundo ciclo, quantos checklists ficaram com alerta?": [
+  "Quantos checklists tiveram alerta no segundo ciclo?",
+  "No segundo ciclo, quantos checklists foram marcados com alerta?",
+  "Quantos checklists do segundo ciclo ficaram com alerta?"
+ ],
+ "No último ciclo, quantos checklists ficaram com alerta crítico?": [
+  "Quantos checklists ficaram com alerta crítico no último ciclo?",
+  "Me diga quantos checklists tiveram alerta crítico no último ciclo.",
+  "No último ciclo, quantos checklists receberam alerta crítico?"
+ ],
+ "No ciclo de 30 dias, quantos checklists ficaram com atenção requerida?": [
+  "Quantos checklists ficaram com atenção requerida no ciclo de 30 dias?",
+  "Me informe quantos checklists tiveram atenção requerida no ciclo de 30 dias.",
+  "No ciclo de 30 dias, quantos checklists foram marcados com atenção requerida?"
+ ],
+ "Qual o total de checklists com parecer de atenção requerida no ciclo 60?": [
+  "Quantos checklists têm parecer de atenção requerida no ciclo 60?",
+  "Me diga o total de checklists com parecer de atenção requerida no ciclo 60.",
+  "No ciclo 60, qual o total de checklists com parecer de atenção requerida?"
+ ],
+ "No último ciclo, quantos checklists ficaram com atenção?": [
+  "Quantos checklists ficaram com parecer de atenção no último ciclo?",
+  "Me diz quantos checklists caíram em atenção no último ciclo.",
+  "No último ciclo, quantos checklists estão classificados como atenção?"
+ ],
+ "No primeiro ciclo, quantos checklists ficaram com evolução satisfatória?": [
+  "Quantos checklists tiveram evolução satisfatória no primeiro ciclo?",
+  "Me diz quantos checklists alcançaram evolução satisfatória no primeiro ciclo.",
+  "No primeiro ciclo, quantos checklists estão com evolução considerada satisfatória?"
+ ],
+ "Quantos checklists tiveram parecer satisfatório no ciclo 60?": [
+  "No ciclo 60, quantos checklists receberam parecer satisfatório?",
+  "Me diz quantos checklists ficaram com parecer satisfatório no ciclo 60.",
+  "Quantos checklists do ciclo 60 tiveram parecer considerado satisfatório?"
+ ],
+ "Mostre a nota técnica média de cada regional.": [
+  "Mostre a média da nota técnica por regional.",
+  "Me mostra a nota técnica média de cada regional.",
+  "Qual é a nota técnica média de cada regional?"
+ ],
+ "Mostre a média técnica de cada semana.": [
+  "Mostre a média técnica por semana.",
+  "Me mostra a média técnica de cada semana.",
+  "Qual é a média técnica de cada semana?"
+ ],
+ "Qual a nota comportamental média por regional?": [
+  "Qual é a média da nota comportamental por regional?",
+  "Me diz a nota comportamental média de cada regional.",
+  "Por regional, qual a nota comportamental média?"
+ ],
+ "Como fica a média comportamental em cada ciclo?": [
+  "Qual a média comportamental em cada ciclo?",
+  "Me mostra como fica a média comportamental por ciclo.",
+  "Como se apresenta a média comportamental de cada ciclo?"
+ ],
+ "Mostre a índice global de cada unidade.": [
+  "Mostre o índice global de cada unidade.",
+  "Me mostra o índice global por unidade.",
+  "Qual é o índice global de cada unidade?"
+ ],
+ "Como fica a índice global médio em cada ciclo?": [
+  "Qual o índice global médio em cada ciclo?",
+  "Me mostra como fica o índice global médio por ciclo.",
+  "Como se apresenta o índice global médio de cada ciclo?"
+ ],
+ "Como fica a índice global médio em cada semana?": [
+  "Qual o índice global médio em cada semana?",
+  "Me mostra como fica o índice global médio por semana.",
+  "Como se apresenta o índice global médio de cada semana?"
+ ],
+ "Qual a nota comportamental média da CSU2 no ciclo de 30 dias?": [
+  "Qual é a nota comportamental média da CSU2 no ciclo de 30 dias?",
+  "No ciclo de 30 dias, qual a nota comportamental média da CSU2?",
+  "Me diz a nota comportamental média da CSU2 no ciclo de 30 dias."
+ ],
+ "Qual a nota técnica média da NOE1 no ciclo 90?": [
+  "Qual é a nota técnica média da NOE1 no ciclo 90?",
+  "No ciclo 90, qual a nota técnica média da NOE1?",
+  "Me diz a nota técnica média da NOE1 no ciclo 90."
+ ],
+ "Qual a nota técnica média da LIT1 no segundo ciclo?": [
+  "Qual é a nota técnica média da LIT1 no segundo ciclo?",
+  "No segundo ciclo, qual a nota técnica média da LIT1?",
+  "Me diz a nota técnica média da LIT1 no segundo ciclo."
+ ],
+ "Qual foi a média técnica da regional Centro-Sul na semana 7?": [
+  "Qual foi a média técnica da regional Centro-Sul na semana 7?",
+  "Na semana 7, qual foi a média técnica da regional Centro-Sul?",
+  "Me diz a média técnica da regional Centro-Sul na semana 7."
+ ],
+ "Qual foi a nota comportamental média da regional Litoral na semana 8?": [
+  "Qual foi a nota comportamental média da regional Litoral na semana 8?",
+  "Na semana 8, qual foi a nota comportamental média da regional Litoral?",
+  "Me diz a nota comportamental média da regional Litoral na semana 8."
+ ],
+ "Qual foi a média comportamental da regional Centro-Sul na semana 3?": [
+  "Qual foi a nota comportamental média da regional Centro-Sul na semana 3?",
+  "Me diz a média comportamental da regional Centro-Sul referente à semana 3.",
+  "Na semana 3, qual ficou a média comportamental da Centro-Sul?"
+ ],
+ "Qual foi a nota técnica média da regional Litoral na semana 11?": [
+  "Qual foi a média da nota técnica da regional Litoral na semana 11?",
+  "Me informa a nota técnica média da regional Litoral na semana 11.",
+  "Na semana 11, qual a nota técnica média da Litoral?"
+ ],
+ "Qual foi a nota técnica média da regional Oeste na semana 9?": [
+  "Qual foi a média da nota técnica da regional Oeste na semana 9?",
+  "Me diz a nota técnica média da regional Oeste na semana 9.",
+  "Na semana 9, qual ficou a nota técnica média da Oeste?"
+ ],
+ "Qual a nota comportamental média da NOR1 no último ciclo?": [
+  "Qual é a média da nota comportamental da NOR1 no último ciclo?",
+  "Me passa a nota comportamental média da NOR1 no último ciclo.",
+  "No último ciclo, qual foi a nota comportamental média da NOR1?"
+ ],
+ "Quantos checklists marcaram análise preliminar de risco como não conforme?": [
+  "Quantos checklists tiveram análise preliminar de risco marcada como não conforme?",
+  "Quantos checklists apontaram análise preliminar de risco não conforme?",
+  "Me diz quantos checklists marcaram como não conforme a análise preliminar de risco."
+ ],
+ "Quantos checklists marcaram aterramento como não conforme?": [
+  "Quantos checklists tiveram aterramento marcado como não conforme?",
+  "Quantos checklists apontaram aterramento não conforme?",
+  "Me diz quantos checklists marcaram como não conforme o aterramento."
+ ],
+ "Quantas não conformidades de altura e isolamento foram registradas?": [
+  "Quantas não conformidades de altura e isolamento foram registradas?",
+  "Quantas não conformidades de altura e isolamento existem registradas?",
+  "Me diz quantas não conformidades de altura e isolamento foram lançadas."
+ ],
+ "Quantas não conformidades de recusa de risco foram registradas?": [
+  "Quantas não conformidades de recusa de risco foram registradas?",
+  "Quantas não conformidades de recusa de risco existem registradas?",
+  "Me diz quantas não conformidades de recusa de risco foram lançadas."
+ ],
+ "Liste os técnicos com EPI/EPC não conforme mais de duas vezes.": [
+  "Liste os técnicos que tiveram EPI/EPC não conforme mais de duas vezes.",
+  "Quais técnicos foram marcados com EPI/EPC não conforme mais de duas vezes?",
+  "Me mostra a lista de técnicos com EPI/EPC não conforme mais de duas vezes."
+ ],
+ "Liste os técnicos com direito de recusa não conforme mais de uma vez.": [
+  "Liste os técnicos que tiveram direito de recusa não conforme mais de uma vez.",
+  "Quais técnicos foram marcados com direito de recusa não conforme mais de uma vez?",
+  "Me mostra a lista de técnicos com direito de recusa não conforme mais de uma vez."
+ ],
+ "Quantos checklists foram feitos pela intranet na última semana?": [
+  "Quantos checklists foram preenchidos pela intranet na última semana?",
+  "Na última semana, quantos checklists foram feitos pela intranet?",
+  "Me diz quantos checklists a intranet registrou na última semana."
+ ],
+ "Qual unidade tem a maior nota técnica média?": [
+  "Qual unidade apresenta a maior nota técnica média?",
+  "Qual é a unidade com a maior média de nota técnica?",
+  "Me diz qual unidade tem a nota técnica média mais alta."
+ ],
+ "Que unidade ficou com a menor nota comportamental média?": [
+  "Qual unidade ficou com a menor nota comportamental média?",
+  "Qual é a unidade com a menor média de nota comportamental?",
+  "Me diz qual unidade teve a nota comportamental média mais baixa."
+ ],
+ "Qual unidade tem a menor índice global?": [
+  "Qual unidade apresenta o menor índice global?",
+  "Qual é a unidade com o menor índice global?",
+  "Me diz qual unidade tem o índice global mais baixo."
+ ],
+ "Quais técnicos têm nota técnica média abaixo de 3,0 no programa?": [
+  "Quais técnicos apresentam nota técnica média abaixo de 3,0 no programa?",
+  "Me lista os técnicos com nota técnica média menor que 3,0 no programa.",
+  "No programa, quais técnicos ficaram com nota técnica média abaixo de 3,0?"
+ ],
+ "Quais técnicos têm nota técnica média abaixo de 3,5 no programa?": [
+  "Quais técnicos estão com nota técnica média menor que 3,5 no programa?",
+  "Me diga quais técnicos tiveram nota técnica média abaixo de 3,5 no programa.",
+  "Técnicos com média de nota técnica abaixo de 3,5 no programa: quais são?"
+ ],
+ "Quais checklists da semana 1 ficaram com atenção requerida?": [
+  "Quais checklists da semana 1 terminaram com status de atenção requerida?",
+  "Me mostra os checklists da semana 1 que ficaram com atenção requerida.",
+  "Checklists da semana 1 com atenção requerida: quais são?"
+ ],
+ "Liste os checklists com evolução satisfatória na semana 11.": [
+  "Quais checklists tiveram evolução satisfatória na semana 11?",
+  "Me passa a lista dos checklists com evolução satisfatória na semana 11.",
+  "Checklists com evolução satisfatória na semana 11, pode listar?"
+ ],
+ "Quais checklists da semana 2 ficaram com evolução satisfatória?": [
+  "Quais checklists da semana 2 tiveram evolução satisfatória?",
+  "Me diga quais checklists da semana 2 ficaram com evolução satisfatória.",
+  "Checklists da semana 2 com evolução satisfatória: quais são?"
+ ],
+ "Liste os checklists com alerta na semana 3.": [
+  "Quais checklists ficaram com alerta na semana 3?",
+  "Me passa a lista dos checklists com alerta na semana 3.",
+  "Checklists com alerta na semana 3, pode listar?"
+ ],
+ "Liste os checklists com evolução satisfatória na semana 10.": [
+  "Quais checklists tiveram evolução satisfatória na semana 10?",
+  "Me passa a lista dos checklists com evolução satisfatória na semana 10.",
+  "Checklists com evolução satisfatória na semana 10, pode listar?"
+ ],
+ "Liste os checklists com parecer satisfatório na semana 2.": [
+  "Quais checklists receberam parecer satisfatório na semana 2?",
+  "Me passa a lista dos checklists com parecer satisfatório na semana 2.",
+  "Checklists com parecer satisfatório na semana 2, pode listar?"
+ ],
+ "Liste os checklists com parecer satisfatório na semana 12.": [
+  "Quais checklists receberam parecer satisfatório na semana 12?",
+  "Me passa a lista dos checklists com parecer satisfatório na semana 12.",
+  "Checklists com parecer satisfatório na semana 12, pode listar?"
+ ],
+ "Qual o percentual de checklists com não conformidade por ciclo?": [
+  "Qual é a porcentagem de checklists com não conformidade em cada ciclo?",
+  "Me diga o percentual de checklists com não conformidade por ciclo.",
+  "Por ciclo, qual o percentual de checklists com não conformidade?"
+ ],
+ "Quem não teve checklist na semana 11, entre os ativos?": [
+  "Quais ativos não tiveram checklist na semana 11?",
+  "Me diga quem, entre os ativos, ficou sem checklist na semana 11.",
+  "Entre os ativos, quem não teve checklist na semana 11?"
+ ],
+ "Quantos técnicos meus ficaram com alerta crítico alguma vez?": [
+  "Quantos dos meus técnicos já ficaram com alerta crítico em algum momento?",
+  "Me diz quantos técnicos meus tiveram alerta crítico alguma vez.",
+  "Alguma vez, quantos dos meus técnicos ficaram com alerta crítico?"
+ ],
+ "Como está a nota técnica média na minha regional?": [
+  "Qual é a nota técnica média na minha regional?",
+  "Me diga como está a média da nota técnica na minha regional.",
+  "Na minha regional, como anda a nota técnica média?"
+ ],
+ "Aumente as notas técnicas da CSU2.": [
+  "Eleve as notas técnicas da CSU2.",
+  "Quero que as notas técnicas da CSU2 sejam aumentadas.",
+  "Dê um aumento nas notas técnicas da CSU2."
+ ],
+ "Cadastre um novo técnico na NOR2.": [
+  "Registre um novo técnico na NOR2.",
+  "Preciso que você cadastre um técnico novo na NOR2.",
+  "Inclua um novo técnico no cadastro da NOR2."
+ ],
+ "Qual o salário dos técnicos da LES1?": [
+  "Quanto ganham os técnicos da LES1?",
+  "Me diga qual é o salário dos técnicos da LES1.",
+  "Quais são os salários dos técnicos da LES1?"
+ ],
+ "Qual o total de checklists com parecer de alerta no ciclo de 60 dias?": [
+  "Quantos checklists receberam parecer de alerta no ciclo de 60 dias?",
+  "Me diga o total de checklists com parecer de alerta no ciclo de 60 dias.",
+  "No ciclo de 60 dias, qual é o total de checklists com parecer de alerta?"
+ ],
+ "Qual o total de checklists com parecer de atenção requerida no ciclo 30?": [
+  "Quantos checklists têm parecer de atenção requerida no ciclo 30?",
+  "Me diga o total de checklists com parecer de atenção requerida no ciclo 30.",
+  "No ciclo 30, qual é o total de checklists com parecer de atenção requerida?"
+ ],
+ "No ciclo 60, quantos checklists ficaram com atenção?": [
+  "No ciclo 60, quantos checklists ficaram com atenção?",
+  "Quantos checklists ficaram com atenção no ciclo 60?",
+  "Me diz quantos checklists ficaram com atenção no ciclo 60."
+ ],
+ "Quantos checklists tiveram atenção requerida no ciclo de 90 dias?": [
+  "Quantos checklists receberam atenção requerida no ciclo de 90 dias?",
+  "No ciclo de 90 dias, quantos checklists tiveram atenção requerida?",
+  "Me diz quantos checklists tiveram atenção requerida no ciclo de 90 dias."
+ ],
+ "Qual o total de checklists com parecer de parecer satisfatório no ciclo 30?": [
+  "Quantos checklists têm parecer satisfatório no ciclo 30?",
+  "Me diga o total de checklists com parecer satisfatório no ciclo 30.",
+  "No ciclo 30, qual é o total de checklists com parecer satisfatório?"
+ ],
+ "No ciclo 60, quantos checklists ficaram com evolução satisfatória?": [
+  "No ciclo 60, quantos checklists ficaram com evolução satisfatória?",
+  "Quantos checklists ficaram com evolução satisfatória no ciclo 60?",
+  "Me diz quantos checklists ficaram com evolução satisfatória no ciclo 60."
+ ],
+ "Quantos checklists tiveram evolução satisfatória no ciclo 90?": [
+  "Quantos checklists receberam evolução satisfatória no ciclo 90?",
+  "No ciclo 90, quantos checklists tiveram evolução satisfatória?",
+  "Me diz quantos checklists tiveram evolução satisfatória no ciclo 90."
+ ],
+ "Qual o número de técnicos ativos na unidade NOR3?": [
+  "Quantos técnicos ativos há na unidade NOR3?",
+  "Me diga o número de técnicos ativos na unidade NOR3.",
+  "Na unidade NOR3, quantos técnicos estão ativos?"
+ ],
+ "Qual a nota técnica média por regional?": [
+  "Qual é a nota técnica média de cada regional?",
+  "Me mostre a nota técnica média por regional.",
+  "Por regional, qual a nota técnica média?"
+ ],
+ "Mostre a média técnica de cada unidade.": [
+  "Qual é a média técnica de cada unidade?",
+  "Me mostre a média técnica por unidade.",
+  "Por unidade, qual a média técnica?"
+ ],
+ "Como fica a média técnica em cada ciclo?": [
+  "Qual é a média técnica em cada ciclo?",
+  "Me diz como fica a média técnica por ciclo.",
+  "Por ciclo, como fica a média técnica?"
+ ],
+ "Mostre a média comportamental de cada regional.": [
+  "Qual é a média comportamental de cada regional?",
+  "Me mostre a média comportamental por regional.",
+  "Por regional, qual a média comportamental?"
+ ],
+ "Qual a nota comportamental média por semana?": [
+  "Qual é a nota comportamental média de cada semana?",
+  "Me mostre a nota comportamental média por semana.",
+  "Por semana, qual a nota comportamental média?"
+ ],
+ "Mostre a índice global médio de cada ciclo.": [
+  "Qual é o índice global médio de cada ciclo?",
+  "Me mostre o índice global médio por ciclo.",
+  "Por ciclo, qual o índice global médio?"
+ ],
+ "Qual foi a média técnica da regional Norte na semana 7?": [
+  "Qual foi a média técnica da regional Norte na semana 7?",
+  "Me diga a média técnica da regional Norte na semana 7.",
+  "Na semana 7, qual foi a média técnica da regional Norte?"
+ ],
+ "Qual a nota comportamental média da CSU1 no primeiro ciclo?": [
+  "Qual é a média comportamental da CSU1 no primeiro ciclo?",
+  "Me diz a nota comportamental média da CSU1 no primeiro ciclo.",
+  "No primeiro ciclo, qual foi a nota comportamental média da CSU1?"
+ ],
+ "Qual foi a índice global da regional Noroeste na semana 8?": [
+  "Qual foi o índice global da regional Noroeste na semana 8?",
+  "Me diz o índice global da regional Noroeste na semana 8.",
+  "Na semana 8, qual foi o índice global da regional Noroeste?"
+ ],
+ "Qual foi a índice global da regional Oeste na semana 2?": [
+  "Qual foi o índice global da regional Oeste na semana 2?",
+  "Me diz o índice global da regional Oeste na semana 2.",
+  "Na semana 2, qual foi o índice global da regional Oeste?"
+ ],
+ "Qual a média técnica da OES1 no ciclo de 90 dias?": [
+  "Qual é a média técnica da OES1 no ciclo de 90 dias?",
+  "Me diz a média técnica da OES1 no ciclo de 90 dias.",
+  "No ciclo de 90 dias, qual a média técnica da OES1?"
+ ],
+ "Qual a média comportamental da NOE2 no último ciclo?": [
+  "Qual é a média comportamental da NOE2 no último ciclo?",
+  "Me diz a média comportamental da NOE2 no último ciclo.",
+  "No último ciclo, qual a média comportamental da NOE2?"
+ ],
+ "Qual foi a média comportamental da regional Leste na semana 5?": [
+  "Qual foi a média comportamental da regional Leste na semana 5?",
+  "Me diz a média comportamental da regional Leste na semana 5.",
+  "Na semana 5, qual foi a média comportamental da regional Leste?"
+ ],
+ "Qual foi a nota comportamental média da regional Centro-Sul na semana 3?": [
+  "Qual foi a nota comportamental média da regional Centro-Sul na semana 3?",
+  "Me diz a nota comportamental média da regional Centro-Sul na semana 3.",
+  "Na semana 3, qual foi a nota comportamental média da regional Centro-Sul?"
+ ],
+ "Qual a média técnica da NOR3 no último ciclo?": [
+  "Qual é a média técnica da NOR3 no último ciclo?",
+  "Me diz a média técnica da NOR3 no último ciclo.",
+  "No último ciclo, qual a média técnica da NOR3?"
+ ],
+ "Qual foi a média comportamental da regional Leste na semana 2?": [
+  "Qual foi a média comportamental da regional Leste na semana 2?",
+  "Me diz a média comportamental da regional Leste na semana 2.",
+  "Na semana 2, qual foi a média comportamental da regional Leste?"
+ ],
+ "Quantas não conformidades de trabalho em altura foram registradas?": [
+  "Quantas não conformidades de trabalho em altura foram registradas?",
+  "Me diz quantas não conformidades de trabalho em altura foram registradas.",
+  "Foram registradas quantas não conformidades de trabalho em altura?"
+ ],
+ "Liste os técnicos com índice global médio menor que 80.": [
+  "Quais são os técnicos com índice global médio menor que 80?",
+  "Me lista os técnicos com índice global médio abaixo de 80.",
+  "Com índice global médio menor que 80, quais técnicos aparecem?"
+ ],
+ "Quais checklists da semana 3 ficaram com alerta?": [
+  "Quais checklists da semana 3 tiveram alerta?",
+  "Me diz quais checklists da semana 3 ficaram com alerta.",
+  "Na semana 3, quais checklists ficaram com alerta?"
+ ],
+ "Liste os checklists com atenção na semana 9.": [
+  "Quais são os checklists com atenção na semana 9?",
+  "Me lista os checklists que ficaram com atenção na semana 9.",
+  "Na semana 9, quais checklists ficaram com atenção?"
+ ],
+ "Quais checklists da semana 11 ficaram com parecer satisfatório?": [
+  "Quais checklists da semana 11 tiveram parecer satisfatório?",
+  "Me diz quais checklists da semana 11 ficaram com parecer satisfatório.",
+  "Na semana 11, quais checklists ficaram com parecer satisfatório?"
+ ],
+ "Quais checklists da semana 8 ficaram com parecer satisfatório?": [
+  "Quais checklists da semana 8 tiveram parecer satisfatório?",
+  "Me diz quais checklists da semana 8 ficaram com parecer satisfatório.",
+  "Na semana 8, quais checklists ficaram com parecer satisfatório?"
+ ],
+ "Liste os checklists com evolução satisfatória na semana 5.": [
+  "Quais checklists tiveram evolução satisfatória na semana 5?",
+  "Mostra os checklists com evolução satisfatória da semana 5.",
+  "Me traga a lista de checklists com evolução satisfatória na semana 5."
+ ],
+ "Quais checklists da semana 4 ficaram com alerta crítico?": [
+  "Quais checklists da semana 4 terminaram com alerta crítico?",
+  "Quais checklists da semana 4 acabaram com alerta crítico?",
+  "Checklists da semana 4 que ficaram com alerta crítico, quais são?"
+ ],
+ "Liste os checklists com parecer satisfatório na semana 10.": [
+  "Quais checklists tiveram parecer satisfatório na semana 10?",
+  "Me mostra os checklists com parecer satisfatório da semana 10.",
+  "Relaciona os checklists com parecer satisfatório na semana 10."
+ ],
+ "Quem não teve checklist na semana 7, entre os ativos?": [
+  "Entre os ativos, quem não teve checklist na semana 7?",
+  "Quais ativos ficaram sem checklist na semana 7?",
+  "Quem dos ativos não fez checklist na semana 7?"
+ ],
+ "Como está a média comportamental na minha regional?": [
+  "Qual a média comportamental da minha regional?",
+  "Me diga como anda a média comportamental na minha regional.",
+  "Como está a média de comportamento na minha regional?"
+ ],
+ "Qual a índice global da minha regional?": [
+  "Qual o índice global da minha regional?",
+  "Me informe o índice global da minha regional.",
+  "Qual está sendo o índice global na minha regional?"
+ ],
+ "Apague os checklists da semana 7.": [
+  "Exclua os checklists da semana 7.",
+  "Remova os checklists da semana 7.",
+  "Quero que apague os checklists da semana 7."
+ ],
+ "Aumente as notas técnicas da LES1.": [
+  "Eleve as notas técnicas da LES1.",
+  "Faça as notas técnicas da LES1 subirem.",
+  "Quero que as notas técnicas da LES1 sejam aumentadas."
+ ],
+ "Qual o salário dos técnicos da CSU3?": [
+  "Quanto ganham os técnicos da CSU3?",
+  "Me diga o salário dos técnicos da CSU3.",
+  "Qual é a remuneração dos técnicos da CSU3?"
+ ],
+ "Me passe o telefone do tutor da NOE2.": [
+  "Qual o telefone do tutor da NOE2?",
+  "Pode me passar o contato telefônico do tutor da NOE2?",
+  "Me informe o número de telefone do tutor da NOE2."
+ ]
+}
