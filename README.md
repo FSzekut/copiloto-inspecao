@@ -45,4 +45,31 @@ O notebook clona este repositório, gera os dados sintéticos e os pares de trei
 com QLoRA e escolhe o checkpoint pela acurácia de execução em famílias de pergunta que o treino não viu. O modelo ajustado
 usa um prompt de ~730 tokens, contra ~2,8 mil do prompt completo que o modelo sem ajuste precisa.
 
-Para rodar localmente (inferência na GPU): `uv pip install torch -r requirements-treino.txt`.
+### Resultado do experimento de generalização (rodada 2, Colab, 27/11/2026)
+
+Três famílias de pergunta ficaram fora do treino; a tabela mede só nelas. Fonte: [`resultados/fase2_rodada2_colab.json`](resultados/fase2_rodada2_colab.json).
+
+| Modelo | Prompt | Acurácia relaxada | Acurácia estrita |
+|---|---|---|---|
+| Qwen2.5-Coder-1.5B sem ajuste | completo, ~2,8 mil tokens | 26,3% | 0% |
+| Ajustado, checkpoint 25 | mínimo, ~730 tokens | 53,3% | 16,1% |
+| **Ajustado, checkpoint 50** | mínimo, ~730 tokens | **61,3%** | **59,1%** |
+| Ajustado, checkpoints 75 e 99 | mínimo, ~730 tokens | 41,6% | 40,9% |
+
+Depois do passo 50 a acurácia cai: o modelo passa a decorar as formulações do treino. Por isso o checkpoint é escolhido
+pela acurácia de execução, e não pelo último passo. A família de percentual fica em 0% em todos: é um padrão que não
+estava no treino desse experimento. O modelo final treina com todas as famílias por 55 passos, número fixado antes da
+avaliação final.
+
+**Estrita**: mesmas colunas e mesmas linhas. **Relaxada**: a unidade vale pela sigla ou pelo nome, e colunas extras ou
+em outra ordem são aceitas, desde que a coluna principal e todos os números batam.
+
+### Rodar o modelo local
+
+```bash
+uv pip install torch -r requirements-treino.txt      # inferência na GPU
+.venv/bin/python -m copiloto --provedor local --sql "Quantos técnicos ativos há em cada regional?"
+.venv/bin/python -m copiloto.web --provedor local
+```
+
+O adaptador (`adaptador/final/`) não está no repositório; ele sai do notebook.

@@ -36,16 +36,26 @@ def perguntar(pergunta: str, provedor, mostrar_sql: bool = False, banco=config.C
         print(f"\nConsulta: {s.sql}", file=saida)
 
 
+def criar_provedor(nome: str, adaptador: str = "adaptador/final"):
+    """Importa só o que for usar: a API não precisa de torch, e o modelo local não precisa da chave."""
+    if nome == "local":
+        from copiloto.fase2.local import ProvedorLocal
+        return ProvedorLocal(adaptador=str(config.RAIZ / adaptador) if adaptador else None)
+    from copiloto.provedores.claude import ProvedorClaude
+    return ProvedorClaude()
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description="Copiloto de dados para checklists de inspeção")
     ap.add_argument("pergunta", nargs="*", help="pergunta em português; sem ela, abre o modo interativo")
     ap.add_argument("--sql", action="store_true", help="mostra a consulta executada")
     ap.add_argument("--usuario", help="login do usuário (ex.: g.les2, gr.leste, admin1); define o que é 'meu'")
+    ap.add_argument("--provedor", choices=["claude", "local"], default="claude",
+                    help="claude (API, fase 1) ou local (modelo pequeno com o adaptador da fase 2; nada sai da máquina)")
+    ap.add_argument("--adaptador", default="adaptador/final", help="pasta do adaptador LoRA, com --provedor local")
     args = ap.parse_args(argv)
     usuario = carregar_usuario(args.usuario) if args.usuario else None
-
-    from copiloto.provedores.claude import ProvedorClaude  # importa só quando for usar a API
-    provedor = ProvedorClaude()
+    provedor = criar_provedor(args.provedor, args.adaptador)
     if args.pergunta:
         perguntar(" ".join(args.pergunta), provedor, args.sql, usuario=usuario)
         return

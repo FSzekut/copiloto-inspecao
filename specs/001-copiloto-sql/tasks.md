@@ -11,8 +11,8 @@
 | T07 | Avaliação: acurácia de execução, recusas, latência e tokens; relatório; gate no pytest | 1 | ⏳ |
 | T08 | Página simples de demonstração (`python -m copiloto.web`; o painel dos dados, `copiloto.dados.painel`, saiu antes para apoiar o T03) | 1 | ✅ 27/11 |
 | T09 | Pares de treino (templates e paráfrases, só pares que executam) e conjunto de validação separado. 1.707 pares (1.570 treino, 137 validação por família); a trava de vazamento roda quando o T03 existir (`--avaliacao`) | 2 | ✅ 27/11 |
-| T10 | QLoRA no Colab e escolha do checkpoint por acurácia de execução. Rodada 1 feita (27/11: melhor no passo 50, 62% estrita nas famílias fora do treino); notebook v2 com métrica dupla e modelo final pré-registrado (55 passos, todas as famílias) | 2 | 🟡 |
-| T11 | Provedor local (4 bits, GTX 1650) e comparação dos três modelos | 2 | ⏳ |
+| T10 | QLoRA no Colab e escolha do checkpoint por acurácia de execução. Rodada 2 (27/11): sem ajuste 26,3% relaxada, checkpoint 50 com 61,3% relaxada e 59,1% estrita nas famílias fora do treino; modelo final pré-registrado (55 passos, todas as famílias) em `adaptador/final/` | 2 | ✅ 27/11 |
+| T11 | Provedor local (4 bits, GTX 1650) e comparação dos três modelos. Provedor ligado à CLI e à página (`--provedor local`); a comparação espera o T03 e roda no Colab | 2 | 🟡 |
 | T12 | README com os números do relatório | 2 | ⏳ |
 | T13 | Contexto do negócio: `contexto/resumo.md` (escrito pelo Fernando), carregado no prompt, coberto pelo teste do P2 | 1 | ⏳ antes do T07 |
 | T14 | Usuário: tabela `usuario` sintética, funções `escopo_unidades()` e `escopo_regionais()` por conexão, regra do possessivo no prompt, testes | 1 | ✅ 27/11 |

@@ -1,0 +1,98 @@
+{
+  "sem ajuste (prompt completo)": {
+    "n": 137,
+    "acuracia": 26.3,
+    "acuracia_estrita": 0.0,
+    "json_invalido": 0.7,
+    "por_tipo": {
+      "sql": 26.3
+    },
+    "por_familia": {
+      "percentual_nc": 0.0,
+      "sem_checklist": 9.8,
+      "unidade_extrema": 49.2
+    }
+  },
+  "exp/checkpoint-25": {
+    "n": 137,
+    "acuracia": 53.3,
+    "acuracia_estrita": 16.1,
+    "json_invalido": 0.0,
+    "por_tipo": {
+      "sql": 53.3
+    },
+    "por_familia": {
+      "percentual_nc": 0.0,
+      "sem_checklist": 31.4,
+      "unidade_extrema": 90.5
+    }
+  },
+  "exp/checkpoint-50": {
+    "n": 137,
+    "acuracia": 61.3,
+    "acuracia_estrita": 59.1,
+    "json_invalido": 0.0,
+    "por_tipo": {
+      "sql": 61.3
+    },
+    "por_familia": {
+      "percentual_nc": 0.0,
+      "sem_checklist": 49.0,
+      "unidade_extrema": 93.7
+    }
+  },
+  "exp/checkpoint-75": {
+    "n": 137,
+    "acuracia": 41.6,
+    "acuracia_estrita": 40.9,
+    "json_invalido": 0.0,
+    "por_tipo": {
+      "sql": 41.6
+    },
+    "por_familia": {
+      "percentual_nc": 0.0,
+      "sem_checklist": 0.0,
+      "unidade_extrema": 90.5
+    }
+  },
+  "exp/checkpoint-99": {
+    "n": 137,
+    "acuracia": 41.6,
+    "acuracia_estrita": 40.9,
+    "json_invalido": 0.0,
+    "por_tipo": {
+      "sql": 41.6
+    },
+    "por_familia": {
+      "percentual_nc": 0.0,
+      "sem_checklist": 0.0,
+      "unidade_extrema": 90.5
+    }
+  },
+  "_modelo_final": {
+    "passos": 55,
+    "exemplos": 1707,
+    "perda": [
+      [
+        10,
+        0.381
+      ],
+      [
+        20,
+        0.202
+      ],
+      [
+        30,
+        0.13
+      ],
+      [
+        40,
+        0.062
+      ],
+      [
+        50,
+        0.07
+      ]
+    ]
+  }
+}

@@ -133,9 +133,11 @@ def criar_servidor(app: App, host: str = "127.0.0.1", porta: int = 8765) -> Thre
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--porta", type=int, default=8765)
+    ap.add_argument("--provedor", choices=["claude", "local"], default="claude")
+    ap.add_argument("--adaptador", default="adaptador/final")
     args = ap.parse_args()
-    from copiloto.provedores.claude import ProvedorClaude
-    servidor = criar_servidor(App(ProvedorClaude()), porta=args.porta)
+    from copiloto.cli import criar_provedor
+    servidor = criar_servidor(App(criar_provedor(args.provedor, args.adaptador)), porta=args.porta)
     print(f"Copiloto em http://127.0.0.1:{args.porta}  (Ctrl+C encerra)")
     try:
         servidor.serve_forever()
