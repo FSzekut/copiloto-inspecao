@@ -12,5 +12,6 @@ pequeno ajustado com QLoRA roda local, e nem a pergunta sai da máquina.
 ```bash
 uv venv && uv pip install -r requirements.txt
 .venv/bin/python -m copiloto.dados.gerar      # cria data/inspecao.db
+.venv/bin/python -m copiloto.dados.painel     # painel para explorar os dados: outputs/painel.html
 .venv/bin/pytest
 ```

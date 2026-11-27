@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copiloto de inspeção · painel dos dados sintéticos</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --series-1: #2a78d6; --series-2: #eb6834;
+  --good: #0ca30c; --warning: #fab219; --critical: #d03b3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface-1: #1a1a19;
+    --text-primary: #f0efec; --text-secondary: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+    --series-1: #3987e5; --series-2: #d95926;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface-1: #1a1a19;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+  --series-1: #3987e5; --series-2: #d95926;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--page); color: var(--text-primary); min-height: 100vh;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 0 0 2px; }
+.sub { color: var(--text-secondary); margin: 0 0 20px; }
+.note { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.tile, .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.tile .v { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile .l { color: var(--text-secondary); font-size: 12px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.card { margin-bottom: 16px; }
+.grid2 .card { margin-bottom: 0; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--muted); font-size: 11px; font-family: inherit; }
+svg .lbl { fill: var(--text-secondary); font-size: 12px; }
+svg .val { fill: var(--text-primary); font-size: 11px; font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 6px 0 8px; color: var(--text-secondary); font-size: 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.ic { font-weight: 700; font-size: 11px; }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.12); max-width: 260px; }
+#tip b { font-variant-numeric: tabular-nums; }
+.tbl-wrap { overflow: auto; max-height: 460px; border: 1px solid var(--border); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+th, td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--surface-1); color: var(--text-secondary); font-weight: 600;
+  cursor: pointer; user-select: none; }
+th:hover { color: var(--text-primary); }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+input[type=search] { width: 100%; max-width: 360px; padding: 7px 10px; margin: 6px 0 10px; border-radius: 8px;
+  border: 1px solid var(--axis); background: var(--surface-1); color: var(--text-primary); font: inherit; }
+details summary { cursor: pointer; font-weight: 600; }
+details ul { margin: 8px 0 0; padding-left: 18px; color: var(--text-secondary); }
+code { font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="viz-root"><div class="wrap">
+  <h1>Copiloto de inspeção · dados sintéticos</h1>
+  <p class="sub">Tudo aqui sai das três views que o modelo vai enxergar (<code>v_checklist</code>, <code>v_tecnico</code>,
+    <code>v_unidade</code>). Programa de 12 semanas a partir de <span id="ini"></span>; data de referência da
+    avaliação: <span id="ref"></span>. Nenhum dado real.</p>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Parecer por semana</h2>
+      <p class="note">Checklists por semana, divididos pelo parecer. Passe o mouse sobre a coluna.</p>
+      <div class="legend" id="lg-par"></div>
+      <svg id="ch-par" viewBox="0 0 520 250" role="img" aria-label="Parecer por semana"></svg>
+    </div>
+    <div class="card">
+      <h2>Médias por semana</h2>
+      <p class="note">Média técnica e comportamental (escala de 1 a 5; o eixo começa em 2,5).</p>
+      <div class="legend" id="lg-med"></div>
+      <svg id="ch-med" viewBox="0 0 520 250" role="img" aria-label="Médias por semana"></svg>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Não conformidades por item de segurança</h2>
+      <p class="note">Quantos checklists marcaram cada item como NAO_CONFORME.</p>
+      <svg id="ch-nc" viewBox="0 0 520 210" role="img" aria-label="Não conformidades por item"></svg>
+    </div>
+    <div class="card">
+      <h2>Média técnica por unidade</h2>
+      <p class="note">Média das notas técnicas de todos os checklists da unidade, da menor para a maior.</p>
+      <svg id="ch-uni" viewBox="0 0 520 400" role="img" aria-label="Média técnica por unidade"></svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <details><summary>Padrões plantados de propósito</summary><ul id="plantados"></ul></details>
+  </div>
+
+  <div class="card"><h2>Unidades</h2><p class="note">Clique no cabeçalho para ordenar.</p>
+    <div class="tbl-wrap"><table id="t-uni"></table></div></div>
+  <div class="card"><h2>Tutores</h2><p class="note">Clique no cabeçalho para ordenar.</p>
+    <div class="tbl-wrap"><table id="t-tut"></table></div></div>
+  <div class="card"><h2>Técnicos</h2>
+    <input type="search" id="busca" placeholder="Buscar por nome, unidade, tutor…">
+    <div class="tbl-wrap"><table id="t-tec"></table></div></div>
+  <div class="card"><h2>Últimos 40 checklists</h2><p class="note">Os campos que a view expõe (sem texto livre,
+    assinatura nem GPS).</p><div class="tbl-wrap"><table id="t-amo"></table></div></div>
+  <div class="card"><h2>Dicionário das colunas</h2><div class="tbl-wrap"><table id="t-dic"></table></div></div>
+<div id="tip" hidden></div>
+</div></div>
+
+<script>
+const D = /*__DADOS__*/null;
+const NS = "http://www.w3.org/2000/svg";
+const nf = (v, d = 0) => v == null ? "–" : Number(v).toLocaleString("pt-BR", {minimumFractionDigits: d, maximumFractionDigits: d});
+const css = k => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(k).trim();
+const $ = id => document.getElementById(id);
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const tip = $("tip");
+function showTip(ev, html) {
+  tip.innerHTML = html; tip.hidden = false;
+  const x = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8);
+  const y = Math.min(ev.clientY + 14, innerHeight - tip.offsetHeight - 8);
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const hideTip = () => { tip.hidden = true; };
+// Barra com a ponta de dados arredondada (4px) e a base reta, ancorada no eixo
+function topRounded(x, y, w, h, r = 4) {
+  r = Math.min(r, h, w / 2);
+  return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
+}
+function rightRounded(x, y, w, h, r = 4) {
+  r = Math.min(r, w, h / 2);
+  return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`;
+}
+
+$("ini").textContent = new Date(D.inicio + "T12:00").toLocaleDateString("pt-BR");
+$("ref").textContent = new Date(D.referencia + "T12:00").toLocaleDateString("pt-BR");
+
+// Tiles
+const T = D.tiles;
+[[nf(T.checklists), "checklists"], [nf(T.tecnicos), `técnicos (${T.desligados} desligados)`],
+ [nf(T.unidades), `unidades em ${T.regionais} regionais`], [nf(T.pct_nc, 1) + "%", "com não conformidade de segurança"],
+ [nf(T.pct_alerta, 1) + "%", "com parecer de alerta crítico"]]
+  .forEach(([v, l]) => $("tiles").insertAdjacentHTML("beforeend", `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`));
+
+// 1. Parecer por semana (barras empilhadas, cores de status com ícone e rótulo)
+(function () {
+  const svg = $("ch-par"), W = 520, H = 250, m = {l: 36, r: 8, t: 10, b: 26};
+  const S = [{k: "EVOLUCAO_SATISFATORIA", label: "Evolução satisfatória", c: "--good", ic: "✓"},
+             {k: "ATENCAO_REQUERIDA", label: "Atenção requerida", c: "--warning", ic: "!"},
+             {k: "ALERTA_CRITICO", label: "Alerta crítico", c: "--critical", ic: "✕"}];
+  S.forEach(s => $("lg-par").insertAdjacentHTML("beforeend",
+    `<span><i class="sw" style="background:var(${s.c})"></i><b class="ic">${s.ic}</b>${s.label}</span>`));
+  const tot = D.semanas.map((_, i) => S.reduce((a, s) => a + D.pareceres[s.k][i], 0));
+  const ymax = Math.ceil(Math.max(...tot) / 20) * 20;
+  const y = v => m.t + (H - m.t - m.b) * (1 - v / ymax);
+  for (let v = 0; v <= ymax; v += 40) {
+    el("line", {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: css(v ? "--grid" : "--axis"), "stroke-width": 1}, svg);
+    el("text", {x: m.l - 6, y: y(v) + 4, "text-anchor": "end"}, svg).textContent = v;
+  }
+  const band = (W - m.l - m.r) / D.semanas.length, bw = band * 0.62;
+  D.semanas.forEach((s, i) => {
+    const x = m.l + band * i + (band - bw) / 2;
+    let acc = 0;
+    const vis = S.filter(sr => D.pareceres[sr.k][i] > 0);
+    vis.forEach((sr, j) => {
+      const v = D.pareceres[sr.k][i], y0 = y(acc), y1 = y(acc + v);
+      const h = Math.max(0, y0 - y1 - (j < vis.length - 1 ? 2 : 0)); // 2px de superfície entre segmentos
+      const top = j === vis.length - 1;
+      el("path", {d: top ? topRounded(x, y0 - h, bw, h) : `M${x},${y0 - h}h${bw}v${h}h${-bw}Z`, fill: css(sr.c)}, svg);
+      acc += v;
+    });
+    el("text", {x: x + bw / 2, y: H - 8, "text-anchor": "middle"}, svg).textContent = s;
+    const hit = el("rect", {x: m.l + band * i, y: m.t, width: band, height: H - m.t - m.b, fill: "transparent"}, svg);
+    hit.addEventListener("mousemove", ev => showTip(ev, `<div>Semana ${s} · ${tot[i]} checklists</div>` +
+      S.map(sr => `<div>${sr.ic} ${sr.label}: <b>${D.pareceres[sr.k][i]}</b> (${nf(100 * D.pareceres[sr.k][i] / tot[i], 1)}%)</div>`).join("")));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+  el("text", {x: W - m.r, y: H + 6, "text-anchor": "end"}, svg).textContent = "semana do programa";
+})();
+
+// 2. Médias por semana (duas linhas, mesma escala, legenda e rótulo direto no fim)
+(function () {
+  const svg = $("ch-med"), W = 520, H = 250, m = {l: 32, r: 118, t: 10, b: 26};
+  const S = [{k: "tec", label: "Média técnica", c: "--series-1"}, {k: "comp", label: "Média comportamental", c: "--series-2"}];
+  S.forEach(s => $("lg-med").insertAdjacentHTML("beforeend", `<span><i class="sw" style="background:var(${s.c})"></i>${s.label}</span>`));
+  const lo = 2.5, hi = 4.5, n = D.semanas.length;
+  const x = i => m.l + (W - m.l - m.r) * i / (n - 1), y = v => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+  for (let v = lo; v <= hi + 1e-9; v += 0.5) {
+    el("line", {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: css(v === lo ? "--axis" : "--grid")}, svg);
+    el("text", {x: m.l - 6, y: y(v) + 4, "text-anchor": "end"}, svg).textContent = nf(v, 1);
+  }
+  D.semanas.forEach((s, i) => { el("text", {x: x(i), y: H - 8, "text-anchor": "middle"}, svg).textContent = s; });
+  const cross = el("line", {y1: m.t, y2: H - m.b, stroke: css("--axis"), visibility: "hidden"}, svg);
+  const dots = [];
+  S.forEach(s => {
+    const vals = D.medias[s.k];
+    el("path", {d: vals.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(""), fill: "none",
+      stroke: css(s.c), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"}, svg);
+    s.yEnd = y(vals[n - 1]);
+    dots.push(el("circle", {r: 4, fill: css(s.c), stroke: css("--surface-1"), "stroke-width": 2, visibility: "hidden"}, svg));
+  });
+  // Rótulo direto no fim de cada linha, empurrando um do outro para não colidir
+  const ord = [...S].sort((a, b) => a.yEnd - b.yEnd);
+  for (let i = 1; i < ord.length; i++) if (ord[i].yEnd - ord[i - 1].yEnd < 14) ord[i].yEnd = ord[i - 1].yEnd + 14;
+  S.forEach(s => { el("text", {x: x(n - 1) + 8, y: s.yEnd + 4, class: "lbl"}, svg).textContent =
+    `${s.label.replace("Média ", "")} ${nf(D.medias[s.k][n - 1], 2)}`; });
+  const step = (W - m.l - m.r) / (n - 1);
+  D.semanas.forEach((s, i) => {
+    const hit = el("rect", {x: x(i) - step / 2, y: m.t, width: step, height: H - m.t - m.b, fill: "transparent"}, svg);
+    hit.addEventListener("mousemove", ev => {
+      cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+      S.forEach((sr, j) => { dots[j].setAttribute("cx", x(i)); dots[j].setAttribute("cy", y(D.medias[sr.k][i])); dots[j].setAttribute("visibility", "visible"); });
+      showTip(ev, `<div>Semana ${s}</div>` + S.map(sr => `<div>${sr.label}: <b>${nf(D.medias[sr.k][i], 2)}</b></div>`).join(""));
+    });
+    hit.addEventListener("mouseleave", () => { hideTip(); cross.setAttribute("visibility", "hidden"); dots.forEach(d => d.setAttribute("visibility", "hidden")); });
+  });
+})();
+
+// 3 e 4. Barras horizontais de uma série
+function hbar(svgId, items, {fmt, tipFn, W = 520, labelW = 130}) {
+  const svg = $(svgId), rowH = 24, m = {t: 4, r: 48};
+  const H = m.t + items.length * rowH;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H + 4}`);
+  const max = Math.max(...items.map(d => d.value));
+  const w = v => (W - labelW - m.r) * v / max;
+  el("line", {x1: labelW, x2: labelW, y1: m.t, y2: H, stroke: css("--axis")}, svg);
+  items.forEach((d, i) => {
+    const yy = m.t + i * rowH;
+    el("text", {x: labelW - 8, y: yy + rowH / 2 + 4, "text-anchor": "end", class: "lbl"}, svg).textContent = d.label;
+    el("path", {d: rightRounded(labelW, yy + 5, Math.max(w(d.value), 1), rowH - 10), fill: css("--series-1")}, svg);
+    el("text", {x: labelW + w(d.value) + 6, y: yy + rowH / 2 + 4, class: "val"}, svg).textContent = fmt(d.value);
+    const hit = el("rect", {x: 0, y: yy, width: W, height: rowH, fill: "transparent"}, svg);
+    hit.addEventListener("mousemove", ev => showTip(ev, tipFn(d)));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+}
+hbar("ch-nc", [...D.nc_item].sort((a, b) => b.value - a.value), {fmt: v => nf(v),
+  tipFn: d => `<div>${d.label}</div><div>Não conforme: <b>${nf(d.value)}</b></div><div>Não se aplica: <b>${nf(d.nsa)}</b></div>`});
+hbar("ch-uni", [...D.unidades].sort((a, b) => a.media_tecnica - b.media_tecnica)
+  .map(u => ({...u, label: `${u.sigla} · ${u.regional}`, value: u.media_tecnica})), {fmt: v => nf(v, 2), labelW: 150,
+  tipFn: d => `<div>${d.nome}</div><div>Média técnica: <b>${nf(d.media_tecnica, 2)}</b></div><div>${d.tecnicos} técnicos · ${d.checklists} checklists</div><div>Alerta crítico: <b>${nf(d.pct_alerta, 1)}%</b></div>`});
+
+D.plantados.forEach(p => $("plantados").insertAdjacentHTML("beforeend", `<li>${p}</li>`));
+
+// Tabelas ordenáveis
+function tabela(id, rows, cols) {
+  const t = $(id); let key = null, asc = true;
+  function draw(data) {
+    t.innerHTML = "<thead><tr>" + cols.map(c => `<th data-k="${c.k}">${c.l}${key === c.k ? (asc ? " ▲" : " ▼") : ""}</th>`).join("") + "</tr></thead><tbody>" +
+      data.map(r => "<tr>" + cols.map(c => { const v = r[c.k]; const num = typeof v === "number" && !c.txt;
+        return `<td class="${num ? "n" : ""}">${c.f ? c.f(v, r) : (v ?? "–")}</td>`; }).join("") + "</tr>").join("") + "</tbody>";
+    t.querySelectorAll("th").forEach(th => th.onclick = () => {
+      asc = key === th.dataset.k ? !asc : true; key = th.dataset.k;
+      draw([...data].sort((a, b) => { const x = a[key], y = b[key]; if (x == null) return 1; if (y == null) return -1;
+        return (typeof x === "number" ? x - y : String(x).localeCompare(String(y), "pt-BR")) * (asc ? 1 : -1); }));
+    });
+  }
+  draw(rows); return draw;
+}
+const f1 = v => nf(v, 1), f2 = v => nf(v, 2);
+tabela("t-uni", D.unidades, [{k: "sigla", l: "Sigla"}, {k: "nome", l: "Nome"}, {k: "regional", l: "Regional"},
+  {k: "tecnicos", l: "Técnicos"}, {k: "checklists", l: "Checklists"}, {k: "media_tecnica", l: "Média técnica", f: f2},
+  {k: "media_comp", l: "Média comport.", f: f2}, {k: "pct_alerta", l: "% alerta", f: f1}, {k: "nc", l: "Não conformidades"}]);
+tabela("t-tut", D.tutores, [{k: "tutor", l: "Tutor"}, {k: "unidade", l: "Unidade"}, {k: "tecnicos", l: "Técnicos"},
+  {k: "checklists", l: "Checklists"}, {k: "pct_alerta", l: "% alerta", f: f1}, {k: "media_comp", l: "Média comport.", f: f2},
+  {k: "nc", l: "Não conformidades"}]);
+const colsTec = [{k: "id", l: "ID"}, {k: "nome", l: "Nome"}, {k: "matricula", l: "Matrícula"}, {k: "unidade", l: "Unidade"},
+  {k: "regional", l: "Regional"}, {k: "tutor", l: "Tutor"}, {k: "nivel", l: "Nível"},
+  {k: "ativo", l: "Situação", txt: true, f: (v, r) => v ? "Ativo" : `Desligado em ${new Date(r.desligamento + "T12:00").toLocaleDateString("pt-BR")}`},
+  {k: "checklists", l: "Checklists"}, {k: "semanas_nc", l: "Semanas com NC"}, {k: "alertas", l: "Alertas"},
+  {k: "media_tecnica", l: "Média técnica", f: f2}, {k: "media_comp", l: "Média comport.", f: f2}];
+const drawTec = tabela("t-tec", D.tecnicos, colsTec);
+$("busca").addEventListener("input", e => { const q = e.target.value.toLowerCase();
+  drawTec(D.tecnicos.filter(r => [r.nome, r.unidade, r.regional, r.tutor, r.matricula].join(" ").toLowerCase().includes(q))); });
+tabela("t-amo", D.amostra, Object.keys(D.amostra[0]).map(k => ({k, l: k,
+  f: ["indice_seguranca", "indice_global"].includes(k) ? f1 : ["media_tecnica", "media_comportamental"].includes(k) ? f2 : null})));
+tabela("t-dic", D.dicionario, [{k: "view", l: "View"}, {k: "coluna", l: "Coluna", f: v => `<code>${v}</code>`}, {k: "descricao", l: "Descrição"}]);
+</script>
+</body>
+</html>
