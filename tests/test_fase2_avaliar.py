@@ -49,7 +49,7 @@ def test_acertou_por_tipo(banco):
 def test_resumir(banco):
     sql = {"tipo": "sql", "sql": REF, "motivo": "nenhum", "mensagem": ""}
     r = resumir([("a", sql, sql), ("a", sql, None), ("b", sql, {"tipo": "esclarecer"})], banco)
-    assert r["n"] == 3 and r["acuracia"] == 33.3 and r["json_invalido"] == 33.3
+    assert r["n"] == 3 and r["acuracia"] == 33.3 and r["acuracia_estrita"] == 33.3 and r["json_invalido"] == 33.3
     assert r["por_familia"] == {"a": 50.0, "b": 0.0}
 
 
@@ -66,3 +66,54 @@ def test_extrair_decisao(texto, tipo):
 @pytest.mark.parametrize("texto", ["sem json nenhum", '{"tipo": "executar", "sql": "x"}', "{quebrado", '[1, 2]'])
 def test_extrair_decisao_invalida(texto):
     assert extrair_decisao(texto) is None
+
+
+# ---------- métrica relaxada (diagnóstico de 27/11) ----------
+from copiloto.fase2.avaliar import comparar
+
+REF_UNI = ("SELECT unidade_sigla, ROUND(AVG(media_tecnica), 2) AS m FROM v_checklist GROUP BY unidade_sigla "
+           "ORDER BY AVG(media_tecnica), unidade_sigla LIMIT 1")
+
+
+def test_unidade_pelo_nome_conta_so_na_relaxada(banco):
+    # Caso real do diagnóstico: "Base Leste 2" em vez de "LES2"
+    pelo_nome = ("SELECT u.nome, ROUND(AVG(c.media_tecnica), 2) FROM v_checklist c JOIN v_unidade u "
+                 "ON u.sigla = c.unidade_sigla GROUP BY u.sigla ORDER BY AVG(c.media_tecnica) LIMIT 1")
+    assert comparar(pelo_nome, REF_UNI, banco) == (False, True)
+
+
+def test_coluna_a_mais_e_outra_ordem_contam_na_relaxada(banco):
+    extra = ("SELECT ROUND(AVG(media_tecnica), 2), unidade_sigla, COUNT(*) FROM v_checklist GROUP BY unidade_sigla "
+             "ORDER BY AVG(media_tecnica) LIMIT 1")
+    assert comparar(extra, REF_UNI, banco) == (False, True)
+
+
+def test_faltar_o_numero_ou_errar_o_valor_erra_nas_duas(banco):
+    so_sigla = "SELECT unidade_sigla FROM v_checklist GROUP BY unidade_sigla ORDER BY AVG(media_tecnica) LIMIT 1"
+    assert comparar(so_sigla, REF_UNI, banco) == (False, False)
+    errada = "SELECT unidade_sigla, ROUND(AVG(media_tecnica), 2) FROM v_checklist GROUP BY unidade_sigla ORDER BY AVG(media_tecnica) DESC LIMIT 1"
+    assert comparar(errada, REF_UNI, banco) == (False, False)
+
+
+def test_lista_de_tecnicos_sem_a_unidade_conta_na_relaxada(banco):
+    ref = ("SELECT t.nome, t.unidade_sigla FROM v_tecnico t WHERE t.ativo = 1 AND NOT EXISTS (SELECT 1 FROM v_checklist c "
+           "WHERE c.tecnico_id = t.tecnico_id AND c.semana = 12) ORDER BY t.nome")
+    so_nome = ("SELECT nome FROM v_tecnico WHERE ativo = 1 AND tecnico_id NOT IN "
+               "(SELECT tecnico_id FROM v_checklist WHERE semana = 12)")
+    assert comparar(so_nome, ref, banco) == (False, True)
+
+
+def test_percentual_errado_erra_nas_duas(banco):
+    # Caso real do diagnóstico: filtrar as não conformidades e dividir a contagem por ela mesma (100% em tudo)
+    ref = "SELECT regional, ROUND(100.0 * AVG(tem_nao_conformidade), 1) FROM v_checklist GROUP BY regional"
+    errado = ("SELECT regional, ROUND(COUNT(*) * 100 / COUNT(*), 2) FROM v_checklist WHERE tem_nao_conformidade = 1 "
+              "GROUP BY regional")
+    assert comparar(errado, ref, banco) == (False, False)
+
+
+def test_resumir_traz_as_duas(banco):
+    sql = {"tipo": "sql", "sql": REF_UNI, "motivo": "nenhum", "mensagem": ""}
+    pelo_nome = {"tipo": "sql", "sql": ("SELECT u.nome, ROUND(AVG(c.media_tecnica), 2) FROM v_checklist c JOIN v_unidade u "
+                 "ON u.sigla = c.unidade_sigla GROUP BY u.sigla ORDER BY AVG(c.media_tecnica) LIMIT 1")}
+    r = resumir([("a", sql, sql), ("a", sql, pelo_nome)], banco)
+    assert r["acuracia"] == 100.0 and r["acuracia_estrita"] == 50.0

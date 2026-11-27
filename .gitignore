@@ -8,3 +8,4 @@ outputs/
 logs/
 segredos*.json
 .env
+adaptador/

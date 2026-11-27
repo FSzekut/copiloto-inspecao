@@ -114,3 +114,4 @@ def test_notebook_e_json_valido_e_celulas_compilam():
         ast.parse("\n".join(l for l in s.splitlines() if not l.lstrip().startswith(("!", "%"))))
     tudo = "\n".join(codigo)
     assert "warmup_ratio" not in tudo and "MAX_LENGTH = 1536" in tudo and "get_device_capability" in tudo
+    assert "PASSOS_FINAL = 55" in tudo and tudo.count("files.download(") == 1

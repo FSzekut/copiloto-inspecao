@@ -193,6 +193,16 @@ Com possessivo e perfil `GESTOR`, a frase ganha o escopo: "… na sua unidade ({
 - **Inferência local** na GTX 1650 (4 GB) em 4 bits, com latência medida
 - **Comparação final**, no mesmo conjunto de avaliação: pequeno sem ajuste (com exemplos no prompt) × pequeno ajustado
   × modelo de API. O resultado entra como está, inclusive se o ajustado perder
+- **Rodada 1 (Colab, 27/11)**, com três famílias fora do treino: sem ajuste 0%; checkpoints 25, 50, 75 e 99 com 17,5%,
+  **62%**, 40,9% e 40,9% (métrica estrita). A queda depois do passo 50 é sobreajuste às formulações do treino. O
+  diagnóstico de 6 perguntas mostrou que o 0% do modelo sem ajuste é, em parte, rigidez da métrica (a unidade certa pelo
+  nome, e não pela sigla) e que o ajustado erra o percentual, padrão que nunca viu no treino
+- **Métrica dupla** desde então: **estrita** e **relaxada** (unidade pela sigla ou pelo nome, colunas a mais ou em outra
+  ordem, mas a coluna principal e todos os números da referência), sempre lado a lado
+- **Modelo final pré-registrado**: treino com todas as famílias por **55 passos** (~800 exemplos, como o melhor
+  checkpoint da rodada 1), fixado antes de qualquer avaliação nas perguntas do T03, sem escolha de checkpoint pela prova
+- **Treino e avaliação pesada rodam no Colab** (decisão de 27/11): a GTX 1650 fica para ensaio rápido de código e para
+  a demonstração
 
 ## 9. Entregáveis
 
