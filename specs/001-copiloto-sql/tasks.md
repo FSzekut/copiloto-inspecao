@@ -5,7 +5,7 @@
 | T01 | Estrutura do repositório, `uv venv`, `requirements.txt`, `.gitignore`, `CLAUDE.md`, README inicial | 1 | ✅ 27/11 |
 | T02 | Esquema SQLite (tabelas e as três views da lista branca) e gerador de dados sintéticos com padrões plantados; testes | 1 | ✅ 27/11 |
 | T03 | Conjunto de avaliação: ~40 perguntas do Fernando, com SQL de referência escrito por mim e conferido por ele | 1 | ⏳ |
-| T04 | Validador de SQL (P3) e executor somente leitura, com testes de injeção | 1 | ⏳ |
+| T04 | Validador de SQL (P3) e executor somente leitura, com testes de injeção | 1 | ✅ 27/11 |
 | T05 | Prompt (esquema, glossário, exemplos), saída JSON e interface `Provedor`; provedor de API | 1 | ⏳ |
 | T06 | Resposta por template, registro JSONL (P5), CLI | 1 | ⏳ |
 | T07 | Avaliação: acurácia de execução, recusas, latência e tokens; relatório; gate no pytest | 1 | ⏳ |
