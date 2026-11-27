@@ -1,0 +1,56 @@
+"""Linha de comando do copiloto.
+
+Uso:
+    .venv/bin/python -m copiloto "Quantos técnicos estão ativos em cada regional?"
+    .venv/bin/python -m copiloto              # modo interativo; linha vazia ou "sair" encerra
+    .venv/bin/python -m copiloto --sql "…"    # mostra também a consulta executada
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+
+from copiloto import config
+from copiloto.registro import registrar
+from copiloto.resposta import formatar, tabela_texto
+from copiloto.sql.gerador import responder
+
+
+def perguntar(pergunta: str, provedor, mostrar_sql: bool = False, banco=config.CAMINHO_BANCO,
+              arquivo_log=None, saida=sys.stdout) -> None:
+    resp = responder(pergunta, provedor, banco)
+    kw = {"arquivo": arquivo_log} if arquivo_log else {}
+    registrar(resp, **kw)
+    s = formatar(resp)
+    print(s.texto, file=saida)
+    tab = tabela_texto(s)
+    if tab:
+        print(tab, file=saida)
+    if mostrar_sql and s.sql:
+        print(f"\nConsulta: {s.sql}", file=saida)
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(description="Copiloto de dados para checklists de inspeção")
+    ap.add_argument("pergunta", nargs="*", help="pergunta em português; sem ela, abre o modo interativo")
+    ap.add_argument("--sql", action="store_true", help="mostra a consulta executada")
+    args = ap.parse_args(argv)
+
+    from copiloto.provedores.claude import ProvedorClaude  # importa só quando for usar a API
+    provedor = ProvedorClaude()
+    if args.pergunta:
+        perguntar(" ".join(args.pergunta), provedor, args.sql)
+        return
+    print(f"Copiloto de inspeção ({provedor.nome}). Linha vazia ou 'sair' encerra.")
+    while True:
+        try:
+            q = input("\n> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            break
+        if not q or q.lower() in {"sair", "exit", "quit"}:
+            break
+        perguntar(q, provedor, args.sql)
+
+
+if __name__ == "__main__":
+    main()

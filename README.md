@@ -15,3 +15,13 @@ uv venv && uv pip install -r requirements.txt
 .venv/bin/python -m copiloto.dados.painel     # painel para explorar os dados: outputs/painel.html
 .venv/bin/pytest
 ```
+
+Perguntar (precisa de `ANTHROPIC_API_KEY` no `.env`):
+
+```bash
+.venv/bin/python -m copiloto --sql "Quais os 5 técnicos com mais semanas com não conformidade de segurança?"
+.venv/bin/python -m copiloto          # modo interativo
+```
+
+Cada pergunta vira uma linha em `logs/perguntas.jsonl`, com a decisão do modelo, o SQL, tokens e latência, e
+**nunca as linhas do resultado**.
