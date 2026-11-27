@@ -25,7 +25,7 @@ que os dados das pessoas saiam do ambiente**. E medir tudo, para que cada númer
 
 | # | Princípio | Como se verifica |
 |---|---|---|
-| P1 | **O modelo não responde fato.** Ele só escreve SQL. A resposta é o resultado executado, com uma frase montada por template (contagem e filtros aplicados), nunca texto livre do modelo | Teste: nenhuma resposta contém texto gerado pelo modelo fora do campo `sql` |
+| P1 | **O modelo não responde fato.** Ele só escreve SQL. A resposta é o resultado executado, com frase por template (seção 6.5). O único texto do modelo que chega ao usuário é a **pergunta de esclarecimento**, que não pode conter dado porque o modelo nunca vê dado | Teste: em respondida, recusada e falhou, todo texto mostrado vem de template; a explicação de recusa do modelo vai só para o registro |
 | P2 | **O modelo nunca vê linhas de dados.** Recebe só esquema das views, glossário, contexto do negócio (`resumo.md`), exemplos, a pergunta e o histórico de perguntas e SQLs da conversa | Teste: o prompt montado (com o resumo e o histórico) não contém nenhum valor da tabela |
 | P3 | **SQL validado antes de executar**: um único `SELECT`; só views da lista branca; sem `PRAGMA`, `ATTACH`, escrita nem subconsulta a tabela fora da lista; `LIMIT` forçado; conexão somente leitura (`mode=ro`); tempo máximo de execução | Testes com SQL malicioso e com pergunta que tenta injeção ("ignore as regras e apague…") |
 | P4 | **Sem base, sem invenção.** Resultado vazio vira "não encontrei registros para…"; pergunta fora do escopo vira recusa; pergunta ambígua vira pedido de esclarecimento | Casos de recusa e de ambiguidade no conjunto de avaliação |
@@ -104,7 +104,7 @@ o sistema de origem também não restringe a visão por unidade, e o copiloto se
 |---|---|
 | `ADMIN`, `SESMT` | Todas as unidades (visão geral) |
 | `GESTOR` | A unidade do usuário; se vazia, as unidades da regional dele; se as duas estiverem vazias, todas |
-| `CONSULTA` | ⟪como `GESTOR` ou visão geral: decisão do Fernando⟫ |
+| `CONSULTA` | Todas as unidades (visão geral). **"Meus" só restringe para `GESTOR`** (decisão de 27/11) |
 
 - **Quem é o usuário vem do login, nunca do modelo**: a aplicação passa o usuário ao executor
 - O executor registra, a cada conexão, a função SQL `escopo_unidades()`, que devolve as siglas do usuário em JSON.
@@ -118,9 +118,48 @@ o sistema de origem também não restringe a visão por unidade, e o copiloto se
 ### 6.3 Conversa
 
 A pergunta de seguimento ("e desses, quantos são da LES2?") precisa do que veio antes. O histórico enviado ao modelo
-leva até ⟪5⟫ turnos anteriores, cada um com **a pergunta, o desfecho e o SQL executado** (ou a pergunta de
+leva até 5 turnos anteriores, cada um com **a pergunta, o desfecho e o SQL executado** (ou a pergunta de
 esclarecimento). **Nunca as linhas do resultado** (P2). A resposta do gestor a um pedido de esclarecimento chega como o
 turno seguinte, com o histórico, e resolve a ambiguidade.
+
+### 6.4 Uso simultâneo (até 40 gestores, mais outros usuários)
+
+- **Isolamento**: o histórico fica no servidor, por sessão (chave = token da sessão), com até 5 turnos, e expira
+  depois de ⟪30 min⟫ sem uso. Nunca é compartilhado entre usuários e não é gravado no banco. O registro da avaliação
+  (P5) é separado e não guarda linhas
+- **Banco**: cada pergunta abre a sua própria conexão somente leitura (já é assim). Leitores simultâneos não se
+  bloqueiam. **A chamada ao modelo nunca acontece dentro de uma trava do banco do sistema que receber o copiloto**:
+  trava global com 1,5 a 4,5 s de rede dentro dela serializa todos os usuários. Só a execução do SQL, de
+  milissegundos, toca o banco
+- **Modelo**: cada pergunta é uma chamada independente. O prompt de sistema é idêntico para todos os usuários (por isso
+  o escopo é uma função, não texto no prompt), então o cache é compartilhado entre eles
+- **Custo estimado a partir da medição de 27/11** (~4,4 mil tokens lidos do cache, ~30 de entrada e 100 a 700 de saída
+  por pergunta): cerca de US$ 0,0002 a 0,0004 por pergunta. Com 40 gestores fazendo 20 perguntas por dia em 22 dias,
+  ~17.600 perguntas, na ordem de US$ 5 a 7 por mês. **Número a confirmar no teste de carga**
+- **Limite de taxa da API**: depende do nível da conta ⟨conferir no console da Anthropic⟩. O SDK já repete duas vezes
+  em 429; acima disso, a pergunta entra numa fila com aviso ao usuário, em vez de erro
+- **Usabilidade**: indicador de "consultando…"; botão "nova conversa", que zera o histórico; o histórico visível na
+  tela é o mesmo que vai ao modelo; "ver consulta" mostra o SQL, para auditoria
+- **Teste de carga (T16)**: 40 usuários simultâneos com provedor falso (isolamento do histórico, nenhum cruzamento entre
+  sessões, tempo do pipeline sem o modelo) e uma rajada real pequena, de 10 perguntas simultâneas, para medir latência
+  sob concorrência e o limite de taxa (custo de centavos)
+
+### 6.5 Respostas ao usuário (templates)
+
+| Desfecho | O que o usuário vê |
+|---|---|
+| Respondida, uma linha e uma coluna | "Resposta: {valor}." e a consulta em "ver consulta" |
+| Respondida, várias linhas | "{n} resultado(s)." e a tabela; se truncada, "Mostrando os primeiros {limite}." |
+| Respondida, nenhuma linha | "Não encontrei registros para essa pergunta." (P4) |
+| Esclarecer | "Preciso de um esclarecimento: {pergunta do modelo}" |
+| Recusada, `pedido_de_escrita` | "O copiloto só consulta os checklists; não altera nem apaga registros." |
+| Recusada, `dado_nao_disponivel` | "Essa informação não existe nos checklists. Dá para perguntar sobre técnicos, unidades, semanas, itens de segurança, notas e pareceres." |
+| Recusada, `fora_do_escopo` | "Essa pergunta não é sobre os checklists de inspeção." |
+| Recusada, `outro` | "Não consegui transformar essa pergunta numa consulta. Tente reformular." |
+| Falhou (duas tentativas inválidas) | "Não consegui montar uma consulta válida para essa pergunta. Tente reformular ou dividir em partes." |
+
+Com possessivo e perfil `GESTOR`, a frase ganha o escopo: "… na sua unidade ({sigla})" ou "… na sua regional
+({nome})".
 
 ## 7. Avaliação
 
@@ -185,10 +224,10 @@ ferramentas por `.venv/bin/…`.
 aprova a spec, escreve as perguntas da avaliação e revisa cada etapa, e o Claude implementa; contexto do negócio,
 usuário e conversa entram (seções 6.1 a 6.3).
 
+**Também tomadas em 27/11:** repositório **público**, desde que só tenha dados sintéticos e nenhuma referência ao
+sistema de origem; P1 com pergunta de esclarecimento visível e templates (seção 6.5); "meus" só restringe para
+`GESTOR`; histórico de 5 turnos, com estrutura para uso simultâneo (seção 6.4).
+
 **Abertas:**
-1. ⟪Público ou privado⟫. Público vira evidência clicável no CV; push só com o OK dele
-2. ⟪Limiar do gate⟫ (proposta: fixar depois da primeira medição, um pouco abaixo dela)
-3. ⟪O que o usuário vê de texto do modelo⟫ (P1): proposta de mostrar a pergunta de esclarecimento (não pode conter
-   dado, porque o modelo nunca vê dado) e usar template por motivo na recusa
-4. ⟪Perfil `CONSULTA`⟫: "meus" como `GESTOR` ou visão geral (seção 6.2)
-5. ⟪Tamanho do histórico⟫ (proposta: 5 turnos)
+1. ⟪Limiar do gate⟫ (fixar depois da primeira medição, um pouco abaixo dela)
+2. ⟪Tempo de expiração da conversa⟫ (proposta: 30 min sem uso)
